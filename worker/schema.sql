@@ -15,6 +15,8 @@ CREATE TABLE IF NOT EXISTS orders (
   preference_id      TEXT,
   -- limite (epoch) até o qual a preferência aceita iniciar pagamento (PREFERENCE_TTL_HOURS)
   preference_expires_at INTEGER,
+  -- endereço de pagamento (init_point) da preferência, reaproveitado em cliques repetidos (F8)
+  checkout_url       TEXT,
   payment_id         TEXT,
   -- valor já reembolsado (reembolso parcial não revoga o acesso automaticamente)
   refunded_cents     INTEGER NOT NULL DEFAULT 0,
@@ -96,6 +98,7 @@ CREATE TABLE IF NOT EXISTS rate_limits (
 
 CREATE INDEX IF NOT EXISTS idx_links_order ON download_links(order_id);
 CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status);
+CREATE INDEX IF NOT EXISTS idx_orders_reuso ON orders(email, slug, status);
 CREATE INDEX IF NOT EXISTS idx_orders_review ON orders(review_status);
 CREATE INDEX IF NOT EXISTS idx_events_order ON payment_events(order_id);
 CREATE INDEX IF NOT EXISTS idx_rate_expires ON rate_limits(expires_at);

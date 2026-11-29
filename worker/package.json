@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Backend de checkout (Mercado Pago Checkout Pro) e entrega digital, em Cloudflare Workers + D1 + R2.",
   "scripts": {
-    "test": "node --test --test-timeout=60000 test/unidades.test.mjs test/checkout.test.mjs test/robustez.test.mjs",
+    "test": "node --test --test-timeout=60000 test/unidades.test.mjs test/checkout.test.mjs test/robustez.test.mjs test/catalogo.test.mjs",
     "e2e": "node test/e2e-navegador.mjs",
     "deploy:homologacao": "wrangler deploy --env homologacao",
     "deploy:producao": "wrangler deploy --env producao",

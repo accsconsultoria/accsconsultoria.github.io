@@ -1,4 +1,4 @@
-import { boolVar, hmacSha256Hex, intVar, now, timingSafeEqual } from "./util.js";
+import { boolVar, hmacSha256Hex, intVar, now, sinalTempo, timingSafeEqual } from "./util.js";
 
 const API = "https://api.mercadopago.com";
 
@@ -52,7 +52,8 @@ export const criarPreferencia = async (env, { pedido, produto }) => {
       "Content-Type": "application/json",
       "X-Idempotency-Key": pedido.id
     },
-    body: JSON.stringify(corpo)
+    body: JSON.stringify(corpo),
+    signal: sinalTempo(env)
   });
   if (!resposta.ok) throw new Error(`Mercado Pago recusou a preferência (HTTP ${resposta.status})`);
   const dados = await resposta.json();
@@ -66,7 +67,8 @@ export const criarPreferencia = async (env, { pedido, produto }) => {
 /* Consulta o pagamento diretamente no Mercado Pago: nunca confiar no corpo do webhook. */
 export const consultarPagamento = async (env, paymentId) => {
   const resposta = await fetch(`${API}/v1/payments/${encodeURIComponent(paymentId)}`, {
-    headers: { Authorization: `Bearer ${env.MP_ACCESS_TOKEN}` }
+    headers: { Authorization: `Bearer ${env.MP_ACCESS_TOKEN}` },
+    signal: sinalTempo(env)
   });
   if (resposta.status === 404) return null;
   if (!resposta.ok) throw new Error(`Falha ao consultar o pagamento (HTTP ${resposta.status})`);
@@ -76,7 +78,7 @@ export const consultarPagamento = async (env, paymentId) => {
 /* Reconciliação: busca no Mercado Pago os pagamentos de um pedido (external_reference). */
 export const buscarPagamentos = async (env, orderId) => {
   const url = `${API}/v1/payments/search?external_reference=${encodeURIComponent(orderId)}&sort=date_created&criteria=asc&limit=20`;
-  const resposta = await fetch(url, { headers: { Authorization: `Bearer ${env.MP_ACCESS_TOKEN}` } });
+  const resposta = await fetch(url, { headers: { Authorization: `Bearer ${env.MP_ACCESS_TOKEN}` }, signal: sinalTempo(env) });
   if (!resposta.ok) throw new Error(`Falha na busca de pagamentos (HTTP ${resposta.status})`);
   const dados = await resposta.json();
   // Resposta sem a lista `results` é FALHA da consulta, nunca "nenhum pagamento": só uma lista vazia
@@ -87,9 +89,12 @@ export const buscarPagamentos = async (env, orderId) => {
 
 /* Validação da assinatura do webhook (cabeçalho x-signature):
    manifesto = "id:<data.id>;request-id:<x-request-id>;ts:<ts>;" assinado com HMAC-SHA256.
-   Além do HMAC, o timestamp assinado precisa estar dentro da janela de tolerância
-   (WEBHOOK_TOLERANCE_SECONDS, padrão 900 s), o que impede a reutilização de notificações antigas. */
-export const validarAssinatura = async (env, request, url) => {
+   O data.id vem da URL (como documenta o Mercado Pago); se ela não o trouxer, usa o do corpo (`idDoCorpo`).
+   Além do HMAC, o timestamp assinado precisa estar na janela: até WEBHOOK_TOLERANCE_SECONDS no passado
+   (padrão 90000 s = 25 h, para aceitar os reenvios do Mercado Pago, que duram cerca de 24 h) e até
+   WEBHOOK_FUTURE_TOLERANCE_SECONDS no futuro (padrão 900 s). Reaproveitar uma notificação dentro da janela não
+   causa dano: o estado é sempre consultado no Mercado Pago e o processamento é idempotente. */
+export const validarAssinatura = async (env, request, url, idDoCorpo = "") => {
   const cabecalho = request.headers.get("x-signature") || "";
   const requestId = request.headers.get("x-request-id") || "";
   const partes = Object.fromEntries(
@@ -101,7 +106,7 @@ export const validarAssinatura = async (env, request, url) => {
   const { ts, v1 } = partes;
   if (!ts || !v1 || !env.MP_WEBHOOK_SECRET) return false;
 
-  let dataId = url.searchParams.get("data.id") || "";
+  let dataId = url.searchParams.get("data.id") || String(idDoCorpo || "");
   if (/^[a-z0-9]+$/i.test(dataId)) dataId = dataId.toLowerCase();
 
   let manifesto = "";
@@ -115,8 +120,10 @@ export const validarAssinatura = async (env, request, url) => {
   // ts em segundos ou milissegundos
   const bruto = Number(ts);
   const segundos = bruto > 1e11 ? Math.floor(bruto / 1000) : bruto;
-  const tolerancia = intVar(env.WEBHOOK_TOLERANCE_SECONDS, 900);
-  const recente = Number.isFinite(segundos) && Math.abs(now() - segundos) <= tolerancia;
+  const passado = intVar(env.WEBHOOK_TOLERANCE_SECONDS, 90000);
+  const futuro = intVar(env.WEBHOOK_FUTURE_TOLERANCE_SECONDS, 900);
+  const idade = now() - segundos;
+  const recente = Number.isFinite(segundos) && idade <= passado && -idade <= futuro;
 
   return assinaturaOk && recente;
 };

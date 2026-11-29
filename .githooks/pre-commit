@@ -1,0 +1,6 @@
+#!/bin/sh
+# Trava de commit: bloqueia PDFs de venda, credenciais e catálogo inconsistente.
+# Ativar uma vez por clone (na raiz do repositório):  git config core.hooksPath .githooks
+set -e
+node tools/verificar-repositorio.mjs --staged
+node tools/catalogo.mjs verificar

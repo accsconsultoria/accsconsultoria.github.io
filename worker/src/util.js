@@ -49,6 +49,10 @@ export const intVar = (valor, padrao) => {
   return Number.isFinite(n) && n > 0 ? n : padrao;
 };
 
+/* Tempo limite das chamadas externas (Mercado Pago, Resend). Estourado, a chamada falha e segue o caminho de
+   erro já existente (checkout 502, webhook 5xx para o Mercado Pago repetir, manutenção tenta de novo). */
+export const sinalTempo = (env) => AbortSignal.timeout(intVar(env.HTTP_TIMEOUT_MS, 6000));
+
 export const boolVar = (valor, padrao = false) =>
   valor === undefined || valor === "" ? padrao : String(valor).toLowerCase() === "true";
 

@@ -1,4 +1,4 @@
-import { ErroConfiguracao, brl, escHtml, intVar, origemDownload, sha256Hex } from "./util.js";
+import { ErroConfiguracao, brl, escHtml, intVar, origemDownload, sha256Hex, sinalTempo } from "./util.js";
 
 const MOTIVOS = {
   pedido_desconhecido: "pedido não encontrado",
@@ -55,7 +55,8 @@ export const enviarEntrega = async (env, { pedido, produto, token }) => {
       subject: `Sua compra: ${produto.title}`,
       html,
       text: texto
-    })
+    }),
+    signal: sinalTempo(env)
   });
   if (!resposta.ok) throw new Error(`Falha no envio de e-mail (HTTP ${resposta.status})`);
 };
@@ -89,7 +90,8 @@ export const enviarAlerta = async (env, { destino, incidentes }) => {
       subject: assunto,
       html: `<p>${escHtml(orientacao)}</p><ul>${linhas.map((l) => `<li>${escHtml(l)}</li>`).join("")}</ul>`,
       text: [orientacao, "", ...linhas].join("\n")
-    })
+    }),
+    signal: sinalTempo(env)
   });
   if (!resposta.ok) throw new Error(`Falha no envio do alerta (HTTP ${resposta.status})`);
 };

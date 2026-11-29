@@ -5,7 +5,11 @@ JavaScript e não enxergam o trecho após o '#'. Por isso cada produto ganha
 uma página em produtos/<slug>/index.html, que traz nome, descrição e capa
 do produto e redireciona as pessoas para a vitrine.
 
-Uso: python3 tools/gerar_paginas_produto.py   (rodar após editar data/publicacoes.json)
+Uso: python3 tools/gerar_paginas_produto.py   (rodar após node tools/catalogo.mjs gerar)
+
+Lê o catálogo único (data/publicacoes.json) e gera a página de TODOS os produtos, ativos ou
+inativos, usando só campos públicos (slug, nome, descricaoCurta, capa). Assim um link já
+compartilhado continua funcionando mesmo com o produto desativado.
 """
 import html
 import json

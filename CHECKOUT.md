@@ -31,7 +31,7 @@ A homologação usa nomes **sem a sigla** para que o endereço `workers.dev` del
 ## Como funciona
 
 1. A pessoa informa o e-mail (duas vezes) na página da publicação e clica em **Comprar agora**.
-2. O site envia ao backend apenas o identificador do produto e o e-mail. **O preço nunca vem do navegador**: o backend o lê da sua configuração.
+2. O site envia ao backend apenas o identificador do produto e o e-mail. **O preço nunca vem do navegador**: o backend o lê do catálogo único (`data/publicacoes.json`), embutido no Worker a cada deploy (veja `CATALOGO.md`).
 3. O backend valida a origem (só o site) e o `Content-Type`, aplica a limitação de requisições, cria o pedido e a preferência do Checkout Pro (com validade, veja "Expiração da preferência") e leva a pessoa ao Mercado Pago pelo endereço `init_point`. Os dados do cartão ficam somente no Mercado Pago, com as condições de parcelamento padrão dele.
 4. O Mercado Pago avisa o webhook. O backend valida a assinatura (HMAC e janela de tempo), consulta o pagamento diretamente na API, confere valor e moeda e só então libera o pedido.
 5. Um e-mail com links individuais é enviado. Cada link tem validade e limite de downloads; os PDFs ficam em um armazenamento privado (R2) e nunca em URL pública.
@@ -44,7 +44,9 @@ A homologação usa nomes **sem a sigla** para que o endereço `workers.dev` del
 |---|---|
 | Origem e tipo | `/api/checkout` exige `Origin` igual ao site e `Content-Type: application/json`; corpo limitado a 4 KB. |
 | Limitação | Por IP (padrão 10 a cada 10 min) e por e-mail (5 por hora), em D1, com contagem atômica. Respostas 429 com `Retry-After`. Chaves são hashes. |
-| Webhook | Assinatura HMAC-SHA256 com comparação em tempo constante; timestamp assinado precisa estar dentro de ±15 min (`WEBHOOK_TOLERANCE_SECONDS`). |
+| Webhook | Assinatura HMAC-SHA256 com comparação em tempo constante; timestamp assinado aceito até 25 h no passado (reenvios do Mercado Pago, `WEBHOOK_TOLERANCE_SECONDS`) e 15 min no futuro (`WEBHOOK_FUTURE_TOLERANCE_SECONDS`); o `data.id` vem da URL ou, na falta dela, do corpo. Reenvio dentro da janela é inofensivo: o estado é sempre consultado no Mercado Pago. |
+| Tempo limite | Toda chamada ao Mercado Pago e ao Resend tem tempo limite (`HTTP_TIMEOUT_MS`, 6 s); o site também limita a espera. Estourado, segue o caminho de erro existente (502 no checkout, 5xx no webhook para o Mercado Pago repetir). |
+| Cliques repetidos | O mesmo e-mail, no mesmo produto e preço, em até 30 min, recebe o mesmo endereço de pagamento do pedido aberto: sem pedido ou preferência nova. |
 | Pagamento | Consulta direta ao Mercado Pago; confere pedido, valor e moeda; só `approved` libera. |
 | Pagamento sem pedido | Pedido inexistente, referência ausente ou valor/moeda divergentes viram ocorrência persistente no D1 (deduplicada por pagamento, nunca apagada), com alerta por e-mail. Se a gravação falhar, o webhook responde 5xx e o Mercado Pago repete. |
 | Preferência | Redirecionamento só por `init_point` (nunca `sandbox_init_point`) e validade configurável (`PREFERENCE_TTL_HOURS`). |
@@ -136,6 +138,18 @@ A preferência é criada com validade de `PREFERENCE_TTL_HOURS` (padrão **48 h*
 - **Manter o prazo curto:** use bem menos que 7 dias (janela da reconciliação). Acima disso, os pedidos simplesmente deixam de ser apagados (falha segura).
 - **Limitação:** os nomes e o formato dos campos de expiração (`expires`, `expiration_date_from`, `expiration_date_to`, data ISO 8601 com deslocamento, ex.: `2026-01-31T12:00:00.000+00:00`) **não foram confirmados na documentação ao vivo** (o domínio do Mercado Pago não é acessível a partir do ambiente de desenvolvimento). Confirmar na homologação; se o Mercado Pago recusar a preferência, o checkout responde 502 e nada é cobrado.
 
+## API de Orders (decisão registrada, ainda não executada)
+
+O proprietário definiu **Checkout Pro com a API de Orders** (aplicação "Checkout Pro" com Orders selecionada no Mercado Pago), com criação de Order, uso do `checkout_url` e confirmação pela consulta da Order.
+
+Situação atual:
+
+- O código usa **Checkout Pro pela API de Preferências** (`/checkout/preferences` e `init_point`), já testado com serviços simulados.
+- A referência do plugin oficial do Mercado Pago (v4.3.3, de 22/06/2026) afirma que o Checkout Pro usa Preferências e que a Orders API não existe para Checkout Pro. Isso contradiz a configuração informada.
+- A documentação oficial ao vivo e o MCP do Mercado Pago **não puderam ser acessados** a partir do ambiente de desenvolvimento.
+
+Regra: **não migrar para Orders nem descartar Preferências sem comprovação documental oficial** (endpoint, corpo, resposta com `checkout_url`, notificações e assinatura). A integração fica isolada em `worker/src/mp.js`, então a migração, se confirmada, troca a criação da compra, a consulta do estado e o tipo de notificação, reaproveitando pedidos, entrega, e-mail e testes.
+
 ## Redirecionamento do checkout: `init_point` (decisão)
 
 A resposta da criação da preferência traz os campos `init_point` e `sandbox_init_point`. **Só `init_point` é usado para redirecionar**, em teste e em produção. O `sandbox_init_point` continua existindo na resposta, mas está obsoleto: a referência incluída no plugin oficial do Mercado Pago o descreve como removido ("causa falha silenciosa de redirecionamento ou página de erro") e manda usar sempre `init_point`; em teste vale usar credenciais e usuários de teste. A variável `MP_ENV` passou a ser apenas um rótulo do ambiente e não altera o endereço. Fonte: referência do plugin `mercadopago` v4.3.3 (a documentação ao vivo não pôde ser acessada); confirmar na homologação (H-MP-01).
@@ -158,8 +172,8 @@ de e-mail na política de privacidade do site.
 
 | # | Item | Observação |
 |---|------|------------|
-| 1 | **Preço de cada publicação** | Em centavos, no `CATALOG_JSON` (mínimo R$ 1,00). Não há preço padrão no código. |
-| 2 | **PDFs de entrega** | Enviar ao bucket R2 privado e informar as chaves no `CATALOG_JSON`. |
+| 1 | **Preço de cada publicação** | Em centavos (`precoCentavos`) no catálogo único `data/publicacoes.json` (mínimo R$ 1,00). Não há preço padrão no código. Veja `CATALOGO.md`. |
+| 2 | **PDFs de entrega** | Enviar ao bucket R2 privado e registrar chave, nome, tamanho e SHA-256 em `arquivos` no catálogo único. |
 | 3 | **Conta Cloudflare** | Gratuita. Habilitar Workers, D1 e R2 (o R2 pode pedir um cartão no cadastro, sem cobrança dentro da cota gratuita). |
 | 4 | **Domínio neutro para os links** | Um domínio (ou subdomínio) sem "accs" apontando para o Worker de produção, e a rota correspondente. Preencher `DOWNLOAD_ORIGIN`. Sem isso o checkout de produção fica desativado. |
 | 5 | **Credenciais do Mercado Pago** | Access Token e assinatura secreta do webhook, **uma de teste e uma de produção**. |
@@ -201,8 +215,10 @@ npx wrangler secret put RESEND_API_KEY    --env producao
 
 Depois, em cada ambiente:
 
-1. No `wrangler.toml`, preencha `WORKER_ORIGIN` (endereço que o deploy mostrou), `DOWNLOAD_ORIGIN` (origem neutra), `EMAIL_FROM` e `CATALOG_JSON`
-   (veja `catalog.example.json`; `priceCents = 4990` significa R$ 49,90). Rode o deploy de novo. Para a rota do domínio neutro, adicione `routes` ao ambiente.
+1. No `wrangler.toml`, preencha `WORKER_ORIGIN` (endereço que o deploy mostrou), `DOWNLOAD_ORIGIN` (origem neutra) e `EMAIL_FROM`.
+   Preços e PDFs **não** vão no `wrangler.toml`: vêm do catálogo único, gerado em `src/catalogo-gerado.js` (`node tools/catalogo.mjs gerar`)
+   e embutido no deploy. Rode o deploy de novo. Para a rota do domínio neutro, adicione `routes` ao ambiente.
+   (`catalog.example.json` documenta o formato antigo de `CATALOG_JSON`, hoje usado só pelos testes.)
 2. No painel do Mercado Pago (Suas integrações), cadastre o webhook em `https://SEU-WORKER/webhook/mercadopago`, evento **Pagamentos**,
    e use a assinatura secreta como `MP_WEBHOOK_SECRET` daquele ambiente.
 3. Em `assets/editorial.js`, preencha `checkoutApi` com o endereço do Worker e publique o site.
@@ -211,7 +227,7 @@ Depois, em cada ambiente:
 
 Os testes automatizados usam Mercado Pago, Resend e Cloudflare **simulados**. Antes de vender, é preciso validar com serviços reais:
 
-- Mercado Pago (credenciais de teste): criação da preferência e redirecionamento por `init_point` com credenciais e usuários de teste, **aceitação dos campos de expiração e do formato da data**, comportamento depois da expiração (novo pagamento recusado, pagamento já criado continua), compatibilidade com Pix e cartão, cartões de teste, Pix, formato real do `x-signature`, frequência e janela das repetições do webhook, status de disputa e de reembolso parcial, se `account_money` é oferecido.
+- Mercado Pago (credenciais de teste): criação da preferência e redirecionamento por `init_point` com credenciais e usuários de teste, **aceitação dos campos de expiração e do formato da data**, comportamento depois da expiração (novo pagamento recusado, pagamento já criado continua), compatibilidade com Pix e cartão, cartões de teste, Pix, formato real do `x-signature`, frequência das repetições do webhook e se o `ts` é o original (janela de 25 h), status de disputa e de reembolso parcial, se `account_money` é oferecido.
 - Ocorrências financeiras: provocar um pagamento de teste sem pedido correspondente e conferir o registro em `payment_incidents`, o e-mail de alerta e a ausência de entrega.
 - Resend: domínio verificado, entrega real e respeito ao cabeçalho `Idempotency-Key`.
 - Cloudflare: D1 e R2 remotos, gatilho agendado, rota do domínio neutro, CORS a partir do site publicado e download de PDF grande no celular.
@@ -233,14 +249,12 @@ Eles não substituem a homologação externa acima.
 - **Segredo do webhook:** ele também é a base dos tokens de download. Trocá-lo invalida a recuperação de entregas ainda pendentes (links já entregues continuam válidos, pois o banco guarda o hash).
 - **Fuso e prazos:** links expiram em horas contadas no servidor (UTC).
 
-## Pendências técnicas conhecidas (fora do escopo da última rodada)
+## Pendências técnicas F3 a F8 (resolvidas)
 
-Registradas na revisão de homologação e **ainda não corrigidas**:
-
-- **F3** — `account_money` (saldo da conta Mercado Pago) não está excluído das formas de pagamento; o texto do site diz "cartão de crédito ou Pix". Conferir no teste e decidir.
-- **F4** — Nenhuma chamada externa (Mercado Pago, Resend) nem o site têm tempo limite explícito.
-- **F5** — O `data.id` do webhook só é lido da URL, e não do corpo, caso a URL não o traga. A reconciliação cobre a falha.
-- **F6** — A tolerância de 900 s do `x-signature` pode recusar repetições tardias do webhook, se o Mercado Pago reenviar o `ts` original. A reconciliação cobre a falha; validar na homologação.
-- **F7** — O webhook processa de forma síncrona (inclusive o e-mail), por opção, para forçar nova tentativa em caso de falha. O tempo de resposta não foi medido.
-- **F8** — Cliques repetidos criam pedidos e preferências extras, limitados a 5 por hora por e-mail; não há reaproveitamento de pedido aberto.
-- Os alertas cobrem as ocorrências financeiras; pedidos em `needs_review` (disputa, reembolso parcial, pagamento duplicado) continuam sendo consultados por SQL, sem alerta por e-mail.
+- **F3** — Meios de pagamento: a aplicação aceita Pix, cartão de crédito e os demais meios que o Mercado Pago oferecer na conta (inclusive saldo `account_money`), conforme a configuração da conta. Boleto, lotérica, débito e pré-pago continuam excluídos (entrega imediata). O texto do site passou a dizer "Pix ou cartão… com os meios disponíveis na sua conta".
+- **F4** — Tempo limite em todas as chamadas externas do Worker (`HTTP_TIMEOUT_MS`, 6 s) e nas chamadas do site ao backend.
+- **F5** — O `data.id` do webhook vem da URL e, na falta dela, do corpo; o valor usado é sempre o coberto pela assinatura.
+- **F6** — Janela do `x-signature` de 25 h no passado (reenvios do Mercado Pago, que duram cerca de 24 h segundo a referência oficial do plugin) e 15 min no futuro. Reenvios legítimos não são mais recusados; o comportamento real do `ts` nos reenvios ainda deve ser observado na homologação.
+- **F7** — O webhook continua síncrono, por decisão: assim uma falha de entrega responde 5xx e o Mercado Pago repete (além da rotina de 10 min). O tempo de resposta fica limitado pelos tempos de F4 (pior caso ≈ 12 s nas chamadas externas). Medir na homologação.
+- **F8** — Cliques repetidos (mesmo e-mail, produto e preço, em até 30 min, pedido ainda sem pagamento e preferência válida por mais de 1 h) reaproveitam o pedido e o endereço de pagamento.
+- Ainda sem alerta por e-mail: pedidos em `needs_review` (disputa, reembolso parcial, pagamento duplicado), consultados por SQL.

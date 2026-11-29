@@ -269,7 +269,8 @@
       if (!item || !document.body.contains(alvo)) return;
       alvo.innerHTML = `
         <form id="formCompra" novalidate>
-          <h2>Comprar com cartão de crédito ou Pix</h2>
+          <h2>Comprar online com Pix ou cartão</h2>
+          <p class="compra-meios">Pagamento pelo Mercado Pago, com os meios disponíveis na sua conta.</p>
           <p class="compra-valor">${E.esc(item.price)}</p>
           <label for="emailCompra">E-mail para receber os arquivos</label>
           <input class="campo" id="emailCompra" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com">

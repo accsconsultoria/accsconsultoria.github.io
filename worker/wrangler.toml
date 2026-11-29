@@ -49,7 +49,10 @@ RATE_IP_MAX = "10"
 RATE_IP_WINDOW_SECONDS = "600"
 RATE_EMAIL_MAX = "5"
 RATE_EMAIL_WINDOW_SECONDS = "3600"
-WEBHOOK_TOLERANCE_SECONDS = "900"
+# Webhook: até 25 h no passado (reenvios do Mercado Pago, ~24 h) e até 15 min no futuro. Chamadas externas: 6 s.
+WEBHOOK_TOLERANCE_SECONDS = "90000"
+WEBHOOK_FUTURE_TOLERANCE_SECONDS = "900"
+HTTP_TIMEOUT_MS = "6000"
 # Retenção de dados pessoais (valores iniciais; validar com o proprietário/assessoria jurídica).
 RETENTION_UNPAID_DAYS = "30"
 RETENTION_PERSONAL_DATA_DAYS = "1825"
@@ -60,8 +63,8 @@ PREFERENCE_TTL_HOURS = "48"
 # Vazio = usa SUPPORT_EMAIL. O aviso se repete a cada ALERT_REMINDER_HOURS enquanto a ocorrência estiver aberta.
 ALERT_EMAIL = ""
 ALERT_REMINDER_HOURS = "24"
-# Preços e arquivos: veja catalog.example.json. Enquanto estiver vazio, nenhum produto é vendável.
-CATALOG_JSON = "[]"
+# Preços e PDFs NÃO ficam aqui: vêm do catálogo único (data/publicacoes.json), gerado em
+# src/catalogo-gerado.js por tools/catalogo.mjs e embutido no deploy. Não defina CATALOG_JSON.
 
 [[env.producao.d1_databases]]
 binding = "DB"
@@ -99,7 +102,10 @@ RATE_IP_MAX = "10"
 RATE_IP_WINDOW_SECONDS = "600"
 RATE_EMAIL_MAX = "5"
 RATE_EMAIL_WINDOW_SECONDS = "3600"
-WEBHOOK_TOLERANCE_SECONDS = "900"
+# Webhook: até 25 h no passado (reenvios do Mercado Pago, ~24 h) e até 15 min no futuro. Chamadas externas: 6 s.
+WEBHOOK_TOLERANCE_SECONDS = "90000"
+WEBHOOK_FUTURE_TOLERANCE_SECONDS = "900"
+HTTP_TIMEOUT_MS = "6000"
 RETENTION_UNPAID_DAYS = "30"
 RETENTION_PERSONAL_DATA_DAYS = "1825"
 # Validade da preferência de pagamento (horas): depois disso o link do Mercado Pago deixa de iniciar novos
@@ -109,7 +115,8 @@ PREFERENCE_TTL_HOURS = "48"
 # Vazio = usa SUPPORT_EMAIL. O aviso se repete a cada ALERT_REMINDER_HOURS enquanto a ocorrência estiver aberta.
 ALERT_EMAIL = ""
 ALERT_REMINDER_HOURS = "24"
-CATALOG_JSON = "[]"
+# Preços e PDFs NÃO ficam aqui: vêm do catálogo único (data/publicacoes.json), gerado em
+# src/catalogo-gerado.js por tools/catalogo.mjs e embutido no deploy. Não defina CATALOG_JSON.
 
 [[env.homologacao.d1_databases]]
 binding = "DB"

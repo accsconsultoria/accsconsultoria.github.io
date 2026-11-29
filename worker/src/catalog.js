@@ -1,13 +1,20 @@
-/* Catálogo de venda. Preços e arquivos vêm EXCLUSIVAMENTE da variável CATALOG_JSON
-   (configurada pelo proprietário). Nada é vendável sem preço e arquivo cadastrados.
-   O cliente nunca envia preço: só o identificador (slug) do produto. */
+import catalogoGerado from "./catalogo-gerado.js";
 
-export const carregarCatalogo = (env) => {
+/* Catálogo de venda. A fonte única é data/publicacoes.json (versionada no GitHub); tools/catalogo.mjs
+   gera catalogo-gerado.js, embutido no deploy, só com produtos ativos que têm preço e PDF.
+   CATALOG_JSON serve SOMENTE aos testes: não é definido no wrangler.toml e, ausente, vale o catálogo gerado.
+   Nada é vendável sem preço e arquivo cadastrados. O cliente nunca envia preço: só o identificador (slug). */
+
+export const carregarCatalogo = (env, padrao = catalogoGerado) => {
   let itens;
-  try {
-    itens = JSON.parse(env.CATALOG_JSON || "[]");
-  } catch {
-    return new Map();
+  if (env.CATALOG_JSON === undefined) {
+    itens = padrao;
+  } else {
+    try {
+      itens = JSON.parse(env.CATALOG_JSON || "[]");
+    } catch {
+      return new Map();
+    }
   }
   if (!Array.isArray(itens)) return new Map();
   const mapa = new Map();

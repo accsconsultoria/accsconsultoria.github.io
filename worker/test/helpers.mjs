@@ -19,11 +19,13 @@ export const CATALOGO = [
 /* ---------- Mercado Pago e Resend simulados ---------- */
 export const novoMock = () => ({
   preferencias: [], pagamentos: new Map(), buscas: [], consultas: [],
-  emails: [], chavesEmail: [], emailsPorChave: new Map(), emailFalha: false, seq: 0
+  emails: [], chavesEmail: [], emailsPorChave: new Map(), emailFalha: false, seq: 0,
+  atraso: {} // atraso simulado por serviço, em ms: { "api.mercadopago.com": 2000, "api.resend.com": 2000 }
 });
 
 const criarSaida = (mock) => async (request) => {
   const url = new URL(request.url);
+  if (mock.atraso[url.host]) await new Promise((r) => setTimeout(r, mock.atraso[url.host]));
   const auth = request.headers.get("authorization");
   if (url.host === "api.mercadopago.com" && url.pathname === "/checkout/preferences") {
     assert.equal(auth, `Bearer ${TOKEN_MP}`);

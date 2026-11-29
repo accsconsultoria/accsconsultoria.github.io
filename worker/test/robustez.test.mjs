@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { after, before, describe, test } from "node:test";
 import {
-  DOWNLOAD, SCHEMA, SITE, TOKEN_MP, agora, assinar, cron, emailsPara, eventosDoPedido, iniciar, linksDoPedido, novoMock, novoPedido,
+  CATALOGO, DOWNLOAD, SCHEMA, SITE, TOKEN_MP, agora, assinar, cron, emailsPara, eventosDoPedido, iniciar, linksDoPedido, novoMock, novoPedido,
   pagamento, pedidoNoBanco, postJson, req, tokenDoEmail, webhook
 } from "./helpers.mjs";
 import { manutencao } from "../src/manutencao.js";
@@ -93,7 +93,11 @@ describe("S1 — limitação de requisições", () => {
   test("limite por e-mail: o mesmo e-mail é limitado mesmo trocando de IP", async () => {
     const ctx = await iniciar({ RATE_IP_MAX: "1000", RATE_EMAIL_MAX: "2" });
     try {
-      for (let i = 1; i <= 2; i++) assert.equal((await postJson(ctx.mf, "/api/checkout", { slug: "livro-teste", email: "mesmo@exemplo.com" }, { "CF-Connecting-IP": `198.51.100.${i}` })).status, 200);
+      for (let i = 1; i <= 2; i++) {
+        assert.equal((await postJson(ctx.mf, "/api/checkout", { slug: "livro-teste", email: "mesmo@exemplo.com" }, { "CF-Connecting-IP": `198.51.100.${i}` })).status, 200);
+        // Torna o pedido não reaproveitável (F8), para medir o limite em tentativas que criam pedido novo.
+        await ctx.db.prepare("UPDATE orders SET checkout_url = NULL").run();
+      }
       const r = await postJson(ctx.mf, "/api/checkout", { slug: "livro-teste", email: "MESMO@exemplo.com" }, { "CF-Connecting-IP": "198.51.100.99" });
       assert.equal(r.status, 429, "maiúsculas/minúsculas contam como o mesmo e-mail");
       assert.equal((await postJson(ctx.mf, "/api/checkout", { slug: "livro-teste", email: "outro@exemplo.com" }, { "CF-Connecting-IP": "198.51.100.99" })).status, 200);
@@ -154,8 +158,8 @@ describe("S5 — janela de tolerância da assinatura do webhook", () => {
     return { p, orderId, resposta: await webhook(ctx.mf, p.id, { ts }) };
   };
 
-  test("assinatura válida mas antiga (2 h) ou do futuro (1 h) é recusada — o pedido não muda", async () => {
-    const antigo = await comTs(-7200);
+  test("assinatura válida mas antiga (26 h, além dos reenvios do Mercado Pago) ou do futuro (1 h) é recusada — o pedido não muda", async () => {
+    const antigo = await comTs(-26 * 3600);
     assert.equal(antigo.resposta.status, 401);
     assert.equal((await pedidoNoBanco(ctx, antigo.orderId)).status, "created");
     assert.ok(!ctx.mock.consultas.includes(antigo.p.id), "nem sequer consulta o Mercado Pago");
@@ -167,6 +171,14 @@ describe("S5 — janela de tolerância da assinatura do webhook", () => {
     assert.equal((await comTs(-300)).resposta.status, 200);
     assert.equal((await comTs(120)).resposta.status, 200);
     assert.equal((await comTs(-60, "ms")).resposta.status, 200);
+  });
+
+  test("F6: reenvio do Mercado Pago com o timestamp original (2 h e 24 h depois) é aceito e processado", async () => {
+    for (const atras of [-2 * 3600, -24 * 3600]) {
+      const { orderId, resposta } = await comTs(atras);
+      assert.equal(resposta.status, 200, `${atras} s`);
+      assert.equal((await pedidoNoBanco(ctx, orderId)).status, "paid", "o estado real é consultado e aplicado");
+    }
   });
 
   test("a janela é configurável: com 30 s, uma notificação de 60 s atrás é recusada", async () => {
@@ -182,7 +194,7 @@ describe("S5 — janela de tolerância da assinatura do webhook", () => {
   test("uma notificação capturada e reenviada depois da janela não passa", async () => {
     const { orderId } = await novoPedido(ctx);
     const p = pagamento(ctx, orderId);
-    const capturado = assinar(p.id, { ts: String(agora() - 3000) });
+    const capturado = assinar(p.id, { ts: String(agora() - 26 * 3600) });
     const r = await req(ctx.mf, `/webhook/mercadopago?data.id=${p.id}&type=payment`, { method: "POST", headers: capturado, body: "{}" });
     assert.equal(r.status, 401);
   });
@@ -629,7 +641,7 @@ describe("B10 e padronização — ambientes separados e nomes decididos", () =>
     assert.equal((toml.match(/^enabled = false/gm) || []).length, 3);
     assert.equal((toml.match(/crons = \["\*\/10 \* \* \* \*"\]/g) || []).length, 2);
     assert.equal((toml.match(/^DOWNLOAD_ORIGIN = ""$/gm) || []).length, 2, "sem origem neutra configurada o checkout fica desativado");
-    assert.equal((toml.match(/^CATALOG_JSON = "\[\]"$/gm) || []).length, 2, "nenhum preço embutido");
+    assert.ok(!/^\s*CATALOG_JSON\s*=/m.test(toml), "nenhum preço no wrangler.toml: o catálogo vem do arquivo gerado a partir da fonte única");
   });
 
   test("não restam referências ao binding antigo FILES nem aos nomes antigos de recursos", () => {
@@ -1051,5 +1063,167 @@ describe("F2 — falha na consulta ao Mercado Pago nunca é tratada como ausênc
       await manutencao(ambiente);
       assert.equal(await pedidoNoBanco(ctx, orderId), null, "lista vazia legítima: aí sim o pedido é encerrado");
     } finally { globalThis.fetch = original; await ctx.mf.dispose(); }
+  });
+});
+
+/* ===================================================================== F4, F5 e F8 */
+describe("F4 — tempo limite das chamadas externas", () => {
+  test("Mercado Pago sem resposta no checkout: 502 rápido e o pedido não fica reaproveitável", async () => {
+    const ctx = await iniciar({ HTTP_TIMEOUT_MS: "150" });
+    try {
+      ctx.mock.atraso["api.mercadopago.com"] = 3000;
+      const inicio = Date.now();
+      const r = await postJson(ctx.mf, "/api/checkout", { slug: "livro-teste", email: "lento@exemplo.com" });
+      assert.equal(r.status, 502);
+      assert.ok(Date.now() - inicio < 2000, `respondeu em ${Date.now() - inicio} ms`);
+      const { n } = await ctx.db.prepare("SELECT COUNT(*) AS n FROM orders WHERE checkout_url IS NOT NULL").first();
+      assert.equal(n, 0, "sem endereço de pagamento gravado");
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("Mercado Pago lento no webhook: 5xx (o Mercado Pago repete) e, ao normalizar, o pagamento é aplicado", async () => {
+    const ctx = await iniciar({ HTTP_TIMEOUT_MS: "150" });
+    try {
+      const { orderId } = await novoPedido(ctx);
+      const p = pagamento(ctx, orderId);
+      ctx.mock.atraso["api.mercadopago.com"] = 3000;
+      const inicio = Date.now();
+      assert.equal((await webhook(ctx.mf, p.id)).status, 500);
+      assert.ok(Date.now() - inicio < 2000);
+      assert.equal((await pedidoNoBanco(ctx, orderId)).status, "created");
+      ctx.mock.atraso["api.mercadopago.com"] = 0;
+      assert.equal((await webhook(ctx.mf, p.id)).status, 200);
+      assert.equal((await pedidoNoBanco(ctx, orderId)).status, "paid");
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("Resend lento na entrega: 5xx sem entrega; ao normalizar, entrega uma única vez", async () => {
+    const ctx = await iniciar({ HTTP_TIMEOUT_MS: "150" });
+    try {
+      const { orderId, email } = await novoPedido(ctx);
+      const p = pagamento(ctx, orderId);
+      ctx.mock.atraso["api.resend.com"] = 3000;
+      assert.ok((await webhook(ctx.mf, p.id)).status >= 500);
+      assert.equal((await pedidoNoBanco(ctx, orderId)).delivered_at, null);
+      ctx.mock.atraso["api.resend.com"] = 0;
+      assert.equal((await webhook(ctx.mf, p.id)).status, 200);
+      assert.equal(emailsPara(ctx, email).length, 1);
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("o tempo limite está configurado nos dois ambientes e aplicado a todas as chamadas externas", () => {
+    const toml = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
+    assert.equal((toml.match(/^HTTP_TIMEOUT_MS = "6000"$/gm) || []).length, 2);
+    for (const arquivo of ["../src/mp.js", "../src/email.js"]) {
+      const fonte = readFileSync(new URL(arquivo, import.meta.url), "utf8");
+      assert.equal((fonte.match(/await fetch\(/g) || []).length, (fonte.match(/signal: sinalTempo\(env\)/g) || []).length, `${arquivo}: toda chamada tem tempo limite`);
+    }
+  });
+});
+
+describe("F5 — data.id do webhook no corpo quando a URL não o traz", () => {
+  let ctx;
+  before(async () => { ctx = await iniciar(); });
+  after(async () => { await ctx.mf.dispose(); });
+
+  const semIdNaUrl = (paymentId, assinarComo = paymentId) =>
+    req(ctx.mf, "/webhook/mercadopago", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...assinar(assinarComo) },
+      body: JSON.stringify({ type: "payment", action: "payment.updated", data: { id: paymentId } })
+    });
+
+  test("notificação só com o corpo é validada e processada", async () => {
+    const { orderId } = await novoPedido(ctx);
+    const p = pagamento(ctx, orderId);
+    assert.equal((await semIdNaUrl(p.id)).status, 200);
+    assert.equal((await pedidoNoBanco(ctx, orderId)).status, "paid");
+  });
+
+  test("id do corpo diferente do assinado é recusado; tipo diferente de payment no corpo é ignorado", async () => {
+    const { orderId } = await novoPedido(ctx);
+    const p = pagamento(ctx, orderId);
+    assert.equal((await semIdNaUrl(p.id, "outro123")).status, 401);
+    assert.equal((await pedidoNoBanco(ctx, orderId)).status, "created");
+    const r = await req(ctx.mf, "/webhook/mercadopago", {
+      method: "POST", headers: { "Content-Type": "application/json", ...assinar("mo1") },
+      body: JSON.stringify({ type: "merchant_order", data: { id: "mo1" } })
+    });
+    assert.equal(r.status, 200);
+    assert.equal((await r.json()).ignorado, "merchant_order");
+  });
+
+  test("com id na URL, vale o da URL (o corpo não substitui o valor assinado)", async () => {
+    const { orderId } = await novoPedido(ctx);
+    const p = pagamento(ctx, orderId);
+    const r = await req(ctx.mf, `/webhook/mercadopago?data.id=${p.id}&type=payment`, {
+      method: "POST", headers: { "Content-Type": "application/json", ...assinar(p.id) },
+      body: JSON.stringify({ type: "payment", data: { id: "outro999" } })
+    });
+    assert.equal(r.status, 200);
+    assert.equal((await pedidoNoBanco(ctx, orderId)).status, "paid");
+  });
+});
+
+describe("F8 — cliques repetidos reaproveitam o pedido aberto", () => {
+  const DOIS = JSON.stringify([...CATALOGO, { slug: "livro-dois", title: "Livro Dois", priceCents: 2990, files: [{ key: "livro-dois/v1.pdf", name: "V1" }] }]);
+  const contar = async (ctx) => (await ctx.db.prepare("SELECT COUNT(*) AS n FROM orders").first()).n;
+  const comprar = (ctx, email, slug = "livro-teste") => postJson(ctx.mf, "/api/checkout", { slug, email });
+
+  test("mesmo e-mail e produto: mesmo endereço de pagamento, um pedido, uma preferência e sem consumir o limite", async () => {
+    const ctx = await iniciar({ RATE_EMAIL_MAX: "1", RATE_IP_MAX: "1" });
+    try {
+      const urls = [];
+      for (const email of ["repete@exemplo.com", "Repete@Exemplo.com", "repete@exemplo.com"]) {
+        const r = await comprar(ctx, email);
+        assert.equal(r.status, 200, "limite 1: só o primeiro clique conta");
+        urls.push((await r.json()).url);
+      }
+      assert.equal(new Set(urls).size, 1);
+      assert.equal(await contar(ctx), 1);
+      assert.equal(ctx.mock.preferencias.length, 1);
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("outro e-mail ou outro produto geram pedido próprio", async () => {
+    const ctx = await iniciar({ CATALOG_JSON: DOIS });
+    try {
+      const a = await (await comprar(ctx, "a@exemplo.com")).json();
+      const b = await (await comprar(ctx, "b@exemplo.com")).json();
+      const c = await (await comprar(ctx, "a@exemplo.com", "livro-dois")).json();
+      assert.equal(new Set([a.url, b.url, c.url]).size, 3);
+      assert.equal(await contar(ctx), 3);
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("não reaproveita: pedido com pagamento iniciado, antigo, com preço diferente ou com preferência perto de expirar", async () => {
+    const ctx = await iniciar();
+    try {
+      const casos = [
+        ["pagamento iniciado", "UPDATE orders SET status = 'pending'"],
+        ["mais de 30 min", `UPDATE orders SET created_at = ${agora() - 1900}`],
+        ["preço mudou", "UPDATE orders SET amount_cents = 1234"],
+        ["preferência perto de expirar", `UPDATE orders SET preference_expires_at = ${agora() + 600}`]
+      ];
+      for (const [nome, sql] of casos) {
+        const email = `nr-${nome.replace(/\W+/g, "-")}@exemplo.com`;
+        const primeira = await (await comprar(ctx, email)).json();
+        await ctx.db.prepare(`${sql} WHERE email = ?`).bind(email).run();
+        const segunda = await (await comprar(ctx, email)).json();
+        assert.notEqual(segunda.url, primeira.url, nome);
+      }
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("o pedido reaproveitado é pago e entregue normalmente, uma única vez", async () => {
+    const ctx = await iniciar();
+    try {
+      await comprar(ctx, "paga@exemplo.com");
+      await comprar(ctx, "paga@exemplo.com");
+      const { id } = await ctx.db.prepare("SELECT id FROM orders WHERE email = 'paga@exemplo.com'").first();
+      const p = pagamento(ctx, id);
+      assert.equal((await webhook(ctx.mf, p.id)).status, 200);
+      assert.equal(emailsPara(ctx, "paga@exemplo.com").length, 1);
+    } finally { await ctx.mf.dispose(); }
   });
 });

@@ -1,7 +1,7 @@
 /* =========================================================
    IDENTIDADE EDITORIAL — funções compartilhadas
    Página inicial e catálogo usam estas funções para ler o
-   cadastro (data/publicacoes.json), montar os cartões e os
+   cadastro (data/vitrine.json, gerada do catálogo único), montar os cartões e os
    links de WhatsApp. Para cadastrar uma nova publicação basta
    editar o JSON; nada aqui precisa mudar.
    ========================================================= */
@@ -91,7 +91,9 @@
      (a última cadastrada é considerada o lançamento mais recente). */
   const carregar = async (raiz) => {
     try {
-      const resposta = await fetch(`${raiz}data/publicacoes.json`, { cache: "no-cache" });
+      // Vitrine GERADA a partir do catálogo único (data/publicacoes.json) por tools/catalogo.mjs:
+      // só produtos ativos, só campos públicos e preço formatado a partir de precoCentavos.
+      const resposta = await fetch(`${raiz}data/vitrine.json`, { cache: "no-cache" });
       if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
       const dados = await resposta.json();
       if (!Array.isArray(dados && dados.publicacoes)) throw new Error("Estrutura inválida");
@@ -179,12 +181,15 @@
   /* ---------- Compra online (Mercado Pago, via backend de checkout) ---------- */
   let cacheCompra = null;
 
+  /* Tempo limite das chamadas ao backend: sem resposta, a página mostra erro e reativa o botão. */
+  const comTempoLimite = (ms) => (typeof AbortSignal !== "undefined" && AbortSignal.timeout ? { signal: AbortSignal.timeout(ms) } : {});
+
   /* Produtos vendáveis online: só os que têm preço e arquivo cadastrados no backend. */
   const catalogoCompra = async () => {
     if (!CONFIG.checkoutApi) return new Map();
     if (cacheCompra) return cacheCompra;
     try {
-      const resposta = await fetch(`${CONFIG.checkoutApi}/api/catalogo`);
+      const resposta = await fetch(`${CONFIG.checkoutApi}/api/catalogo`, comTempoLimite(10000));
       if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
       const dados = await resposta.json();
       cacheCompra = new Map((dados.produtos || []).map((p) => [p.slug, p]));
@@ -200,7 +205,8 @@
     const resposta = await fetch(`${CONFIG.checkoutApi}/api/checkout`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ slug, email })
+      body: JSON.stringify({ slug, email }),
+      ...comTempoLimite(20000)
     });
     const dados = await resposta.json().catch(() => ({}));
     if (!resposta.ok || !dados.url) {

@@ -1,0 +1,23 @@
+# Trava no GitHub: recusa PDFs de venda, credenciais e catálogo inconsistente em todo push e pull request.
+# Somente leitura: não usa segredos, não publica e não faz deploy.
+name: Verificar catálogo e segredos
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sem PDF de venda nem credencial no repositório
+        run: node tools/verificar-repositorio.mjs
+      - name: Catálogo válido e derivados atualizados
+        run: node tools/catalogo.mjs verificar

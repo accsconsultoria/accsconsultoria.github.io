@@ -8,6 +8,8 @@ import {
 } from "./util.js";
 
 const MAX_CORPO = 4096;
+/* F8: janela em que cliques repetidos (mesmo e-mail e produto) reaproveitam o pedido aberto. */
+const REUSO_SEGUNDOS = 1800;
 
 /* ---------- Utilidades de rota ---------- */
 
@@ -49,6 +51,20 @@ const rotaCheckout = async (request, env) => {
   const produto = carregarCatalogo(env).get(slug); // preço SEMPRE do servidor; qualquer valor enviado é ignorado
   if (!produto) return json({ erro: "produto_indisponivel" }, 404, cors);
 
+  // F8: clique repetido do mesmo e-mail para o mesmo produto (e mesmo preço) reaproveita o pedido ainda aberto
+  // e o mesmo endereço de pagamento: nenhum pedido ou preferência nova, nenhum consumo do limite de requisições.
+  const instante = now();
+  const aberto = await env.DB.prepare(
+    `SELECT id, checkout_url FROM orders
+      WHERE email = ? AND slug = ? AND amount_cents = ? AND status = 'created' AND checkout_url IS NOT NULL
+        AND created_at > ? AND preference_expires_at > ?
+      ORDER BY created_at DESC LIMIT 1`
+  ).bind(email, slug, produto.priceCents, instante - REUSO_SEGUNDOS, instante + 3600).first();
+  if (aberto) {
+    log("pedido_reaproveitado", { pedido: aberto.id });
+    return json({ url: aberto.checkout_url }, 200, cors);
+  }
+
   // 3) Limitação de requisições, só para tentativas que criariam pedido (por IP e por e-mail).
   const ip = request.headers.get("CF-Connecting-IP") || "desconhecido";
   const porIp = await consumir(env, await chaveHash("ip", ip), intVar(env.RATE_IP_MAX, 10), intVar(env.RATE_IP_WINDOW_SECONDS, 600));
@@ -75,7 +91,8 @@ const rotaCheckout = async (request, env) => {
 
   try {
     const preferencia = await criarPreferencia(env, { pedido, produto });
-    await env.DB.prepare("UPDATE orders SET preference_id = ?, updated_at = ? WHERE id = ?").bind(preferencia.id, now(), pedido.id).run();
+    await env.DB.prepare("UPDATE orders SET preference_id = ?, checkout_url = ?, updated_at = ? WHERE id = ?")
+      .bind(preferencia.id, preferencia.url, now(), pedido.id).run();
     return json({ url: preferencia.url }, 200, cors);
   } catch (erro) {
     log("preferencia_falhou", { pedido: pedido.id, erro: String(erro.message) });
@@ -84,14 +101,18 @@ const rotaCheckout = async (request, env) => {
 };
 
 const rotaWebhook = async (request, env, url) => {
-  if (!(await validarAssinatura(env, request, url))) {
+  // F5: data.id e tipo vêm da URL; se ela não os trouxer, valem os do corpo (o mesmo id coberto pela assinatura).
+  const corpo = await lerJson(request);
+  const idCorpo = corpo?.data?.id;
+  const idDoCorpo = idCorpo === undefined || idCorpo === null ? "" : String(idCorpo);
+  if (!(await validarAssinatura(env, request, url, idDoCorpo))) {
     log("assinatura_invalida");
     return json({ erro: "assinatura_invalida" }, 401);
   }
-  const tipo = url.searchParams.get("type") || url.searchParams.get("topic");
+  const tipo = url.searchParams.get("type") || url.searchParams.get("topic") || (typeof corpo?.type === "string" ? corpo.type : "");
   if (tipo && tipo !== "payment") return json({ ok: true, ignorado: tipo });
 
-  const paymentId = url.searchParams.get("data.id"); // o mesmo valor coberto pela assinatura
+  const paymentId = url.searchParams.get("data.id") || idDoCorpo; // o mesmo valor coberto pela assinatura
   if (!paymentId) return json({ erro: "sem_pagamento" }, 400);
 
   try {
