@@ -1,4 +1,10 @@
-import { ErroConfiguracao, escHtml, intVar, origemDownload } from "./util.js";
+import { ErroConfiguracao, brl, escHtml, intVar, origemDownload, sha256Hex } from "./util.js";
+
+const MOTIVOS = {
+  pedido_desconhecido: "pedido não encontrado",
+  sem_referencia: "pagamento sem referência de pedido",
+  valor_divergente: "valor ou moeda diferentes do pedido"
+};
 
 /* Envia os links individuais pelo Resend (https://resend.com).
    - Os links usam DOWNLOAD_ORIGIN (origem neutra, sem a sigla da marca anterior).
@@ -52,4 +58,38 @@ export const enviarEntrega = async (env, { pedido, produto, token }) => {
     })
   });
   if (!resposta.ok) throw new Error(`Falha no envio de e-mail (HTTP ${resposta.status})`);
+};
+
+/* Aviso ao responsável sobre ocorrências financeiras abertas (resumo de até 20 linhas).
+   Não contém dados pessoais do comprador nem links de download. A chave de idempotência depende do
+   conjunto de ocorrências e do número de avisos já enviados: repetir a mesma tentativa não duplica o e-mail. */
+export const enviarAlerta = async (env, { destino, incidentes }) => {
+  const linhas = incidentes.map((i) => {
+    const valor = Number.isInteger(i.amount_cents) ? brl(i.amount_cents) : "?";
+    const esperado = Number.isInteger(i.expected_cents) ? ` (esperado ${brl(i.expected_cents)})` : "";
+    return `Pagamento ${i.payment_id} — ${MOTIVOS[i.reason] || i.reason} — ${valor}${esperado} — status ${i.status}` +
+      ` — referência ${i.external_reference || "(nenhuma)"} — data ${i.payment_date || "n/d"}`;
+  });
+  const chave = (await sha256Hex(incidentes.map((i) => `${i.payment_id}:${i.alert_count}`).join("|"))).slice(0, 32);
+  const assunto = `Atenção: ${incidentes.length} ocorrência(s) financeira(s) no checkout`;
+  const orientacao =
+    "Nenhum produto foi entregue por causa dessas ocorrências. Consulte o Mercado Pago e decida (veja a seção " +
+    "'Ocorrências financeiras' do CHECKOUT.md). O aviso se repete enquanto a ocorrência estiver aberta.";
+
+  const resposta = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+      "Idempotency-Key": `alerta-${chave}`
+    },
+    body: JSON.stringify({
+      from: env.EMAIL_FROM,
+      to: [destino],
+      subject: assunto,
+      html: `<p>${escHtml(orientacao)}</p><ul>${linhas.map((l) => `<li>${escHtml(l)}</li>`).join("")}</ul>`,
+      text: [orientacao, "", ...linhas].join("\n")
+    })
+  });
+  if (!resposta.ok) throw new Error(`Falha no envio do alerta (HTTP ${resposta.status})`);
 };

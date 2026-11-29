@@ -61,11 +61,17 @@ const rotaCheckout = async (request, env) => {
     return json({ erro: "muitas_tentativas" }, 429, { ...cors, "Retry-After": String(espera) });
   }
 
-  const pedido = { id: crypto.randomUUID(), slug, email, amount_cents: produto.priceCents };
+  // O limite da preferência é gravado ANTES de chamar o Mercado Pago: mesmo que a resposta se perca,
+  // o pedido sabe até quando um pagamento ainda pode surgir (usado pela retenção).
   const agora = now();
+  const pedido = {
+    id: crypto.randomUUID(), slug, email, amount_cents: produto.priceCents,
+    created_at: agora, expires_at: agora + intVar(env.PREFERENCE_TTL_HOURS, 48) * 3600
+  };
   await env.DB.prepare(
-    "INSERT INTO orders (id, slug, email, amount_cents, currency, status, created_at, updated_at) VALUES (?, ?, ?, ?, 'BRL', 'created', ?, ?)"
-  ).bind(pedido.id, slug, email, pedido.amount_cents, agora, agora).run();
+    `INSERT INTO orders (id, slug, email, amount_cents, currency, status, preference_expires_at, created_at, updated_at)
+     VALUES (?, ?, ?, ?, 'BRL', 'created', ?, ?, ?)`
+  ).bind(pedido.id, slug, email, pedido.amount_cents, pedido.expires_at, agora, agora).run();
 
   try {
     const preferencia = await criarPreferencia(env, { pedido, produto });

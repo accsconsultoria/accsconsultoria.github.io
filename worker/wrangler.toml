@@ -53,6 +53,13 @@ WEBHOOK_TOLERANCE_SECONDS = "900"
 # Retenção de dados pessoais (valores iniciais; validar com o proprietário/assessoria jurídica).
 RETENTION_UNPAID_DAYS = "30"
 RETENTION_PERSONAL_DATA_DAYS = "1825"
+# Validade da preferência de pagamento (horas): depois disso o link do Mercado Pago deixa de iniciar novos
+# pagamentos. Pagamentos já criados continuam valendo. Manter bem abaixo de 7 dias (janela de reconciliação).
+PREFERENCE_TTL_HOURS = "48"
+# Aviso por e-mail sobre ocorrências financeiras (pagamento sem pedido ou com valor divergente).
+# Vazio = usa SUPPORT_EMAIL. O aviso se repete a cada ALERT_REMINDER_HOURS enquanto a ocorrência estiver aberta.
+ALERT_EMAIL = ""
+ALERT_REMINDER_HOURS = "24"
 # Preços e arquivos: veja catalog.example.json. Enquanto estiver vazio, nenhum produto é vendável.
 CATALOG_JSON = "[]"
 
@@ -95,6 +102,13 @@ RATE_EMAIL_WINDOW_SECONDS = "3600"
 WEBHOOK_TOLERANCE_SECONDS = "900"
 RETENTION_UNPAID_DAYS = "30"
 RETENTION_PERSONAL_DATA_DAYS = "1825"
+# Validade da preferência de pagamento (horas): depois disso o link do Mercado Pago deixa de iniciar novos
+# pagamentos. Pagamentos já criados continuam valendo. Manter bem abaixo de 7 dias (janela de reconciliação).
+PREFERENCE_TTL_HOURS = "48"
+# Aviso por e-mail sobre ocorrências financeiras (pagamento sem pedido ou com valor divergente).
+# Vazio = usa SUPPORT_EMAIL. O aviso se repete a cada ALERT_REMINDER_HOURS enquanto a ocorrência estiver aberta.
+ALERT_EMAIL = ""
+ALERT_REMINDER_HOURS = "24"
 CATALOG_JSON = "[]"
 
 [[env.homologacao.d1_databases]]

@@ -10,8 +10,14 @@ const tiposExcluidos = (env) => {
   return excluidos.map((id) => ({ id }));
 };
 
+/* Data/hora ISO 8601 com deslocamento explícito (ex.: 2026-01-31T12:00:00.000+00:00), formato dos
+   campos de expiração da preferência. */
+const isoComDeslocamento = (segundos) => new Date(segundos * 1000).toISOString().replace("Z", "+00:00");
+
 /* Cria a preferência de pagamento. O valor vem do catálogo do servidor.
-   Parcelamento: condições padrão do Mercado Pago (nenhum número de parcelas é imposto). */
+   Parcelamento: condições padrão do Mercado Pago (nenhum número de parcelas é imposto).
+   Expiração: a preferência só aceita iniciar pagamento até `pedido.expires_at` (PREFERENCE_TTL_HOURS).
+   Pagamentos já criados antes disso continuam valendo e são conciliados normalmente. */
 export const criarPreferencia = async (env, { pedido, produto }) => {
   const corpo = {
     items: [
@@ -33,6 +39,9 @@ export const criarPreferencia = async (env, { pedido, produto }) => {
     },
     auto_return: "approved",
     binary_mode: false,
+    expires: true,
+    expiration_date_from: isoComDeslocamento(pedido.created_at),
+    expiration_date_to: isoComDeslocamento(pedido.expires_at),
     payment_methods: { excluded_payment_types: tiposExcluidos(env) }
   };
 
@@ -47,7 +56,9 @@ export const criarPreferencia = async (env, { pedido, produto }) => {
   });
   if (!resposta.ok) throw new Error(`Mercado Pago recusou a preferência (HTTP ${resposta.status})`);
   const dados = await resposta.json();
-  const url = env.MP_ENV === "test" && dados.sandbox_init_point ? dados.sandbox_init_point : dados.init_point;
+  // A resposta também traz `sandbox_init_point`, mas esse campo está obsoleto e NÃO é usado: o redirecionamento
+  // é sempre por `init_point`, tanto em teste (credenciais e usuários de teste) quanto em produção.
+  const url = dados.init_point;
   if (!dados.id || !url) throw new Error("Resposta inesperada do Mercado Pago ao criar a preferência");
   return { id: String(dados.id), url };
 };
@@ -68,7 +79,10 @@ export const buscarPagamentos = async (env, orderId) => {
   const resposta = await fetch(url, { headers: { Authorization: `Bearer ${env.MP_ACCESS_TOKEN}` } });
   if (!resposta.ok) throw new Error(`Falha na busca de pagamentos (HTTP ${resposta.status})`);
   const dados = await resposta.json();
-  return Array.isArray(dados.results) ? dados.results : [];
+  // Resposta sem a lista `results` é FALHA da consulta, nunca "nenhum pagamento": só uma lista vazia
+  // devolvida pelo Mercado Pago pode ser tratada como ausência de pagamento (a retenção depende disso).
+  if (!dados || !Array.isArray(dados.results)) throw new Error("Resposta inesperada na busca de pagamentos");
+  return dados.results;
 };
 
 /* Validação da assinatura do webhook (cabeçalho x-signature):

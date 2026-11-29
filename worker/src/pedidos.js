@@ -1,5 +1,6 @@
 import { carregarCatalogo } from "./catalog.js";
 import { enviarEntrega } from "./email.js";
+import { registrarIncidente } from "./incidentes.js";
 import { ErroConfiguracao, intVar, log, now, origemDownload, sha256Hex, tokenDeEntrega } from "./util.js";
 
 /* Entrega em andamento por outro processo: o webhook deve responder 5xx para o Mercado Pago repetir. */
@@ -109,16 +110,26 @@ export const entregar = async (env, orderId) => {
 
 /* ---------- Pagamentos ---------- */
 
-/* Aplica o estado de um pagamento JÁ consultado no Mercado Pago. Idempotente. */
+/* Aplica o estado de um pagamento JÁ consultado no Mercado Pago. Idempotente.
+   Pagamento que não se liga com segurança a um pedido (inexistente, sem referência, valor/moeda
+   divergentes) vira uma ocorrência financeira PERSISTENTE (payment_incidents) e nunca entrega nada.
+   Se a gravação falhar, o erro sobe e o webhook responde 5xx: o Mercado Pago repete a notificação. */
 export const processarPagamento = async (env, pagamento) => {
-  const pedido = await obterPedido(env, String(pagamento.external_reference || ""));
+  const referencia = String(pagamento.external_reference || "");
+  const pedido = referencia ? await obterPedido(env, referencia) : null;
+  const centavos = Math.round(Number(pagamento.transaction_amount) * 100);
+  const valorCents = Number.isFinite(centavos) ? centavos : null;
+
   if (!pedido) {
-    log("pedido_desconhecido", { pagamento: pagamento.id });
-    return "pedido_desconhecido";
+    const motivo = referencia ? "pedido_desconhecido" : "sem_referencia";
+    await registrarIncidente(env, { pagamento, motivo, valorCents });
+    log(motivo, { pagamento: pagamento.id, status: pagamento.status });
+    return motivo;
   }
 
-  const centavos = Math.round(Number(pagamento.transaction_amount) * 100);
   if (pagamento.currency_id !== "BRL" || centavos !== pedido.amount_cents) {
+    await registrarIncidente(env, { pagamento, motivo: "valor_divergente", pedido, valorCents });
+    await marcarRevisao(env, pedido.id, "pagamento_valor_divergente");
     log("valor_divergente", { pedido: pedido.id, pagamento: pagamento.id, recebido: centavos, esperado: pedido.amount_cents });
     return "valor_divergente";
   }

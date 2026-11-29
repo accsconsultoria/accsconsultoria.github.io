@@ -5,9 +5,11 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { after, before, describe, test } from "node:test";
 import {
-  DOWNLOAD, SITE, agora, assinar, cron, emailsPara, eventosDoPedido, iniciar, linksDoPedido, novoMock, novoPedido,
+  DOWNLOAD, SCHEMA, SITE, TOKEN_MP, agora, assinar, cron, emailsPara, eventosDoPedido, iniciar, linksDoPedido, novoMock, novoPedido,
   pagamento, pedidoNoBanco, postJson, req, tokenDoEmail, webhook
 } from "./helpers.mjs";
+import { manutencao } from "../src/manutencao.js";
+import { buscarPagamentos } from "../src/mp.js";
 
 const contarPedidos = async (ctx) => (await ctx.db.prepare("SELECT COUNT(*) AS n FROM orders").first()).n;
 const semear = (ctx, o) =>
@@ -652,5 +654,402 @@ describe("B10 e padronização — ambientes separados e nomes decididos", () =>
     for (const arq of readdirSync(new URL("../src/", import.meta.url))) {
       assert.ok(!/installments/.test(readFileSync(new URL(`../src/${arq}`, import.meta.url), "utf8")), `installments em ${arq}`);
     }
+  });
+});
+
+/* ===================================================================== F2 */
+/* Ocorrências financeiras persistentes, expiração da preferência e retenção segura.
+   Mercado Pago e Resend são simulados; o Worker, o D1 e a rotina agendada são reais (Miniflare). */
+const DONO = "responsavel@site.test";
+const DIA = 86400;
+const incidenteDe = (ctx, id) => ctx.db.prepare("SELECT * FROM payment_incidents WHERE payment_id = ?").bind(String(id)).first();
+const contar = async (ctx, tabela, onde = "1=1") => (await ctx.db.prepare(`SELECT COUNT(*) AS n FROM ${tabela} WHERE ${onde}`).first()).n;
+const avisos = (ctx) => ctx.mock.emails.filter((e) => e.subject.startsWith("Atenção:"));
+const comprasEnviadas = (ctx) => ctx.mock.emails.filter((e) => !e.subject.startsWith("Atenção:"));
+
+describe("F2 — pedido desconhecido, sem referência, valor divergente e notificações duplicadas", () => {
+  let ctx;
+  before(async () => { ctx = await iniciar({ ALERT_EMAIL: DONO }); });
+  after(async () => { await ctx.mf.dispose(); });
+
+  test("pedido desconhecido: registra identificador, referência, valor, status, data e motivo; nada é entregue", async () => {
+    const p = pagamento(ctx, "pedido-inexistente-1", { id: "pdesc1" });
+    p.date_approved = "2026-11-29T10:00:00.000-03:00";
+    const r = await webhook(ctx.mf, p.id);
+    assert.equal(r.status, 200);
+    assert.equal((await r.json()).resultado, "pedido_desconhecido");
+    const i = await incidenteDe(ctx, "pdesc1");
+    assert.equal(i.reason, "pedido_desconhecido");
+    assert.equal(i.external_reference, "pedido-inexistente-1");
+    assert.equal(i.amount_cents, 4990);
+    assert.equal(i.currency, "BRL");
+    assert.equal(i.status, "approved");
+    assert.equal(i.payment_date, "2026-11-29T10:00:00.000-03:00");
+    assert.equal(i.order_id, null);
+    assert.equal(i.resolution, "open");
+    assert.equal(i.occurrences, 1);
+    assert.ok(i.first_seen_at > 0 && i.last_seen_at >= i.first_seen_at);
+    assert.equal(await pedidoNoBanco(ctx, "pedido-inexistente-1"), null, "nenhum pedido é inventado");
+    assert.equal(comprasEnviadas(ctx).length, 0, "nenhuma entrega");
+    assert.equal(await contar(ctx, "download_links"), 0);
+  });
+
+  test("pagamento sem referência de pedido também é registrado (motivo próprio)", async () => {
+    const p = pagamento(ctx, "", { id: "psem1" });
+    const r = await webhook(ctx.mf, p.id);
+    assert.equal(r.status, 200);
+    assert.equal((await r.json()).resultado, "sem_referencia");
+    const i = await incidenteDe(ctx, "psem1");
+    assert.equal(i.reason, "sem_referencia");
+    assert.equal(i.external_reference, "");
+    assert.equal(comprasEnviadas(ctx).length, 0);
+  });
+
+  test("valor divergente: registra pagamento e pedido, marca análise e não entrega; moeda divergente idem", async () => {
+    const a = await novoPedido(ctx);
+    pagamento(ctx, a.orderId, { id: "pdiv1", valor: 1 });
+    const r = await webhook(ctx.mf, "pdiv1");
+    assert.equal(r.status, 200);
+    assert.equal((await r.json()).resultado, "valor_divergente");
+    const i = await incidenteDe(ctx, "pdiv1");
+    assert.equal(i.reason, "valor_divergente");
+    assert.equal(i.order_id, a.orderId);
+    assert.equal(i.external_reference, a.orderId);
+    assert.equal(i.amount_cents, 100);
+    assert.equal(i.expected_cents, 4990);
+    const pedido = await pedidoNoBanco(ctx, a.orderId);
+    assert.equal(pedido.status, "created", "o pedido não vira pago");
+    assert.equal(pedido.review_status, "needs_review");
+    assert.equal(pedido.review_reason, "pagamento_valor_divergente");
+    assert.equal(emailsPara(ctx, a.email).length, 0);
+    assert.equal((await linksDoPedido(ctx, a.orderId)).length, 0);
+
+    const b = await novoPedido(ctx);
+    pagamento(ctx, b.orderId, { id: "pdiv2", moeda: "USD" });
+    await webhook(ctx.mf, "pdiv2");
+    const j = await incidenteDe(ctx, "pdiv2");
+    assert.equal(j.reason, "valor_divergente");
+    assert.equal(j.currency, "USD");
+    assert.equal(j.amount_cents, 4990);
+    assert.equal(emailsPara(ctx, b.email).length, 0);
+  });
+
+  test("notificações duplicadas e simultâneas: uma só ocorrência por pagamento, contagem correta, sem erro", async () => {
+    const p = pagamento(ctx, "pedido-inexistente-2", { id: "pdup1" });
+    const respostas = await Promise.all([1, 2, 3, 4, 5].map(() => webhook(ctx.mf, p.id)));
+    assert.deepEqual(respostas.map((r) => r.status), [200, 200, 200, 200, 200]);
+    assert.equal(await contar(ctx, "payment_incidents", "payment_id = 'pdup1'"), 1, "deduplicado por payment_id");
+    assert.equal((await incidenteDe(ctx, "pdup1")).occurrences, 5);
+    await webhook(ctx.mf, p.id);
+    assert.equal((await incidenteDe(ctx, "pdup1")).occurrences, 6);
+    assert.equal(comprasEnviadas(ctx).length, 0);
+  });
+
+  test("a ocorrência guarda o último status, sem perder a primeira observação nem o motivo", async () => {
+    const p = pagamento(ctx, "pedido-inexistente-4", { id: "pstat1", status: "pending" });
+    await webhook(ctx.mf, p.id);
+    const primeira = await incidenteDe(ctx, "pstat1");
+    p.status = "approved";
+    await webhook(ctx.mf, p.id);
+    const depois = await incidenteDe(ctx, "pstat1");
+    assert.equal(depois.status, "approved");
+    assert.equal(depois.reason, "pedido_desconhecido");
+    assert.equal(depois.first_seen_at, primeira.first_seen_at);
+    assert.equal(depois.occurrences, 2);
+  });
+
+  test("se a gravação da ocorrência falhar, o webhook responde 5xx (o Mercado Pago repete) e nada se perde", async () => {
+    const c = await iniciar({ ALERT_EMAIL: DONO });
+    try {
+      const criar = SCHEMA.match(/CREATE TABLE IF NOT EXISTS payment_incidents \([\s\S]*?\n\);/)[0];
+      await c.db.prepare("DROP TABLE payment_incidents").run();
+      const p = pagamento(c, "pedido-inexistente-3", { id: "pfalha1" });
+      assert.equal((await webhook(c.mf, p.id)).status, 500, "não confirma sucesso sem ter registrado");
+      await c.db.prepare(criar).run();
+      assert.equal((await webhook(c.mf, p.id)).status, 200, "a repetição registra");
+      assert.equal((await incidenteDe(c, "pfalha1")).reason, "pedido_desconhecido");
+    } finally { await c.mf.dispose(); }
+  });
+
+  test("a tabela não guarda dados pessoais e nenhum código apaga ocorrências ou eventos de pagamento", () => {
+    const tabela = SCHEMA.match(/CREATE TABLE IF NOT EXISTS payment_incidents \([\s\S]*?\n\);/)[0];
+    assert.ok(!/email|payer|cpf|name/i.test(tabela.replace(/^\s*--.*$/gm, "")), "sem colunas de dados pessoais");
+    const fontes = readdirSync(new URL("../src/", import.meta.url)).map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8")).join("\n");
+    assert.ok(!/DELETE\s+FROM\s+payment_(incidents|events)/i.test(fontes), "nenhum DELETE em tabelas financeiras");
+    assert.ok(!/DROP\s+TABLE|TRUNCATE/i.test(fontes), "nenhum DROP/TRUNCATE no código");
+  });
+});
+
+describe("F2 — expiração, retenção segura e pagamento tardio", () => {
+  test("pedido ainda sujeito a pagamento NÃO é apagado nem anonimizado e o pagamento tardio é entregue", async () => {
+    const ctx = await iniciar({ ALERT_EMAIL: DONO });
+    try {
+      const { orderId, email } = await novoPedido(ctx);
+      const t = agora();
+      // Muito antigo (40 dias) e nunca conferido com sucesso no Mercado Pago depois de expirar.
+      await ctx.db.prepare("UPDATE orders SET created_at = ?, preference_expires_at = ? WHERE id = ?").bind(t - 40 * DIA, t - 38 * DIA, orderId).run();
+      await cron(ctx); await cron(ctx);
+      const mantido = await pedidoNoBanco(ctx, orderId);
+      assert.ok(mantido, "o pedido continua existindo");
+      assert.equal(mantido.email, email, "e o e-mail não foi anonimizado");
+
+      pagamento(ctx, orderId, { id: "ptarde1" });
+      assert.equal((await webhook(ctx.mf, "ptarde1")).status, 200);
+      assert.equal((await pedidoNoBanco(ctx, orderId)).status, "paid");
+      assert.equal(emailsPara(ctx, email).length, 1, "entregue ao e-mail original");
+      assert.equal(await contar(ctx, "payment_incidents"), 0, "pedido existente não gera ocorrência");
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("pagamento tardio de pedido já encerrado e apagado: fica registrado, não entrega e o responsável é avisado", async () => {
+    const ctx = await iniciar({ ALERT_EMAIL: DONO });
+    try {
+      const { orderId, email } = await novoPedido(ctx);
+      const t = agora();
+      // Preferência expirada há 38 dias e consulta bem-sucedida DEPOIS da expiração: sem pagamento algum.
+      await ctx.db.prepare("UPDATE orders SET created_at = ?, preference_expires_at = ?, reconciled_ok_at = ? WHERE id = ?")
+        .bind(t - 40 * DIA, t - 38 * DIA, t - 37 * DIA, orderId).run();
+      await cron(ctx);
+      assert.equal(await pedidoNoBanco(ctx, orderId), null, "pedido encerrado de forma segura foi apagado");
+
+      pagamento(ctx, orderId, { id: "ptarde2" });
+      const r = await webhook(ctx.mf, "ptarde2");
+      assert.equal(r.status, 200);
+      const i = await incidenteDe(ctx, "ptarde2");
+      assert.equal(i.reason, "pedido_desconhecido");
+      assert.equal(i.external_reference, orderId);
+      assert.equal(i.amount_cents, 4990);
+      assert.equal(i.status, "approved");
+      assert.equal(emailsPara(ctx, email).length, 0, "nada foi entregue");
+      assert.equal(await contar(ctx, "download_links"), 0);
+
+      await cron(ctx);
+      const aviso = avisos(ctx);
+      assert.equal(aviso.length, 1, "o responsável foi avisado");
+      assert.deepEqual(aviso[0].to, [DONO]);
+      assert.ok(aviso[0].text.includes("ptarde2") && aviso[0].text.includes(orderId));
+      assert.ok(!aviso[0].text.includes(email) && !/\/d\/[\w-]{43}/.test(aviso[0].text), "sem e-mail do comprador nem links");
+      assert.equal((await incidenteDe(ctx, "ptarde2")).alert_count, 1);
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("retenção: só apaga pedido provadamente encerrado; preserva os que têm ocorrência e todo o histórico financeiro", async () => {
+    const ctx = await iniciar({ RETENTION_UNPAID_DAYS: "1", ALERT_EMAIL: DONO });
+    try {
+      const t = agora();
+      // `ult` (last_reconcile) recente impede que a própria rotina reconcilie o pedido neste ciclo,
+      // isolando a trava da retenção.
+      const base = (id, exp, ok, ult = null) => semear(ctx, { id, email: `${id}@exemplo.com`, status: "created", created_at: t - 3 * DIA })
+        .then(() => ctx.db.prepare("UPDATE orders SET preference_expires_at = ?, reconciled_ok_at = ?, last_reconcile = ? WHERE id = ?").bind(exp, ok, ult, id).run());
+      await base("ainda-valida", t + 3600, null, t);
+      await base("expirada-sem-consulta", t - 2 * DIA, null, t);
+      await base("consulta-antes-da-folga", t - 2 * DIA, t - 2 * DIA + 1800, t);
+      await base("encerrada-ok", t - 2 * DIA, t - 2 * DIA + 7200, t);
+      await base("encerrada-com-ocorrencia", t - 2 * DIA, t - 2 * DIA + 7200, t);
+      await base("expirada-dentro-da-janela", t - 2 * DIA, null); // a rotina confere (sem pagamento) e só então encerra
+      await ctx.db.prepare(
+        `INSERT INTO payment_incidents (payment_id, reason, external_reference, order_id, amount_cents, expected_cents, currency, status, first_seen_at, last_seen_at)
+         VALUES ('pocorr', 'valor_divergente', 'encerrada-com-ocorrencia', 'encerrada-com-ocorrencia', 100, 4990, 'BRL', 'approved', ?, ?)`
+      ).bind(t, t).run();
+      await ctx.db.prepare("INSERT INTO payment_events (payment_id, status, refunded_cents, order_id, amount_cents, received_at) VALUES ('pevt', 'approved', 0, 'qualquer', 4990, ?)").bind(t).run();
+      const incidentesAntes = await contar(ctx, "payment_incidents");
+      const eventosAntes = await contar(ctx, "payment_events");
+
+      await cron(ctx); await cron(ctx);
+
+      const existe = async (id) => Boolean(await pedidoNoBanco(ctx, id));
+      assert.equal(await existe("ainda-valida"), true, "preferência ainda válida: mantido");
+      assert.equal(await existe("expirada-sem-consulta"), true, "expirada, mas nunca conferida: mantido");
+      assert.equal(await existe("consulta-antes-da-folga"), true, "conferida antes de expirar + folga: mantido");
+      assert.equal(await existe("encerrada-ok"), false, "conferida depois da expiração e sem pagamento: apagado");
+      assert.equal(await existe("expirada-dentro-da-janela"), false, "a própria rotina conferiu com sucesso e encerrou na mesma execução");
+      assert.ok(ctx.mock.buscas.includes("expirada-dentro-da-janela"), "a conferência foi feita no Mercado Pago, não presumida");
+      assert.equal(await existe("encerrada-com-ocorrencia"), true, "citado por ocorrência financeira: nunca apagado");
+      assert.equal((await pedidoNoBanco(ctx, "ainda-valida")).email, "ainda-valida@exemplo.com", "ainda pagável: e-mail preservado");
+      assert.equal((await pedidoNoBanco(ctx, "expirada-sem-consulta")).email, "expirada-sem-consulta@exemplo.com");
+      assert.equal(await contar(ctx, "payment_incidents"), incidentesAntes, "ocorrências intactas");
+      assert.equal(await contar(ctx, "payment_events"), eventosAntes, "eventos de pagamento intactos");
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("a reconciliação registra a consulta concluída; pedido fora da janela de 7 dias não é consultado", async () => {
+    const ctx = await iniciar();
+    try {
+      const dentro = await novoPedido(ctx);
+      const fora = await novoPedido(ctx);
+      const t = agora();
+      await ctx.db.prepare("UPDATE orders SET created_at = ? WHERE id = ?").bind(t - 1200, dentro.orderId).run();
+      await ctx.db.prepare("UPDATE orders SET created_at = ? WHERE id = ?").bind(t - 8 * DIA, fora.orderId).run();
+      await cron(ctx);
+      assert.ok((await pedidoNoBanco(ctx, dentro.orderId)).reconciled_ok_at >= t, "consulta concluída registrada");
+      assert.equal((await pedidoNoBanco(ctx, fora.orderId)).reconciled_ok_at, null, "fora da janela: não registra");
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("pedido pago depois de um pagamento tardio normal continua protegido: pago e entregue não são apagados", async () => {
+    const ctx = await iniciar({ RETENTION_UNPAID_DAYS: "1" });
+    try {
+      const { orderId } = await comprarEEntregar(ctx);
+      const t = agora();
+      await ctx.db.prepare("UPDATE orders SET created_at = ?, preference_expires_at = ?, reconciled_ok_at = ? WHERE id = ?").bind(t - 5 * DIA, t - 4 * DIA, t - 3 * DIA, orderId).run();
+      await cron(ctx);
+      assert.equal((await pedidoNoBanco(ctx, orderId)).status, "paid");
+    } finally { await ctx.mf.dispose(); }
+  });
+});
+
+describe("F2 — alerta persistente ao responsável", () => {
+  const ocorrencia = (ctx, ref, id, status = "approved") => {
+    const p = pagamento(ctx, ref, { id, status });
+    return { p, enviar: () => webhook(ctx.mf, id) };
+  };
+
+  test("avisa uma vez, repete só após o intervalo, e para quando resolvida", async () => {
+    const ctx = await iniciar({ ALERT_EMAIL: DONO, ALERT_REMINDER_HOURS: "24" });
+    try {
+      await ocorrencia(ctx, "ref-a", "palerta1").enviar();
+      await cron(ctx);
+      assert.equal(avisos(ctx).length, 1);
+      assert.equal((await incidenteDe(ctx, "palerta1")).alert_count, 1);
+      await cron(ctx); await cron(ctx);
+      assert.equal(avisos(ctx).length, 1, "sem repetição dentro do intervalo");
+
+      await ctx.db.prepare("UPDATE payment_incidents SET last_alert_at = ? WHERE payment_id = 'palerta1'").bind(agora() - 25 * 3600).run();
+      await cron(ctx);
+      assert.equal(avisos(ctx).length, 2, "lembrete após 24 h enquanto estiver aberta");
+      assert.equal((await incidenteDe(ctx, "palerta1")).alert_count, 2);
+
+      await ctx.db.prepare("UPDATE payment_incidents SET resolution = 'resolved', resolution_note = 'conferido', resolved_at = ?, last_alert_at = ? WHERE payment_id = 'palerta1'").bind(agora(), agora() - 48 * 3600).run();
+      await cron(ctx);
+      assert.equal(avisos(ctx).length, 2, "resolvida: não avisa mais");
+      assert.equal((await incidenteDe(ctx, "palerta1")).resolution_note, "conferido", "histórico da decisão preservado");
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("falha no envio do alerta: nada é marcado como avisado e a próxima rotina tenta de novo", async () => {
+    const ctx = await iniciar({ ALERT_EMAIL: DONO });
+    try {
+      await ocorrencia(ctx, "ref-b", "palerta2").enviar();
+      ctx.mock.emailFalha = true;
+      await cron(ctx);
+      assert.equal((await incidenteDe(ctx, "palerta2")).alert_count, 0, "continua pendente de aviso");
+      assert.equal(avisos(ctx).length, 0);
+      ctx.mock.emailFalha = false;
+      await cron(ctx);
+      assert.equal((await incidenteDe(ctx, "palerta2")).alert_count, 1);
+      assert.equal(avisos(ctx).length, 1);
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("pagamentos rejeitados, cancelados ou reembolsados ficam registrados mas não geram alerta", async () => {
+    const ctx = await iniciar({ ALERT_EMAIL: DONO });
+    try {
+      for (const [n, status] of [["rej", "rejected"], ["can", "cancelled"], ["ref", "refunded"]]) await ocorrencia(ctx, `ref-${n}`, `pstat-${n}`, status).enviar();
+      await cron(ctx);
+      assert.equal(await contar(ctx, "payment_incidents"), 3, "todos registrados");
+      assert.equal(avisos(ctx).length, 0, "nenhum alerta: não há dinheiro retido");
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("status que passa a exigir atenção reabre uma ocorrência resolvida e volta a avisar", async () => {
+    const ctx = await iniciar({ ALERT_EMAIL: DONO });
+    try {
+      const o = ocorrencia(ctx, "ref-c", "preab1", "pending");
+      await o.enviar(); await cron(ctx);
+      assert.equal(avisos(ctx).length, 1);
+      await ctx.db.prepare("UPDATE payment_incidents SET resolution = 'resolved', resolved_at = ?, resolution_note = 'aguardando' WHERE payment_id = 'preab1'").bind(agora()).run();
+      await o.enviar(); // mesmo status: continua resolvida
+      assert.equal((await incidenteDe(ctx, "preab1")).resolution, "resolved");
+      o.p.status = "approved";
+      await o.enviar();
+      const i = await incidenteDe(ctx, "preab1");
+      assert.equal(i.resolution, "open", "reaberta");
+      assert.equal(i.last_alert_at, null);
+      assert.equal(i.resolution_note, "aguardando", "nota anterior preservada");
+      await cron(ctx);
+      assert.equal(avisos(ctx).length, 2);
+      assert.equal((await incidenteDe(ctx, "preab1")).alert_count, 2);
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("sem ALERT_EMAIL usa SUPPORT_EMAIL; sem nenhum destino a ocorrência continua pendente de aviso", async () => {
+    const a = await iniciar({ ALERT_EMAIL: "" });
+    try {
+      await ocorrencia(a, "ref-d", "pdest1").enviar();
+      await cron(a);
+      assert.deepEqual(avisos(a)[0].to, ["suporte@site.test"]);
+    } finally { await a.mf.dispose(); }
+    const b = await iniciar({ ALERT_EMAIL: "", SUPPORT_EMAIL: "" });
+    try {
+      await ocorrencia(b, "ref-e", "pdest2").enviar();
+      await cron(b);
+      assert.equal(avisos(b).length, 0);
+      const i = await incidenteDe(b, "pdest2");
+      assert.equal(i.alert_count, 0, "continua pendente, visível por SQL");
+      assert.equal(i.resolution, "open");
+    } finally { await b.mf.dispose(); }
+  });
+
+  test("expiração e alerta estão configurados nos dois ambientes e documentados", () => {
+    const toml = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
+    assert.equal((toml.match(/PREFERENCE_TTL_HOURS = "48"/g) || []).length, 2);
+    assert.equal((toml.match(/ALERT_REMINDER_HOURS = "24"/g) || []).length, 2);
+    assert.equal((toml.match(/ALERT_EMAIL = ""/g) || []).length, 2, "destinatário não é versionado");
+    const doc = readFileSync(new URL("../../CHECKOUT.md", import.meta.url), "utf8");
+    for (const termo of ["PREFERENCE_TTL_HOURS", "payment_incidents", "ALERT_EMAIL", "init_point"]) assert.match(doc, new RegExp(termo), termo);
+  });
+});
+
+describe("F2 — falha na consulta ao Mercado Pago nunca é tratada como ausência de pagamento", () => {
+  test("buscarPagamentos: só uma lista vazia do Mercado Pago é 'sem pagamento'; qualquer outra resposta é erro", async () => {
+    const original = globalThis.fetch;
+    const ambiente = { MP_ACCESS_TOKEN: TOKEN_MP };
+    try {
+      globalThis.fetch = async () => Response.json({ results: [] });
+      assert.deepEqual(await buscarPagamentos(ambiente, "p"), [], "lista vazia legítima");
+      for (const [nome, resposta] of [
+        ["200 sem results", () => Response.json({ message: "inesperado" })],
+        ["200 com results que não é lista", () => Response.json({ results: null })],
+        ["200 com corpo não JSON", () => new Response("<html>", { status: 200 })],
+        ["HTTP 500", () => new Response("{}", { status: 500 })],
+        ["HTTP 429", () => new Response("{}", { status: 429 })],
+        ["rede fora do ar", () => { throw new Error("rede"); }]
+      ]) {
+        globalThis.fetch = async () => resposta();
+        await assert.rejects(buscarPagamentos(ambiente, "p"), undefined, nome);
+      }
+    } finally { globalThis.fetch = original; }
+  });
+
+  test("a retenção só apaga o pedido depois de consulta concluída: respostas com falha o preservam e a lista vazia o encerra", async () => {
+    const ctx = await iniciar({ RETENTION_UNPAID_DAYS: "1" });
+    const original = globalThis.fetch;
+    try {
+      const { orderId } = await novoPedido(ctx);
+      const t = agora();
+      await ctx.db.prepare("UPDATE orders SET created_at = ?, preference_expires_at = ? WHERE id = ?").bind(t - 3 * DIA, t - 2 * DIA, orderId).run();
+      const ambiente = { DB: ctx.db, MP_ACCESS_TOKEN: TOKEN_MP, RETENTION_UNPAID_DAYS: "1", ALERT_EMAIL: DONO };
+      const liberar = () => ctx.db.prepare("UPDATE orders SET last_reconcile = NULL WHERE id = ?").bind(orderId).run();
+
+      for (const [nome, resposta] of [
+        ["200 sem results", () => Response.json({ message: "inesperado" })],
+        ["HTTP 500", () => new Response("{}", { status: 500 })],
+        ["corpo não JSON", () => new Response("<html>", { status: 200 })],
+        ["rede fora do ar", () => { throw new Error("rede"); }]
+      ]) {
+        await liberar();
+        globalThis.fetch = async () => resposta();
+        await manutencao(ambiente);
+        const pedido = await pedidoNoBanco(ctx, orderId);
+        assert.ok(pedido, `${nome}: o pedido NÃO pode ser apagado`);
+        assert.equal(pedido.reconciled_ok_at, null, `${nome}: não pode registrar consulta concluída`);
+        assert.equal(pedido.email.endsWith("@exemplo.com"), true, `${nome}: e-mail não anonimizado`);
+      }
+
+      await liberar();
+      globalThis.fetch = async () => Response.json({ results: [] });
+      await manutencao(ambiente);
+      assert.equal(await pedidoNoBanco(ctx, orderId), null, "lista vazia legítima: aí sim o pedido é encerrado");
+    } finally { globalThis.fetch = original; await ctx.mf.dispose(); }
   });
 });

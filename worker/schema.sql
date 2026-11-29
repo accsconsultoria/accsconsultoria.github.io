@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS orders (
   -- created | pending | paid | rejected | cancelled | refunded
   status             TEXT NOT NULL DEFAULT 'created',
   preference_id      TEXT,
+  -- limite (epoch) até o qual a preferência aceita iniciar pagamento (PREFERENCE_TTL_HOURS)
+  preference_expires_at INTEGER,
   payment_id         TEXT,
   -- valor já reembolsado (reembolso parcial não revoga o acesso automaticamente)
   refunded_cents     INTEGER NOT NULL DEFAULT 0,
@@ -27,6 +29,8 @@ CREATE TABLE IF NOT EXISTS orders (
   delivered_at       INTEGER,
   delivery_claim     INTEGER,
   last_reconcile     INTEGER,
+  -- última consulta ao Mercado Pago CONCLUÍDA com sucesso (last_reconcile marca só a tentativa)
+  reconciled_ok_at   INTEGER,
   anonymized_at      INTEGER,
   updated_at         INTEGER NOT NULL
 );
@@ -40,6 +44,36 @@ CREATE TABLE IF NOT EXISTS payment_events (
   detail         TEXT,
   received_at    INTEGER NOT NULL,
   PRIMARY KEY (payment_id, status, refunded_cents)
+);
+
+-- Ocorrências financeiras: pagamentos recebidos que NÃO podem ser ligados com segurança a um pedido
+-- (pedido inexistente, referência ausente, valor ou moeda divergentes). Uma linha por pagamento
+-- (deduplicada por payment_id). NUNCA é apagada pelo sistema e NÃO guarda dados pessoais do pagador.
+-- Nenhum produto é entregue por causa de uma ocorrência: a decisão é do proprietário (CHECKOUT.md).
+CREATE TABLE IF NOT EXISTS payment_incidents (
+  payment_id         TEXT PRIMARY KEY,
+  -- pedido_desconhecido | sem_referencia | valor_divergente
+  reason             TEXT NOT NULL,
+  external_reference TEXT NOT NULL DEFAULT '',
+  order_id           TEXT,
+  amount_cents       INTEGER,
+  expected_cents     INTEGER,
+  currency           TEXT,
+  -- último status do pagamento visto no Mercado Pago
+  status             TEXT NOT NULL,
+  status_detail      TEXT,
+  -- data do pagamento informada pelo Mercado Pago (texto ISO 8601)
+  payment_date       TEXT,
+  first_seen_at      INTEGER NOT NULL,
+  last_seen_at       INTEGER NOT NULL,
+  occurrences        INTEGER NOT NULL DEFAULT 1,
+  -- open | resolved (a decisão fica em resolution_note e o histórico não é apagado)
+  resolution         TEXT NOT NULL DEFAULT 'open',
+  resolution_note    TEXT,
+  resolved_at        INTEGER,
+  -- alerta ao responsável (e-mail), repetido enquanto a ocorrência estiver aberta
+  alert_count        INTEGER NOT NULL DEFAULT 0,
+  last_alert_at      INTEGER
 );
 
 CREATE TABLE IF NOT EXISTS download_links (
@@ -65,3 +99,5 @@ CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status);
 CREATE INDEX IF NOT EXISTS idx_orders_review ON orders(review_status);
 CREATE INDEX IF NOT EXISTS idx_events_order ON payment_events(order_id);
 CREATE INDEX IF NOT EXISTS idx_rate_expires ON rate_limits(expires_at);
+CREATE INDEX IF NOT EXISTS idx_incidents_open ON payment_incidents(resolution, last_alert_at);
+CREATE INDEX IF NOT EXISTS idx_incidents_order ON payment_incidents(order_id);

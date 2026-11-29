@@ -38,7 +38,40 @@ describe("checkout e entrega — regressão (Mercado Pago Checkout Pro)", () => 
     const pedido = await pedidoNoBanco(ctx, corpo.external_reference);
     assert.equal(pedido.amount_cents, 4990);
     assert.equal(pedido.status, "created");
-    assert.equal((await r.json()).url.startsWith("https://sandbox.mp.test/"), true, "em MP_ENV=test usa o endereço de homologação");
+    // F1: o redirecionamento é SEMPRE por init_point. A resposta simulada traz também sandbox_init_point
+    // (campo existente, porém obsoleto), e ele não pode ser usado, nem com MP_ENV=test.
+    const { url } = await r.json();
+    assert.equal(url.startsWith("https://mp.test/pagar/"), true, "redireciona por init_point");
+    assert.ok(!url.includes("sandbox"), "sandbox_init_point não é usado");
+  });
+
+  test("F1: init_point também em produção (MP_ENV=prod) e erro claro se a resposta não trouxer init_point", async () => {
+    const prod = await iniciar({ MP_ENV: "prod" });
+    try {
+      const r = await postJson(prod.mf, "/api/checkout", { slug: "livro-teste", email: "prod@exemplo.com" });
+      assert.equal((await r.json()).url.startsWith("https://mp.test/pagar/"), true);
+    } finally { await prod.mf.dispose(); }
+    const src = readFileSync(new URL("../src/mp.js", import.meta.url), "utf8");
+    assert.ok(!/dados\.sandbox_init_point|response\.sandbox_init_point/.test(src), "nenhum uso do campo obsoleto no código");
+  });
+
+  test("a preferência expira (PREFERENCE_TTL_HOURS) e o mesmo limite fica gravado no pedido", async () => {
+    const antes = Math.floor(Date.now() / 1000);
+    const { pref, orderId } = await novoPedido(ctx);
+    assert.equal(pref.expires, true);
+    const de = Date.parse(pref.expiration_date_from) / 1000;
+    const ate = Date.parse(pref.expiration_date_to) / 1000;
+    assert.match(pref.expiration_date_to, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}\+00:00$/, "ISO 8601 com deslocamento explícito");
+    assert.ok(de >= antes - 2 && de <= antes + 10, "início = agora");
+    assert.equal(ate - de, 48 * 3600, "padrão: 48 h");
+    assert.equal((await pedidoNoBanco(ctx, orderId)).preference_expires_at, ate, "o pedido guarda o limite enviado");
+
+    const curto = await iniciar({ PREFERENCE_TTL_HOURS: "2" });
+    try {
+      await postJson(curto.mf, "/api/checkout", { slug: "livro-teste", email: "curto@exemplo.com" });
+      const p = curto.mock.preferencias.at(-1).corpo;
+      assert.equal((Date.parse(p.expiration_date_to) - Date.parse(p.expiration_date_from)) / 1000, 2 * 3600, "TTL configurável");
+    } finally { await curto.mf.dispose(); }
   });
 
   test("somente cartão de crédito e Pix; Pix pode ser desligado; nenhum parcelamento é imposto", async () => {
@@ -225,7 +258,10 @@ describe("checkout e entrega — regressão (Mercado Pago Checkout Pro)", () => 
     await webhook(ctx.mf, pagamento(ctx, orderId).id);
     const token = tokenDoEmail(emailsPara(ctx, email)[0]);
     assert.equal((await req(ctx.mf, `/d/${"x".repeat(43)}/0`)).status, 404, "token inventado");
-    assert.equal((await req(ctx.mf, `/d/${token.slice(0, -1)}A/0`)).status, 404, "token adulterado");
+    // O último caractere de um token de 256 bits só assume 16 valores (inclusive "A"): troca sempre por um diferente.
+    const adulterado = token.slice(0, -1) + (token.endsWith("A") ? "E" : "A");
+    assert.notEqual(adulterado, token);
+    assert.equal((await req(ctx.mf, `/d/${adulterado}/0`)).status, 404, "token adulterado");
     assert.equal((await req(ctx.mf, `/d/${token}0/0`)).status, 404, "token com tamanho errado não casa a rota");
     assert.equal((await req(ctx.mf, `/d/${token}/9`)).status, 404, "índice de arquivo inexistente");
     await ctx.db.prepare("UPDATE download_links SET expires_at = ? WHERE order_id = ?").bind(1, orderId).run();
