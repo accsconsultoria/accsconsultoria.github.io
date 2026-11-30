@@ -141,19 +141,19 @@
       const cargo = numeroCargo(p);
       const dados = [[p.capitulos || p.volumes, "capítulos"], [p.paginas, "páginas"], [p.questoes, "itens comentados"], [p.figuras, "figuras"]].filter(([v]) => v);
       return `
-        <a class="obra-cartao" data-area="${E.esc(p.area)}" href="#/produto/${encodeURIComponent(p.slug)}">
+        <article class="obra-cartao" data-area="${E.esc(p.area)}">
           <div class="obra-cartao-capa">${E.capaHTML(p)}</div>
           <div class="obra-cartao-corpo">
-            <h3 class="obra-cartao-titulo">${E.esc(especialidade(p))}</h3>
+            <h3 class="obra-cartao-titulo"><a class="obra-cartao-alvo" href="#/produto/${encodeURIComponent(p.slug)}">${E.esc(especialidade(p))}</a></h3>
             ${cargo !== null ? `<p class="obra-cartao-cargo">Cargo ${cargo}</p>` : ""}
             ${sigla || p.banca ? `<p class="obra-cartao-certame">${E.esc([sigla, p.banca ? `banca ${p.banca}` : ""].filter(Boolean).join(", "))}</p>` : ""}
             ${dados.length ? `<ul class="obra-cartao-dados">${dados.map(([v, r]) => `<li><strong>${v}</strong> ${r}</li>`).join("")}</ul>` : ""}
             <p class="obra-cartao-rodape">
               <span class="obra-cartao-preco">${p.preco ? E.esc(p.preco) : "Consulte o valor"}</span>
-              <span class="obra-cartao-link">Conhecer publicação</span>
+              <a class="obra-cartao-comprar" href="${E.esc(E.linkCompra(p, "#/produto/"))}" aria-label="${E.esc(`${E.rotuloCompra(p)}: ${p.nome}`)}">${E.rotuloCompra(p)}</a>
             </p>
           </div>
-        </a>`;
+        </article>`;
     };
 
     const paginaCatalogo = (parametros) => {
@@ -334,18 +334,22 @@
         </section>` : ""}`;
     };
 
+    /* Leva ao painel de compra e põe o cursor no e-mail (quando a compra online está disponível). */
+    const irParaAquisicao = () => {
+      const painel = document.getElementById("painelCompra");
+      if (!painel) return;
+      const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      painel.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" });
+      const campo = document.getElementById("emailCompra");
+      if (campo) setTimeout(() => campo.focus({ preventScroll: true }), suave ? 500 : 0);
+    };
+
     /* Barra fixa de compra no celular: leva ao painel de compra e some quando ele já está na tela. */
     const iniciarBarraCompra = () => {
       const barra = document.getElementById("barraCompra");
       const painel = document.getElementById("painelCompra");
       const botao = document.getElementById("barraBotao");
       if (!barra || !painel || !botao) return;
-      const irParaAquisicao = () => {
-        const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        painel.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" });
-        const campo = document.getElementById("emailCompra");
-        if (campo) setTimeout(() => campo.focus({ preventScroll: true }), suave ? 500 : 0);
-      };
       botao.addEventListener("click", irParaAquisicao);
       const topo = document.getElementById("botaoAdquirir");
       if (topo) topo.addEventListener("click", irParaAquisicao);
@@ -443,7 +447,10 @@
               <span class="cartao-area">Prévia autorizada</span>
               <h1>${E.esc(produto.nome)}</h1>
             </div>
-            <a class="botao" href="${E.esc(E.linkWhatsapp(E.mensagemPublicacao(produto)))}" target="_blank" rel="noopener">Consultar pelo WhatsApp</a>
+            <div class="previa-acoes">
+              <a class="botao-comprar" href="${E.esc(E.linkCompra(produto, "#/produto/"))}">${produto.preco ? `Comprar · ${E.esc(produto.preco)}` : "Adquirir"}</a>
+              <a class="botao" href="${E.esc(E.linkWhatsapp(E.mensagemPublicacao(produto)))}" target="_blank" rel="noopener">Consultar pelo WhatsApp</a>
+            </div>
           </div>
           <div class="visualizador">
             <div class="visualizador-barra">
@@ -689,8 +696,15 @@
       marcarNavegacao(caminho);
       window.scrollTo({ top: 0 });
 
-      if (caminho.startsWith("/produto/") && produtoAtual) iniciarCompraOnline(produtoAtual);
-      if (caminho.startsWith("/produto/") && produtoAtual) iniciarBarraCompra();
+      if (caminho.startsWith("/produto/") && produtoAtual) {
+        const compra = iniciarCompraOnline(produtoAtual);
+        iniciarBarraCompra();
+        // Vindo de um botão "Comprar" (…?comprar=1): abre direto no painel de compra.
+        if (parametros.has("comprar")) {
+          irParaAquisicao();
+          compra.then(() => { if (produtoAtual && document.getElementById("emailCompra")) irParaAquisicao(); });
+        }
+      }
 
       if (caminho.startsWith("/previa/") && produtoAtual && produtoAtual.previa) {
         iniciarVisualizador(produtoAtual);

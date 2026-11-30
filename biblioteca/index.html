@@ -107,10 +107,13 @@
     .ficha-acao{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;text-decoration:none;font-weight:600;
       background:linear-gradient(135deg,var(--indigo),var(--violeta));box-shadow:0 18px 40px -18px rgba(99,102,241,.9);transition:filter .2s}
     .ficha-acao:hover{filter:brightness(1.12)}
+    .ficha-detalhes{display:block;margin-top:12px;text-align:center;color:var(--texto);text-decoration:underline;text-underline-offset:4px}
     .ficha-voltar{display:block;width:100%;margin-top:12px;padding:10px;border:0;background:transparent;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 
     .alternativa{position:relative;z-index:5;padding:200px clamp(16px,4vw,48px) 140px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px}
+    .alternativa-item{display:flex;flex-direction:column;gap:10px}
     .alternativa a{display:block;padding:14px;border:1px solid var(--linha);border-radius:18px;text-decoration:none;background:var(--vidro)}
+    .alternativa a.alternativa-comprar{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px;border:0;border-radius:14px;font-weight:600;background:linear-gradient(135deg,var(--indigo),var(--violeta))}
     .alternativa img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
     .alternativa strong{display:block;margin-top:10px;font-family:var(--display);font-size:1.1rem}
     .alternativa span{color:var(--muted);font-size:.86rem}
@@ -188,7 +191,8 @@
       <p class="ficha-banca" id="fichaBanca"></p>
       <dl class="ficha-dados" id="fichaDados"></dl>
       <p class="ficha-preco" id="fichaPreco"></p>
-      <a class="ficha-acao" id="fichaAcao" href="../catalogo/#/catalogo">Conhecer publicação</a>
+      <a class="ficha-acao" id="fichaComprar" href="../catalogo/#/catalogo">Comprar</a>
+      <a class="ficha-detalhes" id="fichaAcao" href="../catalogo/#/catalogo">Conhecer publicação</a>
       <button class="ficha-voltar" id="fichaVoltar" type="button">Voltar à biblioteca</button>
     </aside>
 
@@ -236,6 +240,8 @@
     ].filter(([v]) => Number(v) > 0);
 
     const linkProduto = (p) => `${RAIZ}catalogo/#/produto/${encodeURIComponent(p.slug)}`;
+    const linkCompra = (p) => `${RAIZ}catalogo/#/produto/${encodeURIComponent(p.slug)}?comprar=1`;
+    const rotuloCompra = (p) => (p.preco ? `Comprar · ${p.preco}` : "Consultar valor");
 
     let GRUPOS = [];
     let grupoAtual = null;
@@ -337,6 +343,8 @@
       $("fichaPreco").append(document.createTextNode(p.preco || "Consulte o valor"));
       if (p.preco) { const s = document.createElement("small"); s.textContent = "Publicação digital em PDF"; $("fichaPreco").appendChild(s); }
       $("fichaAcao").href = linkProduto(p);
+      $("fichaComprar").href = linkCompra(p);
+      $("fichaComprar").textContent = rotuloCompra(p);
       const capa = $("fichaCapa");
       if (p.capa) { capa.src = RAIZ + p.capa; capa.alt = `Capa de ${p.nome}`; }
     };
@@ -371,7 +379,14 @@
         if (p.capa) { a.querySelector("img").src = RAIZ + p.capa; a.querySelector("img").alt = `Capa de ${p.nome}`; }
         a.querySelector("strong").textContent = especialidade(p);
         a.querySelector("span").textContent = [p.cargo, p.preco].filter(Boolean).join(" — ");
-        alt.appendChild(a);
+        const item = document.createElement("div");
+        item.className = "alternativa-item";
+        const comprar = document.createElement("a");
+        comprar.className = "alternativa-comprar";
+        comprar.href = linkCompra(p);
+        comprar.textContent = rotuloCompra(p);
+        item.append(a, comprar);
+        alt.appendChild(item);
       }
       $("lista").hidden = true;
       $("dica").hidden = true;
