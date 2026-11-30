@@ -1,0 +1,51 @@
+/* =========================================================
+   BOTÕES DO PADRÃO DA LANDING — compartilhados por landing, catálogo,
+   página do livro, prévia e biblioteca 3D.
+   .btn-lilas  : compra (lilás, degradê índigo → violeta)
+   .btn-previa : prévia do livro (chamativo: degradê ciano → lilás, brilho e pulso)
+   ========================================================= */
+.btn-lilas{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.18);background:linear-gradient(135deg,#6366F1,#8B5CF6);color:#fff;
+  font:600 .98rem/1 'Inter',system-ui,sans-serif;text-decoration:none;cursor:pointer;
+  box-shadow:0 18px 40px -18px rgba(99,102,241,.95),0 0 0 1px rgba(255,255,255,.04) inset;
+  transition:filter .25s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s;
+}
+.btn-lilas:hover{filter:brightness(1.12);box-shadow:0 22px 48px -16px rgba(139,92,246,1),0 0 0 1px rgba(255,255,255,.08) inset}
+.btn-lilas:focus-visible{outline:2px solid #A5F3FC;outline-offset:4px}
+.btn-lilas[disabled]{opacity:.6;cursor:wait}
+
+.btn-previa{
+  position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.75em;
+  min-height:58px;padding:0 28px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.45);
+  background:linear-gradient(120deg,#22D3EE 0%,#818CF8 52%,#C084FC 100%);color:#07080F;
+  font:700 1.02rem/1 'Inter',system-ui,sans-serif;letter-spacing:-.005em;text-decoration:none;cursor:pointer;
+  box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 16px 46px -10px rgba(129,140,248,.95),0 0 38px -4px rgba(34,211,238,.6);
+  animation:previa-pulso 3.2s ease-in-out infinite;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .25s;
+}
+.btn-previa::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent 32%,rgba(255,255,255,.6) 50%,transparent 68%);
+  transform:translateX(-130%);animation:previa-brilho 3.8s ease-in-out infinite;
+}
+.btn-previa .play{
+  flex:none;display:grid;place-items:center;width:2.5em;height:2.5em;border-radius:50%;
+  background:#07080F;color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35);
+}
+.btn-previa .play svg{display:block;width:44%;height:44%;margin-left:8%}
+.btn-previa small{display:block;margin-top:.2em;font:500 .68em/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.btn-previa strong{display:block;font-weight:800}
+.btn-previa:hover{transform:translateY(-3px) scale(1.02);filter:saturate(1.15)}
+.btn-previa:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.btn-previa.compacto{min-height:50px;padding:0 22px 0 9px;font-size:.92rem}
+.btn-previa.grande{min-height:68px;padding:0 34px 0 14px;font-size:1.12rem}
+@keyframes previa-pulso{
+  0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 16px 46px -10px rgba(129,140,248,.95),0 0 38px -4px rgba(34,211,238,.6)}
+  50%{box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 20px 58px -8px rgba(168,85,247,1),0 0 64px 2px rgba(34,211,238,.8)}
+}
+@keyframes previa-brilho{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@media (prefers-reduced-motion:reduce){
+  .btn-previa,.btn-previa::after{animation:none!important}
+  .btn-previa:hover{transform:none}
+}

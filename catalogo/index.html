@@ -20,6 +20,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/editorial.css">
   <link rel="stylesheet" href="../assets/produto-landing.css">
+  <link rel="stylesheet" href="../assets/botoes-landing.css">
+  <link rel="stylesheet" href="../assets/previa-leitor.css">
   <script type="importmap">
   { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
   </script>
@@ -140,23 +142,60 @@
       return [...grupos.values()].sort((a, b) => (a.chave === "outras") - (b.chave === "outras") || a.sigla.localeCompare(b.sigla, "pt-BR"));
     };
 
-    /* Cartão do catálogo por concurso: porta de entrada para a página individual. */
+    /* Peças do padrão da landing, compartilhadas pelas páginas escuras (catálogo, livro e prévia). */
+    const prefixoNome = (p) => p.nome.slice(0, p.nome.length - especialidade(p).length).replace(/\s*-\s*$/, "").trim();
+    const classeTituloLongo = (esp) => { const m = Math.max(...esp.split(/[\s-]+/).map((w) => w.length)); return m > 11 ? " longo mlongo" : m > 7 ? " longo" : ""; };
+    const iconeJogar = '<span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg></span>';
+    /* Botão chamativo da prévia, sempre junto do livro. */
+    const botaoPrevia = (p, variante = "") => p.previa
+      ? `<a class="btn-previa${variante ? ` ${variante}` : ""}" href="#/previa/${encodeURIComponent(p.slug)}" aria-label="Ver a prévia de ${E.esc(p.nome)}">${iconeJogar}<span><strong>Ver prévia</strong><small>Folheie o livro</small></span></a>`
+      : "";
+    const plTopo = ({ comprar = false } = {}) => `
+      <header class="pl-topo" id="plTopo">
+        <div class="pl-moldura pl-topo-interno">
+          <a class="pl-marca" href="../" aria-label="Publicações para concursos públicos — início"><strong>Publicações</strong><span>CONCURSOS PÚBLICOS</span></a>
+          <nav aria-label="Navegação">
+            <a href="../">Início</a>
+            <a href="#/catalogo">Catálogo</a>
+            <a href="../biblioteca/">Livros</a>
+            ${comprar === true ? '<button type="button" class="pl-botao btn-lilas" id="plTopoComprar">Comprar</button>' : comprar ? `<a class="pl-botao btn-lilas" href="${E.esc(comprar)}">Comprar</a>` : ""}
+          </nav>
+        </div>
+      </header>`;
+    const plRodape = () => `
+      <footer class="pl-rodape">
+        <div class="pl-moldura pl-rodape-interno">
+          <div><strong style="color:var(--texto)">Publicações para concursos públicos</strong><p>Brasília — Distrito Federal, Brasil</p></div>
+          <nav aria-label="Rodapé">
+            <a href="../">Início</a>
+            <a href="#/catalogo">Catálogo</a>
+            <a href="../biblioteca/">Biblioteca 3D</a>
+            <a href="${E.esc(E.linkWhatsapp())}" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="mailto:${E.esc(E.CONFIG.email)}">E-mail</a>
+          </nav>
+        </div>
+      </footer>`;
+
+    /* Cartão do catálogo (padrão da landing): título completo, dados reais, Comprar em lilás e prévia chamativa junto da capa. */
     const cartaoObra = (p) => {
       const { sigla } = partesConcurso(p);
       const cargo = numeroCargo(p);
+      const esp = especialidade(p), pre = prefixoNome(p);
       const dados = [[p.capitulos || p.volumes, "capítulos"], [p.paginas, "páginas"], [p.questoes, "itens comentados"], [p.figuras, "figuras"]].filter(([v]) => v);
       return `
-        <article class="obra-cartao" data-area="${E.esc(p.area)}">
-          <div class="obra-cartao-capa">${E.capaHTML(p)}</div>
-          <div class="obra-cartao-corpo">
-            <h3 class="obra-cartao-titulo"><a class="obra-cartao-alvo" href="#/produto/${encodeURIComponent(p.slug)}">${E.esc(especialidade(p))}</a></h3>
-            ${cargo !== null ? `<p class="obra-cartao-cargo">Cargo ${cargo}</p>` : ""}
-            ${sigla || p.banca ? `<p class="obra-cartao-certame">${E.esc([sigla, p.banca ? `banca ${p.banca}` : ""].filter(Boolean).join(", "))}</p>` : ""}
-            ${dados.length ? `<ul class="obra-cartao-dados">${dados.map(([v, r]) => `<li><strong>${v}</strong> ${r}</li>`).join("")}</ul>` : ""}
-            <p class="obra-cartao-rodape">
-              <span class="obra-cartao-preco">${p.preco ? E.esc(p.preco) : "Consulte o valor"}</span>
-              <a class="obra-cartao-comprar" href="${E.esc(E.linkCompra(p, "#/produto/"))}" aria-label="${E.esc(`${E.rotuloCompra(p)}: ${p.nome}`)}">${E.rotuloCompra(p)}</a>
-            </p>
+        <article class="pl-obra" data-area="${E.esc(p.area)}" data-slug="${E.esc(p.slug)}">
+          <div class="pl-obra-capa">${E.capaHTML(p)}</div>
+          <div class="pl-obra-corpo">
+            ${pre ? `<p class="pl-obra-pre mono">${E.esc(pre)}</p>` : ""}
+            <h3 class="pl-obra-titulo${classeTituloLongo(esp)}"><a class="pl-obra-alvo" href="#/produto/${encodeURIComponent(p.slug)}">${E.esc(esp)}</a></h3>
+            ${p.cargo ? `<p class="pl-obra-cargo">${E.esc(p.cargo)}</p>` : ""}
+            ${sigla || p.banca ? `<p class="pl-obra-certame">${E.esc([sigla, p.banca ? `banca ${p.banca}` : ""].filter(Boolean).join(", "))}</p>` : ""}
+            ${dados.length ? `<ul class="pl-obra-dados">${dados.map(([v, r]) => `<li><strong>${v}</strong> ${r}</li>`).join("")}</ul>` : ""}
+            <div class="pl-obra-rodape">
+              <span class="pl-obra-preco">${p.preco ? E.esc(p.preco) : "Consulte o valor"}</span>
+              <a class="btn-lilas pl-obra-comprar" href="${E.esc(E.linkCompra(p, "#/produto/"))}" aria-label="${E.esc(`${E.rotuloCompra(p)}: ${p.nome}`)}">${E.rotuloCompra(p)}</a>
+            </div>
+            ${p.previa ? `<div class="pl-obra-acoes">${botaoPrevia(p, "compacto")}</div>` : ""}
           </div>
         </article>`;
     };
@@ -174,33 +213,52 @@
       }
       const grupos = agruparPorConcurso(itens);
       const recorte = area || busca
-        ? `<p class="pub-recorte">Mostrando ${plural(itens.length, "publicação", "publicações")}${area ? ` de ${E.esc(E.areaNome(area))}` : ""}${busca ? ` para “${E.esc(busca)}”` : ""}. <a href="#/catalogo">Ver todas</a></p>`
+        ? `<p class="pl-recorte">Mostrando ${plural(itens.length, "publicação", "publicações")}${area ? ` de ${E.esc(E.areaNome(area))}` : ""}${busca ? ` para “${E.esc(busca)}”` : ""}. <a href="#/catalogo">Ver todas</a></p>`
         : "";
       const vazio = erroCarga ? "Não foi possível carregar o catálogo agora. Tente novamente em instantes." : "Nenhuma publicação encontrada.";
+      const numero = (n) => String(n).padStart(2, "0");
 
       return `
-        <section class="pub-topo">
-          <div class="container">
-            <h1 class="pub-titulo">Publicações</h1>
-            <p class="pub-subtitulo">Encontre sua preparação.</p>
-            <p class="pub-apoio">Materiais digitais organizados por concurso e cargo. Escolha o certame e conheça a publicação do seu cargo.</p>
-            ${grupos.length > 1 ? `<nav class="pub-indice" aria-label="Concursos">${grupos.map((g) => `<a href="#concurso-${g.chave}">${E.esc(g.sigla)}</a>`).join("")}</nav>` : ""}
-            ${recorte}
+        <div class="pl pl-cat">
+          <canvas class="pl-campo" id="plCampo" aria-hidden="true"></canvas>
+          ${plTopo()}
+          <div class="pl-conteudo">
+            <section class="pl-cat-hero pl-moldura" data-estado="0" aria-labelledby="pubTitulo">
+              <p class="pl-kicker mono">Catálogo · ${plural(PUBLICACOES.length, "publicação", "publicações")}</p>
+              <h1 class="pub-titulo pl-cat-titulo" id="pubTitulo">Todos os <em>títulos.</em></h1>
+              <p class="pl-cat-sub">Encontre sua preparação.</p>
+              <p class="pl-cat-apoio">Livros digitais organizados por concurso e cargo. Escolha o certame, folheie a prévia e conheça a publicação do seu cargo.</p>
+              ${recorte}
+            </section>
+
+            ${itens.length ? `
+            <section class="pl-todos pl-moldura" data-estado="3" aria-labelledby="todosTitulo">
+              <p class="pl-indice mono" id="todosTitulo"><b>00</b> Índice · ${plural(itens.length, "título", "títulos")}</p>
+              <ol class="pl-todos-lista">${itens.map((p, i) => `
+                <li><a href="#/produto/${encodeURIComponent(p.slug)}">
+                  <span class="n">${numero(i + 1)}</span>
+                  <span class="t">${E.esc(p.nome)}</span>
+                  <span class="m">${E.esc([p.cargo, p.banca].filter(Boolean).join(" · "))}</span>
+                  <span class="pr">${p.preco ? E.esc(p.preco) : "Consulte"}</span>
+                </a></li>`).join("")}
+              </ol>
+            </section>` : ""}
+
+            <div class="pl-cat-concursos pl-moldura" id="concursos" data-estado="3">
+              ${grupos.length ? grupos.map((g) => `
+              <section class="pl-cat-concurso concurso" id="concurso-${g.chave}" aria-labelledby="titulo-${g.chave}">
+                <header class="pl-cat-concurso-cab">
+                  <h2 class="pl-cat-sigla" id="titulo-${g.chave}">${E.esc(g.sigla)}</h2>
+                  <div>
+                    ${g.orgao ? `<p class="pl-cat-orgao">${E.esc(g.orgao)}</p>` : ""}
+                    <p class="pl-cat-meta">${g.bancas.length ? `Banca: ${E.esc(listaHumana(g.bancas))}. ` : ""}${plural(g.itens.length, "publicação disponível", "publicações disponíveis")}${g.cargos.length ? ` para ${g.cargos.length > 1 ? "os cargos" : "o cargo"} ${listaHumana(g.cargos.map(String))}` : ""}.</p>
+                  </div>
+                </header>
+                <div class="pl-cat-grade">${g.itens.map(cartaoObra).join("")}</div>
+              </section>`).join("") : `<p class="pl-nota">${vazio}</p>`}
+            </div>
+            ${plRodape()}
           </div>
-        </section>
-        <div class="container pub-concursos" id="concursos">
-          ${grupos.length ? grupos.map((g) => `
-          <section class="concurso" id="concurso-${g.chave}" aria-labelledby="titulo-${g.chave}">
-            <header class="concurso-cabecalho">
-              <h2 class="concurso-sigla" id="titulo-${g.chave}">${E.esc(g.sigla)}</h2>
-              <div class="concurso-dados">
-                ${g.orgao ? `<p class="concurso-orgao">${E.esc(g.orgao)}</p>` : ""}
-                ${g.bancas.length ? `<p class="concurso-banca">Banca: ${E.esc(listaHumana(g.bancas))}.</p>` : ""}
-                <p class="concurso-conjunto">${plural(g.itens.length, "publicação disponível", "publicações disponíveis")}${g.cargos.length ? ` para ${g.cargos.length > 1 ? "os cargos" : "o cargo"} ${listaHumana(g.cargos.map(String))}` : ""}.</p>
-              </div>
-            </header>
-            <div class="concurso-grade">${g.itens.map(cartaoObra).join("")}</div>
-          </section>`).join("") : `<p class="vazio">${vazio}</p>`}
         </div>`;
     };
 
@@ -280,16 +338,7 @@
       return `
         <div class="pl" data-area="${E.esc(p.area)}">
           <canvas class="pl-campo" id="plCampo" aria-hidden="true"></canvas>
-          <header class="pl-topo" id="plTopo">
-            <div class="pl-moldura pl-topo-interno">
-              <a class="pl-marca" href="../" aria-label="Publicações para concursos públicos — início"><strong>Publicações</strong><span>CONCURSOS PÚBLICOS</span></a>
-              <nav aria-label="Navegação">
-                <a href="#/catalogo">Catálogo</a>
-                <a href="../biblioteca/">Livros</a>
-                <button type="button" class="pl-botao" id="plTopoComprar">Comprar</button>
-              </nav>
-            </div>
-          </header>
+          ${plTopo({ comprar: true })}
 
           <div class="pl-conteudo">
             <section class="pl-hero pl-moldura" data-estado="2" aria-label="Publicação e valor">
@@ -307,11 +356,13 @@
                   <p class="pl-preco compra-valor" id="precoDestaque">${preco}</p>
                   ${temPreco && frase ? `<p class="pl-inclui">Investimento único pela publicação completa: ${E.esc(frase)}, em PDF.</p>` : ""}
                   <div class="pl-acoes">
-                    <button type="button" class="pl-botao pl-botao-claro" id="botaoAdquirir">Adquirir esta publicação <span aria-hidden="true">→</span></button>
-                    ${p.previa ? `<a class="pl-botao" href="#/previa/${encodeURIComponent(p.slug)}">Ver prévia</a>` : ""}
+                    <button type="button" class="pl-botao btn-lilas" id="botaoAdquirir">Adquirir esta publicação <span aria-hidden="true">→</span></button>
                   </div>
                 </div>
-                <div class="pl-palco" id="plPalco"><span class="sombra" aria-hidden="true"></span><div class="pl-capa-plana">${E.capaHTML(p)}</div></div>
+                <div class="pl-livro-col">
+                  <div class="pl-palco" id="plPalco"><span class="sombra" aria-hidden="true"></span><div class="pl-capa-plana">${E.capaHTML(p)}</div></div>
+                  ${botaoPrevia(p, "grande")}
+                </div>
               </div>
               ${metricas.length ? `
               <ul class="pl-metricas" aria-label="Dimensão da publicação">
@@ -363,44 +414,35 @@
               <p style="margin-top:28px"><a class="pl-botao" href="#/catalogo">Ver catálogo completo <span aria-hidden="true">→</span></a></p>
             </section>` : ""}
 
-            <footer class="pl-rodape">
-              <div class="pl-moldura pl-rodape-interno">
-                <div><strong style="color:var(--texto)">Publicações para concursos públicos</strong><p>Brasília — Distrito Federal, Brasil</p></div>
-                <nav aria-label="Rodapé">
-                  <a href="../">Início</a>
-                  <a href="#/catalogo">Catálogo</a>
-                  <a href="../biblioteca/">Biblioteca 3D</a>
-                  <a href="${E.esc(E.linkWhatsapp())}" target="_blank" rel="noopener">WhatsApp</a>
-                  <a href="mailto:${E.esc(E.CONFIG.email)}">E-mail</a>
-                </nav>
-              </div>
-            </footer>
+            ${plRodape()}
             </div>
           </div>
         </div>`;
     };
 
-    /* ---------- Tema da landing na página da publicação: entra ao abrir um livro e sai ao trocar de rota ---------- */
+    /* ---------- Tema da landing (catálogo, livro e prévia): entra ao abrir essas páginas e sai ao trocar de rota ---------- */
     const metaViewport = document.getElementById("metaViewport");
     const metaTema = document.getElementById("metaTema");
     const viewportOriginal = metaViewport.getAttribute("content");
     const temaOriginal = metaTema.getAttribute("content");
     const temWebGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
-    let paginaProdutoAtiva = null;
+    let temaAtivo = null;
 
-    const sairDaPaginaProduto = () => {
-      if (!paginaProdutoAtiva) return;
-      const ativa = paginaProdutoAtiva;
-      paginaProdutoAtiva = null;
-      ativa.limpar();
+    const sairDoTema = () => {
+      if (!temaAtivo) return;
+      const ativo = temaAtivo;
+      temaAtivo = null;
+      ativo.limpezas.forEach((f) => { try { f(); } catch (erro) { console.warn(erro); } });
       document.body.classList.remove("tema-pl");
       document.documentElement.classList.remove("pl-pequena");
       metaViewport.setAttribute("content", viewportOriginal);
       metaTema.setAttribute("content", temaOriginal);
     };
+    const aoSairDoTema = (fn) => { if (temaAtivo) temaAtivo.limpezas.push(fn); };
 
-    const iniciarPaginaProduto = (p) => {
-      sairDaPaginaProduto();
+    /* opcoes.capa: capa que se forma em partículas (estado 4); opcoes.livro: dados do livro 3D do #plPalco; opcoes.comprarTopo: botão do topo */
+    const iniciarTema = (opcoes = {}) => {
+      sairDoTema();
       const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const limpezas = [];
       document.body.classList.add("tema-pl");
@@ -425,33 +467,37 @@
         limpezas.push(() => io.disconnect());
       }
 
-      // Three.js: campo de partículas e livro 3D (a capa plana fica como alternativa sem WebGL)
+      // Three.js: campo de partículas e (quando há) livro 3D; a capa plana fica como alternativa sem WebGL
       let cancelado = false, campo = null, livros = null;
-      const palco = document.getElementById("plPalco");
+      const palco = opcoes.livro ? document.getElementById("plPalco") : null;
       limpezas.push(() => { cancelado = true; if (campo) campo.destruir(); if (livros && palco) livros.desmontar(palco); });
-      if (temWebGL) {
+      if (temWebGL && document.getElementById("plCampo")) {
         const quando = window.requestIdleCallback || ((f) => setTimeout(f, 200));
         quando(async () => {
           try {
-            const [{ criarCampo }, { criarLivros3D }] = await Promise.all([import("../assets/campo-particulas.js"), import("../assets/livro-3d.js")]);
+            const [{ criarCampo }, modulo3d] = await Promise.all([import("../assets/campo-particulas.js"), palco ? import("../assets/livro-3d.js") : Promise.resolve(null)]);
             if (cancelado) return;
-            const canvas = document.getElementById("plCampo");
-            campo = await criarCampo(canvas, { reduzir, secoes: [...document.querySelectorAll(".pl [data-estado]")] });
+            campo = await criarCampo(document.getElementById("plCampo"), { reduzir, secoes: [...document.querySelectorAll(".pl [data-estado]")] });
             if (cancelado) { campo.destruir(); campo = null; return; }
-            campo.definirCapa(p.capa);
-            livros = await criarLivros3D({ reduzir });
-            if (cancelado || !palco) return;
-            livros.definirEstado(palco, { ativa: true, dentro: true });
-            await livros.montar(palco, () => ({ capa: p.capa, href: "", rotulo: p.nome, titulo: especialidade(p), numero: numeroCargo(p) }), { semLink: true });
-            livros.acordar();
+            if (opcoes.capa) campo.definirCapa(opcoes.capa);
+            if (palco && modulo3d) {
+              livros = await modulo3d.criarLivros3D({ reduzir });
+              if (cancelado) return;
+              livros.definirEstado(palco, { ativa: true, dentro: true });
+              await livros.montar(palco, () => opcoes.livro, { semLink: true });
+              livros.acordar();
+            }
           } catch (falha) {
-            console.warn("Cena 3D indisponível; mantendo a capa plana.", falha);
+            console.warn("Cena 3D indisponível; mantendo a versão 2D.", falha);
           }
         }, { timeout: 1500 });
       }
-      if (new URLSearchParams(location.search).has("teste")) window.__produto = { campo: () => campo, livros: () => livros && livros.estado() };
-      paginaProdutoAtiva = { limpar: () => limpezas.forEach((f) => f()) };
+      if (new URLSearchParams(location.search).has("teste")) {
+        window.__pagina = window.__produto = { campo: () => campo, livros: () => livros && livros.estado(), leitor: () => (typeof leitorAtivo !== "undefined" && leitorAtivo) || null };
+      }
+      temaAtivo = { limpezas };
     };
+    const iniciarPaginaProduto = (p) => iniciarTema({ capa: p.capa, comprarTopo: true, livro: { capa: p.capa, href: "", rotulo: p.nome, titulo: especialidade(p), numero: numeroCargo(p) } });
 
     /* Leva ao painel de compra e põe o cursor no e-mail (quando a compra online está disponível). */
     const irParaAquisicao = () => {
@@ -552,217 +598,158 @@
     const paginaPrevia = (slug) => {
       const produto = PUBLICACOES.find((x) => x.slug === slug);
       if (!produto) return paginaNaoEncontrada("Publicação não encontrada", "A publicação solicitada não está cadastrada ou o endereço foi alterado.");
+      const esp = especialidade(produto);
+      const { sigla } = partesConcurso(produto);
+      const compra = E.linkCompra(produto, "#/produto/");
+      const preco = produto.preco ? E.esc(produto.preco) : "Consulte o valor";
+      const whatsapp = E.esc(E.linkWhatsapp(E.mensagemPublicacao(produto)));
+      const nCap = produto.capitulos || produto.volumes;
+      const inclui = [nCap ? `${nCap} capítulos` : "", produto.paginas ? `${produto.paginas} páginas` : "", produto.questoes ? `${produto.questoes} itens comentados` : "", produto.figuras ? `${produto.figuras} figuras` : ""].filter(Boolean);
+      const trilha = `
+        <nav class="pl-trilha mono" aria-label="Você está em">
+          <a href="#/catalogo">Catálogo</a><span aria-hidden="true">/</span>
+          <a href="#/produto/${encodeURIComponent(produto.slug)}">${E.esc(produto.nome)}</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Prévia</span>
+        </nav>`;
       if (!produto.previa) {
         return `
-          <section class="container" style="padding:56px 0 96px">
-            <nav class="trilha" aria-label="Você está em"><a href="#/produto/${encodeURIComponent(produto.slug)}">← Voltar à publicação</a></nav>
-            <div class="vazio" style="margin-top:24px">
-              <h1 style="font-size:1.5rem;margin-bottom:10px">Prévia não disponível</h1>
-              <p>Esta publicação ainda não possui prévia autorizada.</p>
+          <div class="pl" data-area="${E.esc(produto.area)}">
+            <canvas class="pl-campo" id="plCampo" aria-hidden="true"></canvas>
+            ${plTopo({ comprar: compra })}
+            <div class="pl-conteudo">
+              <section class="pl-prev-topo pl-moldura" data-estado="3">
+                ${trilha}
+                <h1 class="pl-prev-titulo">Prévia <em>indisponível.</em></h1>
+                <p class="pl-prev-livro">Esta publicação ainda não possui prévia autorizada.</p>
+                <p style="margin-top:26px"><a class="pl-botao btn-lilas" href="#/produto/${encodeURIComponent(produto.slug)}">Ver a publicação</a></p>
+              </section>
+              ${plRodape()}
             </div>
-          </section>`;
+          </div>`;
       }
+      const iconeTela = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5"/></svg>';
       return `
-        <section class="container" style="padding:24px 0 88px" data-area="${E.esc(produto.area)}">
-          <nav class="trilha" aria-label="Você está em"><a href="#/produto/${encodeURIComponent(produto.slug)}">← Voltar à publicação</a></nav>
-          <div class="previa-cabecalho">
-            <div>
-              <span class="cartao-area">Prévia autorizada</span>
-              <h1>${E.esc(produto.nome)}</h1>
-            </div>
-            <div class="previa-acoes">
-              <a class="botao-comprar" href="${E.esc(E.linkCompra(produto, "#/produto/"))}">${produto.preco ? `Comprar · ${E.esc(produto.preco)}` : "Adquirir"}</a>
-              <a class="botao" href="${E.esc(E.linkWhatsapp(E.mensagemPublicacao(produto)))}" target="_blank" rel="noopener">Consultar pelo WhatsApp</a>
-            </div>
+        <div class="pl pl-previa-pg" data-area="${E.esc(produto.area)}">
+          <canvas class="pl-campo" id="plCampo" aria-hidden="true"></canvas>
+          ${plTopo({ comprar: compra })}
+          <div class="pl-conteudo">
+            <section class="pl-prev-topo pl-moldura" data-estado="3">
+              ${trilha}
+              <div class="pl-prev-cab">
+                <div>
+                  <p class="pl-kicker mono">Prévia autorizada${sigla ? ` · ${E.esc(sigla)}` : ""}${produto.banca ? ` · ${E.esc(produto.banca)}` : ""}</p>
+                  <h1 class="pl-prev-titulo">Folheie <em>o livro.</em></h1>
+                  <p class="pl-prev-livro"><strong>${E.esc(esp)}</strong>${E.esc(produto.cargo || produto.nome)}</p>
+                </div>
+                <aside class="pl-prev-cta" aria-label="Adquirir o livro completo">
+                  <p class="mono" style="color:var(--aqua)">Livro completo · PDF</p>
+                  <p class="preco">${preco}</p>
+                  ${inclui.length ? `<p>${E.esc(inclui.join(" · "))}</p>` : ""}
+                  <div class="acoes">
+                    <a class="btn-lilas" href="${E.esc(compra)}">${produto.preco ? "Comprar" : "Adquirir"}</a>
+                    <a class="pl-botao" href="${whatsapp}" target="_blank" rel="noopener">WhatsApp</a>
+                  </div>
+                </aside>
+              </div>
+            </section>
+
+            <section class="pl-prev-leitor pl-moldura" data-estado="2" aria-label="Leitor da prévia">
+              <div class="leitor" id="leitor" role="region" aria-roledescription="leitor" aria-label="Prévia de ${E.esc(produto.nome)}">
+                <div class="leitor-palco">
+                  <button class="leitor-seta leitor-ant" type="button" aria-label="Página anterior">‹</button>
+                  <div class="leitor-livro" data-modo="livro" data-lado="dir">
+                    <div class="pg pg-esq vazia"><canvas></canvas></div>
+                    <div class="pg pg-dir vazia"><canvas></canvas></div>
+                  </div>
+                  <button class="leitor-seta leitor-prox" type="button" aria-label="Próxima página">›</button>
+                  <div class="leitor-estado" id="leitorEstado" role="status"><p>Abrindo a prévia…</p></div>
+                </div>
+                <div class="leitor-barra">
+                  <p class="leitor-contador mono" aria-live="polite">—</p>
+                  <input class="leitor-slider" type="range" min="1" max="1" value="1" aria-label="Posição na prévia">
+                  <div class="leitor-ferramentas">
+                    <button class="leitor-menos" type="button" aria-label="Diminuir o zoom">−</button>
+                    <span class="leitor-zoom" aria-live="polite">100%</span>
+                    <button class="leitor-mais" type="button" aria-label="Aumentar o zoom">+</button>
+                    <button class="leitor-tela" type="button" aria-label="Tela cheia">${iconeTela}</button>
+                    <a href="${E.esc(produto.previa)}" target="_blank" rel="noopener" aria-label="Abrir o PDF da prévia em nova aba">PDF ↗</a>
+                  </div>
+                </div>
+                <div class="leitor-miniaturas" aria-label="Páginas da prévia"></div>
+              </div>
+
+              <div class="pl-prev-fecho" id="prevFecho">
+                <div>
+                  <p class="pl-kicker mono">Gostou do que viu?</p>
+                  <h2>Leia o livro <em style="display:block;font-style:normal;-webkit-text-stroke:1.5px var(--papel);color:transparent">completo.</em></h2>
+                  <p>Esta é só uma parte. A publicação inteira vem em PDF${inclui.length ? `, com ${E.esc(inclui.join(", "))}` : ""}.</p>
+                </div>
+                <div class="lado">
+                  <p class="preco">${preco}</p>
+                  <div class="acoes">
+                    <a class="btn-lilas" href="${E.esc(compra)}">${produto.preco ? "Comprar o livro completo" : "Adquirir"}</a>
+                    <a class="pl-botao" href="#/produto/${encodeURIComponent(produto.slug)}">Ver detalhes</a>
+                  </div>
+                </div>
+              </div>
+            </section>
+            ${plRodape()}
           </div>
-          <div class="visualizador">
-            <div class="visualizador-barra">
-              <button class="botao botao-claro" id="pdfAnterior" type="button" aria-label="Página anterior">←</button>
-              <span id="pdfPagina" aria-live="polite">—</span>
-              <button class="botao botao-claro" id="pdfProxima" type="button" aria-label="Próxima página">→</button>
-              <div class="visualizador-separador"></div>
-              <button class="botao botao-claro" id="pdfMenos" type="button" aria-label="Diminuir zoom">−</button>
-              <span id="pdfZoom">100%</span>
-              <button class="botao botao-claro" id="pdfMais" type="button" aria-label="Aumentar zoom">+</button>
-              <a class="botao botao-claro" href="${E.esc(produto.previa)}" target="_blank" rel="noopener">Abrir em nova aba</a>
-            </div>
-            <div class="visualizador-area" id="pdfArea">
-              <p class="visualizador-estado">Carregando prévia…</p>
-            </div>
-          </div>
-        </section>`;
+        </div>`;
     };
 
     /* =========================================================
-       VISUALIZADOR DE PRÉVIA (PDF.js)
+       LEITOR DE PRÉVIA (PDF.js + assets/previa-leitor.js)
        A biblioteca é carregada somente quando uma prévia é aberta.
        ========================================================= */
     const PDFJS_VERSAO = "3.11.174";
     const PDFJS_BASE = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSAO}`;
-    const ZOOM_MIN = 0.5;
-    const ZOOM_MAX = 3;
-    const ZOOM_PASSO = 0.25;
-
     let pdfjsPromessa = null;
-    let visualizadorAtivo = null;
+    let leitorAtivo = null;
 
     const carregarPdfJs = () => {
       if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
       if (pdfjsPromessa) return pdfjsPromessa;
-
       pdfjsPromessa = new Promise((resolver, rejeitar) => {
         const script = document.createElement("script");
         script.src = `${PDFJS_BASE}/pdf.min.js`;
         script.async = true;
         script.onload = () => {
-          if (!window.pdfjsLib) {
-            rejeitar(new Error("pdf.js não expôs pdfjsLib"));
-            return;
-          }
+          if (!window.pdfjsLib) { rejeitar(new Error("pdf.js não expôs pdfjsLib")); return; }
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = `${PDFJS_BASE}/pdf.worker.min.js`;
           resolver(window.pdfjsLib);
         };
-        script.onerror = () => {
-          pdfjsPromessa = null;
-          script.remove();
-          rejeitar(new Error("Falha ao carregar pdf.js"));
-        };
+        script.onerror = () => { pdfjsPromessa = null; script.remove(); rejeitar(new Error("Falha ao carregar pdf.js")); };
         document.head.appendChild(script);
       });
-
       return pdfjsPromessa;
     };
 
-    const destruirVisualizador = () => {
-      if (!visualizadorAtivo) return;
-      window.removeEventListener("resize", visualizadorAtivo.aoRedimensionar);
-      visualizadorAtivo.cancelado = true;
-      visualizadorAtivo = null;
-    };
-
-    const iniciarVisualizador = async (produto) => {
-      const area = document.getElementById("pdfArea");
-      if (!area) return;
-
-      const ativo = { cancelado: false, aoRedimensionar: null };
-      const estado = { pdf: null, pagina: 1, zoom: 1, desenhando: false, pendente: false, temporizador: null };
-      visualizadorAtivo = ativo;
-
-      const controles = {
-        anterior: document.getElementById("pdfAnterior"),
-        proxima: document.getElementById("pdfProxima"),
-        menos: document.getElementById("pdfMenos"),
-        mais: document.getElementById("pdfMais"),
-        paginaTexto: document.getElementById("pdfPagina"),
-        zoomTexto: document.getElementById("pdfZoom")
+    const iniciarLeitor = async (produto) => {
+      const raiz = document.getElementById("leitor");
+      if (!raiz) return;
+      let cancelado = false;
+      aoSairDoTema(() => { cancelado = true; if (leitorAtivo) leitorAtivo.destruir(); leitorAtivo = null; });
+      const estado = document.getElementById("leitorEstado");
+      const falhou = (mensagem) => {
+        if (estado) estado.innerHTML = `<div><p>${E.esc(mensagem)}</p><a class="btn-lilas" href="${E.esc(produto.previa)}" target="_blank" rel="noopener">Abrir o PDF da prévia</a></div>`;
       };
-      const urlPrevia = new URL(produto.previa, document.baseURI).href;
-
-      const atualizarControles = () => {
-        const total = estado.pdf ? estado.pdf.numPages : 0;
-        controles.paginaTexto.textContent = total ? `${estado.pagina} / ${total}` : "—";
-        controles.zoomTexto.textContent = `${Math.round(estado.zoom * 100)}%`;
-        controles.anterior.disabled = !total || estado.pagina <= 1;
-        controles.proxima.disabled = !total || estado.pagina >= total;
-        controles.menos.disabled = estado.zoom <= ZOOM_MIN;
-        controles.mais.disabled = estado.zoom >= ZOOM_MAX;
-      };
-
-      const mostrarErro = (mensagem) => {
-        area.innerHTML = `
-          <div class="visualizador-estado">
-            <p>${escaparHTML(mensagem)}</p>
-            <a class="botao botao-claro" href="${escaparHTML(urlPrevia)}" target="_blank" rel="noopener">Abrir prévia em nova aba</a>
-          </div>
-        `;
-        atualizarControles();
-      };
-
-      const desenhar = async () => {
-        if (ativo.cancelado || !estado.pdf) return;
-        if (estado.desenhando) {
-          estado.pendente = true;
-          return;
-        }
-        estado.desenhando = true;
-
-        try {
-          const pagina = await estado.pdf.getPage(estado.pagina);
-          if (ativo.cancelado) return;
-
-          const larguraCss = Math.max(220, area.clientWidth - 24) * estado.zoom;
-          const base = pagina.getViewport({ scale: 1 });
-          const escalaCss = larguraCss / base.width;
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          const viewport = pagina.getViewport({ scale: escalaCss * dpr });
-
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.floor(viewport.width);
-          canvas.height = Math.floor(viewport.height);
-          canvas.style.width = `${Math.floor(larguraCss)}px`;
-          canvas.style.height = "auto";
-          canvas.setAttribute("role", "img");
-          canvas.setAttribute("aria-label", `Página ${estado.pagina} de ${estado.pdf.numPages} da prévia`);
-
-          await pagina.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
-          if (ativo.cancelado) return;
-          area.replaceChildren(canvas);
-        } catch (erro) {
-          console.warn("Erro ao exibir a prévia:", erro);
-          if (!ativo.cancelado) mostrarErro("Não foi possível exibir esta página da prévia.");
-        } finally {
-          estado.desenhando = false;
-          if (estado.pendente && !ativo.cancelado) {
-            estado.pendente = false;
-            desenhar();
-          }
-        }
-      };
-
-      const irParaPagina = (numero) => {
-        if (!estado.pdf || numero < 1 || numero > estado.pdf.numPages) return;
-        estado.pagina = numero;
-        area.scrollTop = 0;
-        atualizarControles();
-        desenhar();
-      };
-
-      const alterarZoom = (delta) => {
-        estado.zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round((estado.zoom + delta) * 100) / 100));
-        atualizarControles();
-        desenhar();
-      };
-
-      controles.anterior.addEventListener("click", () => irParaPagina(estado.pagina - 1));
-      controles.proxima.addEventListener("click", () => irParaPagina(estado.pagina + 1));
-      controles.menos.addEventListener("click", () => alterarZoom(-ZOOM_PASSO));
-      controles.mais.addEventListener("click", () => alterarZoom(ZOOM_PASSO));
-
-      ativo.aoRedimensionar = () => {
-        clearTimeout(estado.temporizador);
-        estado.temporizador = setTimeout(desenhar, 200);
-      };
-      window.addEventListener("resize", ativo.aoRedimensionar);
-
-      atualizarControles();
-
       try {
-        const pdfjs = await carregarPdfJs();
-        if (ativo.cancelado) return;
-
-        const documento = await pdfjs.getDocument(urlPrevia).promise;
-        if (ativo.cancelado) return;
-
-        estado.pdf = documento;
-        estado.pagina = 1;
-        atualizarControles();
-        await desenhar();
+        const [pdfjs, { criarLeitor }] = await Promise.all([carregarPdfJs(), import("../assets/previa-leitor.js")]);
+        if (cancelado) return;
+        const fecho = document.getElementById("prevFecho");
+        const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const leitor = await criarLeitor(raiz, {
+          pdfjs, reduzir, url: new URL(produto.previa, document.baseURI).href,
+          aoMudar: (e) => { if (fecho) fecho.classList.toggle("destaque", e.fim); }
+        });
+        if (cancelado) { leitor.destruir(); return; }
+        leitorAtivo = leitor;
       } catch (erro) {
-        console.warn("Visualizador indisponível:", erro);
-        if (!ativo.cancelado) mostrarErro("Não foi possível carregar o visualizador de prévia neste momento.");
+        console.warn("Leitor de prévia indisponível:", erro);
+        if (!cancelado) falhou("Não foi possível abrir o leitor da prévia agora.");
       }
     };
-
 
     /* =========================================================
        ROTEADOR E EVENTOS
@@ -782,19 +769,18 @@
       // na tela (ex.: #concursos a partir de uma publicação), abre o catálogo antes.
       if (!caminho.startsWith("/")) {
         if (!document.getElementById(caminho) || !app.innerHTML.trim()) {
-          destruirVisualizador();
-          sairDaPaginaProduto();
+          sairDoTema();
           app.innerHTML = paginaCatalogo(new URLSearchParams());
           document.title = TITULO_PADRAO;
           marcarNavegacao("/catalogo");
+          iniciarTema({});
         }
         const alvo = document.getElementById(caminho);
         if (alvo) alvo.scrollIntoView({ block: "start" }); else window.scrollTo({ top: 0 });
         return;
       }
 
-      destruirVisualizador();
-      sairDaPaginaProduto();
+      sairDoTema();
       let html;
       let titulo = "";
       let produtoAtual = null;
@@ -821,6 +807,7 @@
       marcarNavegacao(caminho);
       window.scrollTo({ top: 0 });
 
+      if (caminho === "/" || caminho === "/catalogo") iniciarTema({});
       if (caminho.startsWith("/produto/") && produtoAtual) {
         iniciarPaginaProduto(produtoAtual);
         const compra = iniciarCompraOnline(produtoAtual);
@@ -832,8 +819,9 @@
         }
       }
 
-      if (caminho.startsWith("/previa/") && produtoAtual && produtoAtual.previa) {
-        iniciarVisualizador(produtoAtual);
+      if (caminho.startsWith("/previa/") && produtoAtual) {
+        iniciarTema({ capa: produtoAtual.capa });
+        if (produtoAtual.previa) iniciarLeitor(produtoAtual);
       }
     };
 
