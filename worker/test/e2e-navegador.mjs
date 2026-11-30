@@ -104,27 +104,32 @@ try {
   p.on("pageerror", (e) => errosPagina.push(e.message));
   p.on("request", (r) => { if (r.url().startsWith(`${API}/api/checkout`)) chamadas.push(r); });
   await p.goto(`${SITE}/catalogo/#/produto/${SLUG}`, { waitUntil: "load" }); await p.waitForSelector("#formCompra", { timeout: 8000 });
-  ok("B. com backend: bloco de compra aparece só para produto com preço e arquivo", (await p.locator("#formCompra").count()) === 1);
+  ok("B. com backend: o campo de e-mail aparece no botão de compra do livro com preço", (await p.locator("#formCompra").count()) === 1);
   ok("B. preço exibido vem do servidor (R$ 49,90)", /49,90/.test(await p.textContent(".compra-valor")), await p.textContent(".compra-valor"));
   ok("B. WhatsApp e demais ações continuam disponíveis", (await p.locator(".consulta a[href*='wa.me']").count()) === 1);
   await p.screenshot({ path: path.join(CAPTURAS, "checkout-produto-desktop.png"), fullPage: true });
 
   await p.goto(`${SITE}/catalogo/#/produto/farmaceutico-bioquimico`, { waitUntil: "load" }); await p.waitForTimeout(1000);
-  ok("B. produto sem preço no backend não mostra compra online", (await p.locator("#formCompra").count()) === 0);
+  ok("B. livro com preço, ainda não listado no servidor: o campo de e-mail aparece", (await p.locator("#formCompra").count()) === 1);
+  await p.fill("#emailCompra", "comprador@exemplo.com"); await p.fill("#emailConfirmacao", "comprador@exemplo.com");
+  const chamadasAntes = chamadas.length;
+  await p.click("#formCompra button"); await p.waitForTimeout(900);
+  ok("B. envio sem o livro no servidor: mensagem clara e nenhum pedido criado", /ainda não está disponível/.test(await p.textContent("#erroCompra")) && chamadas.length === chamadasAntes + 1 && p.url().includes("/catalogo/"), await p.textContent("#erroCompra"));
+  const base = chamadas.length; // a partir daqui, contar só as chamadas dos próximos cenários
 
   await p.goto(`${SITE}/catalogo/#/produto/${SLUG}`, { waitUntil: "load" }); await p.waitForSelector("#formCompra");
   await p.fill("#emailCompra", "isso-nao-e-email"); await p.click("#formCompra button");
   await p.waitForTimeout(300);
-  ok("C. e-mail inválido é barrado antes de chamar o Worker", (await p.isVisible("#erroCompra")) && chamadas.length === 0);
+  ok("C. e-mail inválido é barrado antes de chamar o Worker", (await p.isVisible("#erroCompra")) && chamadas.length === base);
 
   await p.fill("#emailCompra", "comprador@exemplo.com"); await p.fill("#emailConfirmacao", "comprador@exemplo.co"); await p.click("#formCompra button");
   await p.waitForTimeout(300);
-  ok("C. e-mails diferentes nos dois campos: mensagem clara e nenhuma chamada ao Worker", /não conferem/.test(await p.textContent("#erroCompra")) && chamadas.length === 0);
+  ok("C. e-mails diferentes nos dois campos: mensagem clara e nenhuma chamada ao Worker", /não conferem/.test(await p.textContent("#erroCompra")) && chamadas.length === base);
 
   await p.fill("#emailConfirmacao", "COMPRADOR@exemplo.com");
   await Promise.all([p.waitForURL(/mp\.test\/pagar\//, { timeout: 8000 }), p.click("#formCompra button")]);
   ok("D. e-mail válido leva ao Checkout Pro", /mp\.test\/pagar\/1$/.test(p.url()), p.url());
-  const corpoEnviado = JSON.parse(chamadas[0].postData());
+  const corpoEnviado = JSON.parse(chamadas[base].postData());
   ok("D. o navegador envia só slug e e-mail (nunca preço)", JSON.stringify(Object.keys(corpoEnviado).sort()) === '["email","slug"]', JSON.stringify(corpoEnviado));
   const pref = mock.preferencias.at(-1);
   ok("D. preferência criada com o preço do servidor e pagamento só por cartão/Pix", pref.items[0].unit_price === 49.9 && !pref.payment_methods.excluded_payment_types.some((t) => ["credit_card", "bank_transfer"].includes(t.id)));
@@ -173,7 +178,7 @@ try {
   const q = await ctx2.newPage(); const errosQ = [];
   q.on("pageerror", (e) => errosQ.push(e.message));
   await q.goto(`${SITE}/catalogo/#/produto/${SLUG}`, { waitUntil: "load" }); await q.waitForTimeout(1200);
-  ok("G. backend fora do ar: página normal, sem bloco de compra e sem erros de script", (await q.locator("#formCompra").count()) === 0 && (await q.textContent("h1")).includes("Fonoaudiologia") && errosQ.length === 0);
+  ok("G. backend fora do ar: página normal, campo de e-mail disponível e sem erros de script", (await q.locator("#formCompra").count()) === 1 && (await q.textContent("h1")).includes("Fonoaudiologia") && errosQ.length === 0);
   await ctx2.close();
 
   /* ===== H. Falha na criação do checkout mostra mensagem amigável ===== */
