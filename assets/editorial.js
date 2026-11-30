@@ -145,23 +145,29 @@
     return resto.charAt(0).toUpperCase() + resto.slice(1);
   };
 
-  /* linkBase: prefixo da página individual ("catalogo/#/produto/" ou "#/produto/") */
+  /* Endereço que abre a página da publicação já no painel de compra (Mercado Pago ou, sem compra
+     online, WhatsApp). linkBase: prefixo da página individual ("catalogo/#/produto/" ou "#/produto/"). */
+  const linkCompra = (p, linkBase) => `${linkBase}${encodeURIComponent(p.slug)}?comprar=1`;
+  const rotuloCompra = (p) => (p.preco ? "Comprar" : "Consultar");
+
+  /* Cartão: o título é o link da página (estendido ao cartão inteiro por CSS) e o botão
+     de compra é um link separado, para não aninhar links. */
   const cartao = (p, linkBase) => `
-    <a class="cartao" data-area="${esc(p.area)}" href="${esc(linkBase)}${encodeURIComponent(p.slug)}">
+    <article class="cartao" data-area="${esc(p.area)}">
       <div class="cartao-capa">${capaHTML(p)}</div>
       <div class="cartao-corpo">
         <span class="cartao-area">${esc(areaNome(p.area))}</span>
-        <h3 class="cartao-titulo">${esc(p.nome)}</h3>
+        <h3 class="cartao-titulo"><a class="cartao-alvo" href="${esc(linkBase)}${encodeURIComponent(p.slug)}">${esc(p.nome)}</a></h3>
         ${p.concurso || p.cargo ? `<p class="cartao-concurso">${esc([concursoCurto(p), p.cargo].filter(Boolean).join(" · "))}</p>` : ""}
         ${p.banca ? `<p class="cartao-banca">Banca: ${esc(p.banca)}</p>` : ""}
         ${p.descricaoCurta ? `<p class="cartao-descricao">${esc(descricaoCartao(p))}</p>` : ""}
         <div class="cartao-meta">${metadados(p).map((m) => `<span>${esc(m)}</span>`).join("")}</div>
         <div class="cartao-rodape">
           <span class="cartao-preco">${p.preco ? esc(p.preco) : "Consulte o valor"}</span>
-          <span class="cartao-cta">${p.preco ? "Ver e comprar" : "Ver publicação"}</span>
+          <a class="cartao-cta" href="${esc(linkCompra(p, linkBase))}" aria-label="${esc(`${rotuloCompra(p)}: ${p.nome}`)}">${rotuloCompra(p)}</a>
         </div>
       </div>
-    </a>`;
+    </article>`;
 
   /* Menu do celular e ano do rodapé */
   const iniciarCabecalho = () => {
@@ -241,6 +247,8 @@
     mensagemPublicacao,
     capaHTML,
     cartao,
+    linkCompra,
+    rotuloCompra,
     iniciarCabecalho
   };
 })(window);

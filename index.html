@@ -102,6 +102,7 @@
     .hero{min-height:min(100svh,62.5vw);display:flex;flex-direction:column;justify-content:flex-end;padding-block:120px clamp(40px,7vh,80px)}
     .hero-titulo{font-size:clamp(3rem,10.5vw,10.5rem);font-weight:800;text-transform:uppercase;line-height:.84;letter-spacing:-.045em;max-width:9.5ch}
     .hero-titulo .linha{display:block;overflow:hidden;padding-bottom:.04em}
+    .hero-titulo .linha-longa{padding-top:.16em;margin-top:-.08em;padding-bottom:.1em}
     .hero-titulo .linha>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
     .hero-titulo .linha:nth-child(2)>span{transition-delay:.08s}
     .hero-titulo .linha:nth-child(3)>span{transition-delay:.16s}
@@ -355,6 +356,7 @@
       .obra-dados div:nth-child(even){padding-left:18px;border-left:1px solid var(--linha)}
       .obra-dados div:nth-child(n+3){border-top:1px solid var(--linha)}
       .hero-titulo{font-size:clamp(2.6rem,14.2vw,4.6rem)}
+      .hero-titulo .linha-longa{font-size:.72em}
       .hero-acoes .btn{flex:1 1 100%}
       .secao{padding-block:88px}
       .titulo-secao{font-size:clamp(1.9rem,8.8vw,3.4rem)}
@@ -400,8 +402,8 @@
     <section class="hero moldura" id="inicio" data-estado="0" aria-labelledby="titulo-hero">
       <h1 class="hero-titulo" id="titulo-hero">
         <span class="linha"><span>O livro</span></span>
-        <span class="linha"><span>do seu</span></span>
-        <span class="linha"><span><em>cargo.</em></span></span>
+        <span class="linha"><span>da sua</span></span>
+        <span class="linha linha-longa"><span><em>APROVAÇÃO.</em></span></span>
       </h1>
       <div class="hero-base">
         <div class="revela">
