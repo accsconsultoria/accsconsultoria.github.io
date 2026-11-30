@@ -350,3 +350,57 @@ p{margin:0}
   body:has(.barra-compra){padding-bottom:84px}
 }
 @media (prefers-reduced-motion:reduce){.barra-compra,.botao-comprar,.cartao-cta{transition:none}}
+
+/* =========================================================
+   CATÁLOGO POR CONCURSO — galeria editorial
+   Concurso > órgão > cargo > publicação. Capas como protagonistas; sem bordas, sombras ou filtros.
+   ========================================================= */
+.pub-topo{padding:64px 0 8px}
+.pub-titulo{font-family:var(--serif);font-size:clamp(3rem,9vw,6.6rem);line-height:.92;font-weight:600;letter-spacing:.01em;text-transform:uppercase;color:var(--tinta);margin:0}
+.pub-subtitulo{font-family:var(--serif);font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;color:var(--navy);margin:18px 0 10px}
+.pub-apoio{max-width:56ch;color:var(--texto);font-size:1.02rem;margin:0}
+.pub-indice{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0}
+.pub-indice a{color:var(--navy);font-weight:500;text-underline-offset:4px}
+.pub-recorte{margin:22px 0 0;color:var(--suave);font-size:.95rem}
+.pub-recorte a{color:var(--navy);font-weight:500}
+
+.pub-concursos{padding:40px 0 96px}
+.concurso{padding-top:28px;border-top:3px solid var(--tinta);scroll-margin-top:96px}
+.concurso + .concurso{margin-top:72px}
+.concurso-cabecalho{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 36px;align-items:end;margin-bottom:40px}
+.concurso-sigla{font-family:var(--serif);font-size:clamp(2.8rem,7vw,5rem);line-height:.95;font-weight:600;letter-spacing:-.02em;color:var(--tinta);margin:0}
+.concurso-dados p{margin:0}
+.concurso-orgao{font-family:var(--serif);font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.3;color:var(--tinta)}
+.concurso-banca,.concurso-conjunto{margin-top:6px!important;font-size:.95rem;color:var(--suave)}
+
+.concurso-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 36px}
+.obra-cartao{display:flex;flex-direction:column;color:inherit;text-decoration:none}
+.obra-cartao-capa{background:var(--area-fundo);border-radius:6px;padding:28px 30px 0;display:flex;justify-content:center;overflow:hidden}
+.obra-cartao-capa img,.obra-cartao-capa .sem-capa{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px 3px 0 0;box-shadow:0 16px 28px -22px rgba(28,43,69,.55);transition:transform .35s ease}
+.obra-cartao:hover .obra-cartao-capa img,.obra-cartao:focus-visible .obra-cartao-capa img{transform:translateY(-6px)}
+.obra-cartao:focus-visible{outline:3px solid var(--navy);outline-offset:6px;border-radius:6px}
+.obra-cartao-corpo{display:flex;flex-direction:column;flex:1;padding-top:18px}
+.obra-cartao-titulo{font-family:var(--serif);font-size:clamp(1.15rem,2.1vw,1.55rem);line-height:1.15;font-weight:600;color:var(--tinta);margin:0}
+.obra-cartao-cargo{margin:6px 0 0;font-size:.95rem;font-weight:600;color:var(--area-tinta)}
+.obra-cartao-certame{margin:2px 0 0;font-size:.88rem;color:var(--suave)}
+.obra-cartao-dados{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.86rem;color:var(--texto)}
+.obra-cartao-dados strong{font-weight:600;color:var(--tinta)}
+.obra-cartao-rodape{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;margin:auto 0 0;padding-top:14px}
+.obra-cartao-preco{font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--tinta);white-space:nowrap}
+.obra-cartao-link{font-size:.9rem;font-weight:500;color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+
+@media (max-width:900px){
+  .concurso-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}
+  .concurso-cabecalho{grid-template-columns:minmax(0,1fr);margin-bottom:28px}
+}
+@media (max-width:520px){
+  .pub-topo{padding-top:44px}
+  .obra-cartao-capa{padding:16px 16px 0}
+  .obra-cartao-titulo{font-size:1.08rem}
+  .obra-cartao-cargo{font-size:.86rem}
+  .obra-cartao-certame{font-size:.8rem}
+  .obra-cartao-dados{font-size:.78rem;gap:2px 10px}
+  .obra-cartao-preco{font-size:1.15rem}
+  .obra-cartao-link{font-size:.82rem}
+}
+@media (prefers-reduced-motion:reduce){.obra-cartao-capa img{transition:none}}
