@@ -31,6 +31,9 @@ const novoLivro = (extra = {}) => ({
   ...extra
 });
 const fonteCom = (...itens) => ({ ...copia(lerFonte()), publicacoes: [...copia(lerFonte()).publicacoes, ...itens] });
+/* Produtos reais já vendáveis (preço + PDF): entram em qualquer catálogo derivado da fonte real. */
+const REAIS = gerarWorker(lerFonte());
+const slugsReais = REAIS.map((p) => p.slug);
 const erros = (fonte) => validar(fonte, { existe: tudoExiste }).erros;
 const avisos = (fonte) => validar(fonte, { existe: tudoExiste }).avisos;
 
@@ -43,13 +46,19 @@ describe("Catálogo único — fonte e derivados", () => {
     assert.equal(ler(WORKER), textoWorker(fonte));
   });
 
-  test("nenhum preço ou PDF foi inventado: preço informado pelo proprietário (R$ 299,00) e, sem PDF, nada vende online", () => {
-    for (const p of lerFonte().publicacoes) {
-      assert.equal(p.precoCentavos, 29900, p.slug);
-      assert.deepEqual(p.arquivos, [], p.slug);
-      assert.equal(vendavel(p), false, p.slug);
-    }
-    assert.deepEqual(catalogoGerado, [], "catálogo do Worker vazio até haver preço e PDF");
+  test("nenhum preço ou PDF foi inventado: preço e PDF vêm do proprietário e só o que tem PDF vende online", () => {
+    const fonte = lerFonte().publicacoes;
+    for (const p of fonte) assert.equal(p.precoCentavos, 29900, `${p.slug}: preço informado pelo proprietário (R$ 299,00)`);
+    const fono = fonte.find((p) => p.slug === "especialista-ses-fonoaudiologia");
+    assert.deepEqual(fono.arquivos, [{
+      chave: "especialista-ses-fonoaudiologia/especialista-ses-fonoaudiologia.pdf", nome: "Coleção completa",
+      bytes: 2187687, sha256: "34f485ab4b42502243311b2d0e95e2f38e4134a5004a456547655bbe9aab0310"
+    }], "PDF de venda recebido do proprietário (tamanho e SHA-256 conferidos no arquivo enviado)");
+    assert.equal(vendavel(fono), true);
+    const farm = fonte.find((p) => p.slug === "farmaceutico-bioquimico");
+    assert.deepEqual(farm.arquivos, [], "sem PDF recebido, nada é inventado");
+    assert.equal(vendavel(farm), false);
+    assert.deepEqual(catalogoGerado.map((p) => p.slug), ["especialista-ses-fonoaudiologia"], "o catálogo do Worker lista só o que tem preço e PDF");
   });
 
   test("vitrine: só ativos, na ordem da fonte, sem campos privados e com preço formatado dos centavos", () => {
@@ -67,16 +76,16 @@ describe("Catálogo único — fonte e derivados", () => {
   test("Worker: só ativos com preço e PDF, no formato que o checkout existente já aceita", () => {
     const fonte = fonteCom(novoLivro(), novoLivro({ slug: "sem-pdf-teste", arquivos: [] }), novoLivro({ slug: "sem-preco-teste", precoCentavos: null, arquivos: [{ chave: "sem-preco-teste/a.pdf", nome: "A" }] }));
     const gerado = gerarWorker(fonte);
-    assert.deepEqual(gerado, [{ slug: "biologo-teste", title: "Livro de Biólogo (teste)", priceCents: 7990, files: [{ key: "biologo-teste/volume-01.pdf", name: "Volume 01" }] }]);
+    assert.deepEqual(gerado, [...REAIS, { slug: "biologo-teste", title: "Livro de Biólogo (teste)", priceCents: 7990, files: [{ key: "biologo-teste/volume-01.pdf", name: "Volume 01" }] }]);
     const mapa = carregarCatalogo({ CATALOG_JSON: JSON.stringify(gerado) });
-    assert.deepEqual([...mapa.keys()], ["biologo-teste"], "o catalog.js aceita o derivado sem descartar nada");
+    assert.deepEqual([...mapa.keys()], [...slugsReais, "biologo-teste"], "o catalog.js aceita o derivado sem descartar nada");
   });
 
   test("catalog.js usa o catálogo gerado quando CATALOG_JSON não existe (produção)", () => {
     assert.deepEqual([...carregarCatalogo({}).values()], catalogoGerado);
-    // Com um catálogo gerado NÃO vazio (o real está vazio até haver preço e PDF):
+    // Com um catálogo gerado que inclui também um produto de teste:
     const gerado = gerarWorker(fonteCom(novoLivro()));
-    assert.deepEqual([...carregarCatalogo({}, gerado).keys()], ["biologo-teste"], "sem CATALOG_JSON vale o catálogo gerado");
+    assert.deepEqual([...carregarCatalogo({}, gerado).keys()], [...slugsReais, "biologo-teste"], "sem CATALOG_JSON vale o catálogo gerado");
     assert.equal(carregarCatalogo({}, gerado).get("biologo-teste").priceCents, 7990);
     assert.equal(carregarCatalogo({ CATALOG_JSON: "[]" }, gerado).size, 0, "CATALOG_JSON (testes) tem precedência");
     assert.equal(carregarCatalogo({ CATALOG_JSON: "[]" }).size, 0, "CATALOG_JSON continua servindo aos testes");
@@ -113,11 +122,11 @@ describe("Administração por conversa — cadastro, preço e situação", () =>
     const semNada = fonteCom(novoLivro({ precoCentavos: null, arquivos: [] }));
     assert.deepEqual(erros(semNada), []);
     assert.ok(gerarVitrine(semNada).publicacoes.some((p) => p.slug === "biologo-teste"), "na vitrine (venda pelo WhatsApp)");
-    assert.equal(gerarWorker(semNada).length, 0, "sem preço e PDF não é vendável");
+    assert.deepEqual(gerarWorker(semNada).map((p) => p.slug), slugsReais, "sem preço e PDF o novo produto não é vendável (só os reais já vendáveis)");
 
     const completo = fonteCom(novoLivro());
     assert.deepEqual(erros(completo), []);
-    assert.deepEqual(gerarWorker(completo).map((p) => p.slug), ["biologo-teste"]);
+    assert.deepEqual(gerarWorker(completo).map((p) => p.slug), [...slugsReais, "biologo-teste"]);
   });
 
   test("alteração de preço: vitrine e Worker mudam juntos e nunca divergem", () => {
@@ -270,7 +279,7 @@ describe("Integração com o checkout existente (Worker real; Mercado Pago simul
     const ctx = await comCatalogo(fonteCom(novoLivro({ precoCentavos: 8990 })));
     try {
       const lista = await (await req(ctx.mf, "/api/catalogo", { headers: { Origin: SITE } })).json();
-      assert.deepEqual(lista.produtos.map((p) => [p.slug, p.priceCents]), [["biologo-teste", 8990]]);
+      assert.deepEqual(lista.produtos.map((p) => [p.slug, p.priceCents]), [...REAIS.map((p) => [p.slug, p.priceCents]), ["biologo-teste", 8990]]);
       const r = await postJson(ctx.mf, "/api/checkout", { slug: "biologo-teste", email: "comprador@exemplo.com", priceCents: 1, price: 0.01 });
       assert.equal(r.status, 200);
       assert.equal(ctx.mock.preferencias.at(-1).corpo.items[0].unit_price, 89.9);
