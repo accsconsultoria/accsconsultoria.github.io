@@ -4,7 +4,7 @@ import { manutencao } from "./manutencao.js";
 import { consultarPagamento, criarPreferencia, validarAssinatura } from "./mp.js";
 import { EntregaPendente, processarPagamento } from "./pedidos.js";
 import {
-  ErroConfiguracao, brl, corsHeaders, emailValido, intVar, json, log, now, origemDownload, sha256Hex
+  ErroConfiguracao, brl, corsHeaders, emailValido, intVar, json, log, now, origemDownload, sha256Hex, tokenDeEntrega
 } from "./util.js";
 
 const MAX_CORPO = 4096;
@@ -101,6 +101,13 @@ const rotaCheckout = async (request, env) => {
 };
 
 const rotaWebhook = async (request, env, url) => {
+  // Notificação no formato antigo (IPN: ?id=…&topic=…), que o Mercado Pago envia junto com o webhook.
+  // Não tem a assinatura no formato do webhook, então NUNCA é processada: responde 200 só para não ser reenviada
+  // sem fim. A confirmação vem do webhook assinado (?data.id=…&type=payment) e da conciliação de 10 min.
+  if (url.searchParams.has("topic") && !url.searchParams.has("data.id")) {
+    log("ipn_ignorado");
+    return json({ ok: true, ignorado: "ipn" });
+  }
   // F5: data.id e tipo vêm da URL; se ela não os trouxer, valem os do corpo (o mesmo id coberto pela assinatura).
   const corpo = await lerJson(request);
   const idCorpo = corpo?.data?.id;
@@ -128,6 +135,35 @@ const rotaWebhook = async (request, env, url) => {
     log("webhook_falhou", { pagamento: paymentId, configuracao: erro instanceof ErroConfiguracao, erro: String(erro.message) });
     return json({ erro: "tente_novamente" }, 500); // o Mercado Pago repete a notificação
   }
+};
+
+/* Situação do pedido para a página de retorno (entrega pela página). O código do pedido (UUID aleatório de 122 bits)
+   funciona como chave de acesso, como o link do e-mail. Os links só aparecem com o pedido pago e entregue, sem
+   suspensão e com o link válido; nunca há e-mail ou outro dado pessoal na resposta. */
+const rotaPedido = async (env, id, cors) => {
+  const pedido = await env.DB.prepare(
+    "SELECT id, slug, status, delivered_at, delivery_suspended FROM orders WHERE id = ?"
+  ).bind(id).first();
+  if (!pedido) return json({ situacao: "nao_encontrado", pronto: false }, 404, cors);
+  const base = { situacao: pedido.status, pronto: false };
+  if (pedido.status !== "paid" || !pedido.delivered_at || pedido.delivery_suspended) return json(base, 200, cors);
+
+  const link = await env.DB.prepare(
+    "SELECT revoked, expires_at, downloads, max_downloads FROM download_links WHERE order_id = ?"
+  ).bind(id).first();
+  const origem = origemDownload(env);
+  const produto = carregarCatalogo(env).get(pedido.slug);
+  if (!link || link.revoked || link.expires_at <= now() || !origem || !produto) return json({ ...base, indisponivel: true }, 200, cors);
+
+  const token = await tokenDeEntrega(env, id);
+  return json({
+    ...base,
+    pronto: true,
+    produto: produto.title,
+    arquivos: produto.files.map((arquivo, i) => ({ nome: arquivo.name || `Arquivo ${i + 1}`, url: `${origem}/d/${token}/${i}` })),
+    validoAte: link.expires_at,
+    downloadsRestantes: Math.max(0, link.max_downloads - link.downloads)
+  }, 200, cors);
 };
 
 const nomeSeguro = (texto) => String(texto || "arquivo").replace(/[^\w.\- ]+/g, "").trim().slice(0, 80) || "arquivo";
@@ -180,6 +216,8 @@ export default {
       if (url.pathname === "/webhook/mercadopago" && request.method === "POST") return await rotaWebhook(request, env, url);
       const m = url.pathname.match(/^\/d\/([A-Za-z0-9_-]{43})(?:\/(\d{1,3}))?$/);
       if (m && request.method === "GET") return await rotaDownload(env, m[1], Number(m[2] || 0));
+      const p = url.pathname.match(/^\/api\/pedido\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/);
+      if (p && request.method === "GET") return await rotaPedido(env, p[1], cors);
       if (url.pathname === "/health") return json({ ok: true, checkout: checkoutDisponivel(env) });
       return json({ erro: "nao_encontrado" }, 404, cors);
     } catch (erro) {

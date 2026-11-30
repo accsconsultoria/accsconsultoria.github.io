@@ -13,7 +13,9 @@
     /* Endereço do backend de checkout (Cloudflare Worker), sem barra no final.
        Enquanto estiver vazio, o botão de compra online não aparece e o site funciona
        somente com a consulta pelo WhatsApp. Veja CHECKOUT.md. */
-    checkoutApi: window.CHECKOUT_API || "",
+    // Backend de checkout (Worker de produção). window.CHECKOUT_API, quando definido, substitui (testes/homologação;
+    // "" desliga a compra online). A compra só aparece para produto ativo com preço e PDF no catálogo do Worker.
+    checkoutApi: typeof window.CHECKOUT_API === "string" ? window.CHECKOUT_API : "https://checkout.alan-silva58.workers.dev",
     whatsappExibicao: "(61) 98159-4773",
     email: "consultoria.accs@gmail.com",
     local: "Brasília — Distrito Federal, Brasil",

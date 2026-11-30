@@ -95,3 +95,33 @@ export const enviarAlerta = async (env, { destino, incidentes }) => {
   });
   if (!resposta.ok) throw new Error(`Falha no envio do alerta (HTTP ${resposta.status})`);
 };
+
+/* Aviso de venda ao responsável (modo de entrega pela página, sem e-mail ao comprador).
+   Sem dados pessoais do comprador e sem links de download. Idempotente por pedido. */
+export const enviarAvisoVenda = async (env, { pedido, produto }) => {
+  const destino = env.ALERT_EMAIL || env.SUPPORT_EMAIL;
+  if (!destino) return false;
+  const texto = [
+    `Venda aprovada: ${produto.title} — ${brl(pedido.amount_cents)}.`,
+    `Pedido ${pedido.id}.`,
+    "O comprador baixa o arquivo pela página do pedido. Detalhes no D1 (tabela orders)."
+  ].join("\n");
+  const resposta = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+      "Idempotency-Key": `venda-${pedido.id}`
+    },
+    body: JSON.stringify({
+      from: env.EMAIL_FROM,
+      to: [destino],
+      subject: `Venda aprovada: ${produto.title}`,
+      html: `<p>${texto.split("\n").map(escHtml).join("<br>")}</p>`,
+      text: texto
+    }),
+    signal: sinalTempo(env)
+  });
+  if (!resposta.ok) throw new Error(`Falha no aviso de venda (HTTP ${resposta.status})`);
+  return true;
+};

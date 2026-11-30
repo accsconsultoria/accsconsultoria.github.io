@@ -10,6 +10,19 @@ const tiposExcluidos = (env) => {
   return excluidos.map((id) => ({ id }));
 };
 
+/* Resumo do erro devolvido pelo Mercado Pago (código e mensagem), para diagnóstico nos logs.
+   O corpo de erro não contém credenciais; mesmo assim só campos curtos são usados (e log() redige tokens). */
+const motivoDoErro = async (resposta) => {
+  try {
+    const j = await resposta.json();
+    const causas = Array.isArray(j.cause) ? j.cause.map((c) => c && (c.code || c.description)).filter(Boolean).join(",") : "";
+    const partes = [j.error, j.message, j.code, causas].filter((v) => v !== undefined && v !== null && String(v).trim());
+    return partes.length ? `: ${partes.map((v) => String(v).slice(0, 120)).join(" | ")}` : "";
+  } catch {
+    return "";
+  }
+};
+
 /* Data/hora ISO 8601 com deslocamento explícito (ex.: 2026-01-31T12:00:00.000+00:00), formato dos
    campos de expiração da preferência. */
 const isoComDeslocamento = (segundos) => new Date(segundos * 1000).toISOString().replace("Z", "+00:00");
@@ -29,7 +42,10 @@ export const criarPreferencia = async (env, { pedido, produto }) => {
         unit_price: Number((pedido.amount_cents / 100).toFixed(2))
       }
     ],
-    payer: { email: pedido.email },
+    // E-mail do comprador pré-preenchido no Mercado Pago (padrão). Na homologação fica desligado
+    // (MP_PREFILL_PAYER=false): o Mercado Pago recusa misturar vendedor de teste com um e-mail de conta real.
+    // A entrega usa sempre o e-mail do pedido, com ou sem o pré-preenchimento.
+    ...(boolVar(env.MP_PREFILL_PAYER, true) ? { payer: { email: pedido.email } } : {}),
     external_reference: pedido.id,
     notification_url: `${env.WORKER_ORIGIN}/webhook/mercadopago`,
     back_urls: {
@@ -55,7 +71,7 @@ export const criarPreferencia = async (env, { pedido, produto }) => {
     body: JSON.stringify(corpo),
     signal: sinalTempo(env)
   });
-  if (!resposta.ok) throw new Error(`Mercado Pago recusou a preferência (HTTP ${resposta.status})`);
+  if (!resposta.ok) throw new Error(`Mercado Pago recusou a preferência (HTTP ${resposta.status}${await motivoDoErro(resposta)})`);
   const dados = await resposta.json();
   // A resposta também traz `sandbox_init_point`, mas esse campo está obsoleto e NÃO é usado: o redirecionamento
   // é sempre por `init_point`, tanto em teste (credenciais e usuários de teste) quanto em produção.

@@ -43,9 +43,9 @@ describe("Catálogo único — fonte e derivados", () => {
     assert.equal(ler(WORKER), textoWorker(fonte));
   });
 
-  test("nenhum preço ou PDF foi inventado: os produtos atuais não têm preço nem PDF e não vendem online", () => {
+  test("nenhum preço ou PDF foi inventado: preço informado pelo proprietário (R$ 299,00) e, sem PDF, nada vende online", () => {
     for (const p of lerFonte().publicacoes) {
-      assert.equal(p.precoCentavos, null, p.slug);
+      assert.equal(p.precoCentavos, 29900, p.slug);
       assert.deepEqual(p.arquivos, [], p.slug);
       assert.equal(vendavel(p), false, p.slug);
     }

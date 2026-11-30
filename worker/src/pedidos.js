@@ -1,7 +1,7 @@
 import { carregarCatalogo } from "./catalog.js";
-import { enviarEntrega } from "./email.js";
+import { enviarAvisoVenda, enviarEntrega } from "./email.js";
 import { registrarIncidente } from "./incidentes.js";
-import { ErroConfiguracao, intVar, log, now, origemDownload, sha256Hex, tokenDeEntrega } from "./util.js";
+import { ErroConfiguracao, boolVar, intVar, log, now, origemDownload, sha256Hex, tokenDeEntrega } from "./util.js";
 
 /* Entrega em andamento por outro processo: o webhook deve responder 5xx para o Mercado Pago repetir. */
 export class EntregaPendente extends Error {}
@@ -98,7 +98,13 @@ export const entregar = async (env, orderId) => {
       return "suspensa";
     }
 
-    await enviarEntrega(env, { pedido: atual, produto, token });
+    if (boolVar(env.ENTREGA_POR_EMAIL, true)) {
+      await enviarEntrega(env, { pedido: atual, produto, token });
+    } else {
+      // Entrega pela página do pedido (sem domínio de e-mail): o link já existe; o responsável é avisado da venda.
+      // O aviso é só informativo: se falhar, a entrega continua valendo.
+      try { await enviarAvisoVenda(env, { pedido: atual, produto }); } catch { log("aviso_venda_falhou", { pedido: orderId }); }
+    }
     await env.DB.prepare("UPDATE orders SET delivered_at = ?, updated_at = ? WHERE id = ?").bind(now(), now(), orderId).run();
     log("entrega_concluida", { pedido: orderId });
     return "entregue";

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Situação do pagamento</title>
   <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#FAF8F3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,22 +17,84 @@
     <span class="rotulo">Pedido</span>
     <h1 id="titulo" style="font-size:clamp(1.8rem,4vw,2.5rem);margin:14px 0 16px">Situação do pagamento</h1>
     <p id="texto" style="font-size:1.05rem">Consultando…</p>
+    <div id="downloads" hidden style="margin-top:24px">
+      <ul id="arquivos" style="list-style:none;padding:0;display:grid;gap:12px"></ul>
+      <p id="validade" style="margin-top:18px;font-size:.95rem"></p>
+    </div>
     <p style="margin-top:34px">
       <a class="botao" href="../catalogo/#/catalogo">Voltar ao catálogo</a>
     </p>
   </main>
+  <script src="../assets/editorial.js"></script>
   <script>
     (function () {
-      var status = new URLSearchParams(window.location.search).get("status");
+      var params = new URLSearchParams(window.location.search);
+      var status = params.get("status");
+      // Código do pedido: vem do Mercado Pago (external_reference) ou do endereço salvo (pedido=…).
+      var pedido = params.get("pedido") || params.get("external_reference") || "";
+      var api = (window.Editorial && window.Editorial.CONFIG && window.Editorial.CONFIG.checkoutApi) || "";
+      var $ = function (id) { return document.getElementById(id); };
+      var mostrar = function (titulo, texto) { $("titulo").textContent = titulo; $("texto").textContent = texto; document.title = titulo; };
+
       var mensagens = {
-        success: ["Pagamento recebido", "Assim que o pagamento for confirmado, enviamos os links individuais de download para o e-mail informado na compra. Isso costuma levar poucos minutos. Se não encontrar a mensagem, confira a caixa de spam."],
-        pending: ["Pagamento em análise", "O pagamento ainda está sendo processado (como no Pix ou em análises do cartão). Os links de download são enviados por e-mail automaticamente quando ele for confirmado."],
+        success: ["Pagamento recebido", "Estamos aguardando a confirmação do Mercado Pago. Isso costuma levar poucos segundos."],
+        pending: ["Pagamento em análise", "O pagamento ainda está sendo processado (como no Pix ou em análises do cartão). Esta página mostra o download assim que ele for confirmado."],
         failure: ["Pagamento não concluído", "O pagamento não foi aprovado e nenhuma cobrança foi confirmada. Você pode voltar à publicação e tentar novamente, ou consultar o atendimento pelo WhatsApp."]
       };
-      var m = mensagens[status] || ["Situação do pagamento", "Os links de download são enviados por e-mail depois da confirmação do pagamento."];
-      document.getElementById("titulo").textContent = m[0];
-      document.getElementById("texto").textContent = m[1];
-      document.title = m[0];
+      var inicial = mensagens[status] || ["Situação do pagamento", "Consultando o pedido…"];
+      mostrar(inicial[0], inicial[1]);
+
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(pedido) || !api) {
+        if (!mensagens[status]) mostrar("Situação do pagamento", "Não encontramos o código do pedido. Se você já pagou, fale com o atendimento pelo WhatsApp.");
+        return;
+      }
+
+      // Endereço limpo e permanente do pedido, para guardar nos favoritos e baixar de novo.
+      try { history.replaceState(null, "", "?pedido=" + pedido); } catch (e) {}
+
+      var tentativas = 0;
+      var consultar = function () {
+        tentativas += 1;
+        var opcoes = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? { signal: AbortSignal.timeout(10000) } : {};
+        fetch(api + "/api/pedido/" + pedido, opcoes)
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (d.pronto) return liberar(d);
+            if (d.situacao === "nao_encontrado") return mostrar("Pedido não encontrado", "Confira o endereço ou fale com o atendimento pelo WhatsApp.");
+            if (d.situacao === "rejected" || d.situacao === "cancelled") return mostrar("Pagamento não concluído", mensagens.failure[1]);
+            if (d.situacao === "refunded") return mostrar("Pedido reembolsado", "Este pedido foi reembolsado e o acesso aos arquivos foi encerrado.");
+            if (d.indisponivel) return mostrar("Acesso indisponível", "O prazo ou o limite de downloads deste pedido terminou. Fale com o atendimento pelo WhatsApp.");
+            if (d.situacao === "paid") mostrar("Pagamento confirmado", "Preparando os arquivos…");
+            else mostrar("Aguardando confirmação do pagamento", "Assim que o Mercado Pago confirmar, o download aparece aqui. Pode manter esta página aberta.");
+            agendar();
+          })
+          .catch(agendar);
+      };
+      // A cada 5 s nos primeiros 3 min; depois a cada 30 s, até 30 min.
+      var agendar = function () {
+        if (tentativas < 36) return setTimeout(consultar, 5000);
+        if (tentativas < 90) return setTimeout(consultar, 30000);
+        mostrar("Ainda aguardando confirmação", "Guarde o endereço desta página e volte mais tarde, ou fale com o atendimento pelo WhatsApp.");
+      };
+      var liberar = function (d) {
+        mostrar("Pagamento confirmado", "Seus arquivos de " + d.produto + " estão prontos. Os links são pessoais: não os compartilhe.");
+        var lista = $("arquivos");
+        lista.textContent = "";
+        d.arquivos.forEach(function (a) {
+          var item = document.createElement("li");
+          var link = document.createElement("a");
+          link.className = "botao";
+          link.href = a.url;
+          link.rel = "noopener noreferrer";
+          link.textContent = "Baixar " + a.nome;
+          item.appendChild(link);
+          lista.appendChild(item);
+        });
+        var ate = new Date(d.validoAte * 1000).toLocaleDateString("pt-BR");
+        $("validade").textContent = "Guarde o endereço desta página nos favoritos para baixar de novo. Válido até " + ate + ", com " + d.downloadsRestantes + " download(s) restante(s).";
+        $("downloads").hidden = false;
+      };
+      consultar();
     })();
   </script>
 </body>

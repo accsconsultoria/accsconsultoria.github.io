@@ -6,7 +6,7 @@
 # Homologação:  nomes neutros, para que os links de teste possam usar o endereço workers.dev
 #               sem a sigla na URL apresentada ao comprador.
 
-name = "accs-checkout"
+name = "checkout"
 main = "src/index.js"
 compatibility_date = "2025-06-01"
 
@@ -19,7 +19,7 @@ enabled = false
 # PRODUÇÃO
 # =====================================================================
 [env.producao]
-name = "accs-checkout"
+name = "checkout"
 
 [env.producao.observability]
 enabled = false
@@ -33,16 +33,19 @@ crons = ["*/10 * * * *"]
 SITE_ORIGIN = "https://accsconsultoria.github.io"
 # Endereço deste Worker usado pelo Mercado Pago para o webhook (não é exibido ao comprador).
 # Troque pelo endereço real depois do primeiro deploy.
-WORKER_ORIGIN = "https://accs-checkout.SEU-SUBDOMINIO.workers.dev"
+WORKER_ORIGIN = "https://checkout.alan-silva58.workers.dev"
 # Origem NEUTRA (https, sem "accs") usada nos links de download enviados ao comprador.
 # Deve apontar para este Worker (domínio próprio + rota). Vazio = checkout desativado (falha segura).
-DOWNLOAD_ORIGIN = ""
+DOWNLOAD_ORIGIN = "https://checkout.alan-silva58.workers.dev"
 # "true" habilita Pix; "false" deixa só cartão de crédito. Parcelamento: condições padrão do Mercado Pago.
 ENABLE_PIX = "true"
 MP_ENV = "prod"
 LINK_TTL_HOURS = "168"
 MAX_DOWNLOADS = "5"
-EMAIL_FROM = "Publicações <pedidos@SEU-DOMINIO>"
+EMAIL_FROM = "Loja <onboarding@resend.dev>"
+# Sem domínio próprio: o comprador baixa pela página do pedido; o e-mail (Resend) só avisa o responsável.
+# ALERT_EMAIL é gravado como segredo do Worker (fora do Git).
+ENTREGA_POR_EMAIL = "false"
 SUPPORT_EMAIL = "consultoria.accs@gmail.com"
 # Limitação de requisições em /api/checkout (por IP e por e-mail) e tolerância do timestamp do webhook.
 RATE_IP_MAX = "10"
@@ -89,14 +92,17 @@ crons = ["*/10 * * * *"]
 
 [env.homologacao.vars]
 SITE_ORIGIN = "https://accsconsultoria.github.io"
-WORKER_ORIGIN = "https://pub-checkout-homolog.SEU-SUBDOMINIO.workers.dev"
+WORKER_ORIGIN = "https://pub-checkout-homolog.alan-silva58.workers.dev"
 # O endereço workers.dev deste Worker (nome neutro) pode ser usado aqui na homologação.
-DOWNLOAD_ORIGIN = ""
+DOWNLOAD_ORIGIN = "https://pub-checkout-homolog.alan-silva58.workers.dev"
 ENABLE_PIX = "true"
 MP_ENV = "test"
 LINK_TTL_HOURS = "168"
 MAX_DOWNLOADS = "5"
-EMAIL_FROM = "Publicações <pedidos@SEU-DOMINIO>"
+EMAIL_FROM = "Homologação <onboarding@resend.dev>"
+ENTREGA_POR_EMAIL = "false"
+# Vendedor de teste: o Mercado Pago recusa misturar com e-mail de conta real.
+MP_PREFILL_PAYER = "false"
 SUPPORT_EMAIL = "consultoria.accs@gmail.com"
 RATE_IP_MAX = "10"
 RATE_IP_WINDOW_SECONDS = "600"
@@ -121,7 +127,7 @@ ALERT_REMINDER_HOURS = "24"
 [[env.homologacao.d1_databases]]
 binding = "DB"
 database_name = "pub-checkout-db-homolog"
-database_id = "PREENCHER-APOS-wrangler-d1-create"
+database_id = "b016473c-0e6c-4655-854f-7e1c8bed0915"
 
 [[env.homologacao.r2_buckets]]
 binding = "BUCKET"

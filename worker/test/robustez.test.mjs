@@ -611,8 +611,9 @@ describe("B10 e padronização — ambientes separados e nomes decididos", () =>
     return partes.join("\n");
   };
 
-  test("produção: Worker, D1 e R2 com os nomes decididos e bindings DB e BUCKET", () => {
-    assert.match(secao("env.producao"), /name = "accs-checkout"/);
+  test("produção: Worker com nome neutro (endereço visto pelo comprador), D1 e R2 com os nomes decididos e bindings DB e BUCKET", () => {
+    assert.match(secao("env.producao"), /name = "checkout"/);
+    assert.ok(!/accs/i.test(secao("env.producao").match(/name = "[^"]*"/)[0]), "o nome do Worker vira o endereço *.workers.dev: sem a sigla");
     const d1 = secao("env.producao.d1_databases");
     assert.match(d1, /binding = "DB"/);
     assert.match(d1, /database_name = "accs-checkout-db"/);
@@ -640,7 +641,11 @@ describe("B10 e padronização — ambientes separados e nomes decididos", () =>
   test("registro de requisições desativado, manutenção agendada e checkout desligado por padrão nos dois ambientes", () => {
     assert.equal((toml.match(/^enabled = false/gm) || []).length, 3);
     assert.equal((toml.match(/crons = \["\*\/10 \* \* \* \*"\]/g) || []).length, 2);
-    assert.equal((toml.match(/^DOWNLOAD_ORIGIN = ""$/gm) || []).length, 2, "sem origem neutra configurada o checkout fica desativado");
+    // Origens de download configuradas, neutras e em https; a venda só abre com produto ativo, preço e PDF
+    // (catálogo gerado) e com o token do Mercado Pago gravado como segredo.
+    const origens = [...toml.matchAll(/^DOWNLOAD_ORIGIN = "([^"]*)"$/gm)].map((m) => m[1]);
+    assert.equal(origens.length, 2);
+    for (const o of origens) assert.ok(/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(o) && !/accs/i.test(o), o);
     assert.ok(!/^\s*CATALOG_JSON\s*=/m.test(toml), "nenhum preço no wrangler.toml: o catálogo vem do arquivo gerado a partir da fonte única");
   });
 
@@ -1224,6 +1229,95 @@ describe("F8 — cliques repetidos reaproveitam o pedido aberto", () => {
       const p = pagamento(ctx, id);
       assert.equal((await webhook(ctx.mf, p.id)).status, 200);
       assert.equal(emailsPara(ctx, "paga@exemplo.com").length, 1);
+    } finally { await ctx.mf.dispose(); }
+  });
+});
+
+describe("Notificações no formato antigo (IPN) — observadas na homologação real", () => {
+  test("?id=…&topic=payment|merchant_order: 200 sem processar, sem consultar o Mercado Pago e sem mudar o pedido", async () => {
+    const ctx = await iniciar();
+    try {
+      const { orderId } = await novoPedido(ctx);
+      const p = pagamento(ctx, orderId);
+      const consultasAntes = ctx.mock.consultas.length;
+      for (const topico of ["payment", "merchant_order"]) {
+        const r = await req(ctx.mf, `/webhook/mercadopago?id=${p.id}&topic=${topico}`, {
+          method: "POST", headers: { "Content-Type": "application/json", "x-signature": "ts=1,v1=qualquer", "x-request-id": "r" },
+          body: JSON.stringify({ resource: p.id, topic: topico })
+        });
+        assert.equal(r.status, 200, topico);
+        assert.equal((await r.json()).ignorado, "ipn");
+      }
+      assert.equal(ctx.mock.consultas.length, consultasAntes, "nenhuma consulta ao Mercado Pago");
+      assert.equal((await pedidoNoBanco(ctx, orderId)).status, "created", "nada é liberado por IPN");
+      assert.equal((await webhook(ctx.mf, p.id)).status, 200, "o webhook assinado continua confirmando");
+      assert.equal((await pedidoNoBanco(ctx, orderId)).status, "paid");
+    } finally { await ctx.mf.dispose(); }
+  });
+});
+
+describe("Entrega pela página do pedido (sem domínio de e-mail)", () => {
+  test("ENTREGA_POR_EMAIL=false: pago é entregue sem e-mail ao comprador; o responsável recebe aviso de venda, sem dados do comprador", async () => {
+    const ctx = await iniciar({ ENTREGA_POR_EMAIL: "false", ALERT_EMAIL: "dono@site.test" });
+    try {
+      const { orderId, email } = await novoPedido(ctx);
+      const p = pagamento(ctx, orderId);
+      assert.equal((await webhook(ctx.mf, p.id)).status, 200);
+      const pedido = await pedidoNoBanco(ctx, orderId);
+      assert.equal(pedido.status, "paid");
+      assert.ok(pedido.delivered_at, "entregue");
+      assert.equal(emailsPara(ctx, email).length, 0, "nenhum e-mail ao comprador");
+      const avisos = emailsPara(ctx, "dono@site.test");
+      assert.equal(avisos.length, 1);
+      assert.ok(!avisos[0].text.includes(email) && !/\/d\/[\w-]{43}/.test(avisos[0].text), "aviso sem e-mail do comprador e sem link");
+      assert.equal((await linksDoPedido(ctx, orderId)).length, 1, "link criado para a página");
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("falha no aviso de venda não impede a entrega (o aviso é só informativo)", async () => {
+    const ctx = await iniciar({ ENTREGA_POR_EMAIL: "false", ALERT_EMAIL: "dono@site.test" });
+    try {
+      ctx.mock.emailFalha = true;
+      const { orderId } = await novoPedido(ctx);
+      const p = pagamento(ctx, orderId);
+      assert.equal((await webhook(ctx.mf, p.id)).status, 200);
+      assert.ok((await pedidoNoBanco(ctx, orderId)).delivered_at);
+    } finally { await ctx.mf.dispose(); }
+  });
+
+  test("/api/pedido: links só para pedido pago e entregue; nada para não pago, inexistente, reembolsado ou suspenso", async () => {
+    const ctx = await iniciar({ ENTREGA_POR_EMAIL: "false" });
+    try {
+      const consultar = async (id) => { const r = await req(ctx.mf, `/api/pedido/${id}`, { headers: { Origin: SITE } }); return { status: r.status, corpo: await r.json(), cors: r.headers.get("access-control-allow-origin") }; };
+      const { orderId } = await novoPedido(ctx);
+      let r = await consultar(orderId);
+      assert.equal(r.corpo.pronto, false);
+      assert.equal(r.corpo.situacao, "created");
+      assert.ok(!JSON.stringify(r.corpo).includes("/d/"));
+
+      const p = pagamento(ctx, orderId);
+      await webhook(ctx.mf, p.id);
+      r = await consultar(orderId);
+      assert.equal(r.status, 200);
+      assert.equal(r.cors, SITE);
+      assert.equal(r.corpo.pronto, true);
+      assert.equal(r.corpo.arquivos.length, 2);
+      assert.ok(r.corpo.arquivos.every((a) => a.url.startsWith(`${DOWNLOAD}/d/`)));
+      assert.ok(!JSON.stringify(r.corpo).includes("@"), "sem e-mail na resposta");
+      assert.equal((await req(ctx.mf, new URL(r.corpo.arquivos[0].url).pathname)).status, 200, "o link funciona");
+
+      await ctx.db.prepare("UPDATE orders SET delivery_suspended = 1 WHERE id = ?").bind(orderId).run();
+      assert.equal((await consultar(orderId)).corpo.pronto, false, "disputa: sem links");
+      await ctx.db.prepare("UPDATE orders SET delivery_suspended = 0 WHERE id = ?").bind(orderId).run();
+
+      ctx.mock.pagamentos.get(String(p.id)).status = "refunded";
+      await webhook(ctx.mf, p.id);
+      r = await consultar(orderId);
+      assert.equal(r.corpo.pronto, false);
+      assert.equal(r.corpo.situacao, "refunded");
+
+      assert.equal((await consultar("00000000-0000-4000-8000-000000000000")).status, 404);
+      assert.equal((await req(ctx.mf, "/api/pedido/nao-e-um-uuid")).status, 404, "formato inválido não chega ao banco");
     } finally { await ctx.mf.dispose(); }
   });
 });

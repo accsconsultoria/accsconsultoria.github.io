@@ -45,6 +45,17 @@ describe("checkout e entrega — regressão (Mercado Pago Checkout Pro)", () => 
     assert.ok(!url.includes("sandbox"), "sandbox_init_point não é usado");
   });
 
+  test("MP_PREFILL_PAYER=false (homologação): a preferência vai sem e-mail do pagador e a entrega usa o e-mail do pedido", async () => {
+    const h = await iniciar({ MP_PREFILL_PAYER: "false" });
+    try {
+      const r = await postJson(h.mf, "/api/checkout", { slug: "livro-teste", email: "real@exemplo.com" });
+      assert.equal(r.status, 200);
+      const { corpo } = h.mock.preferencias.at(-1);
+      assert.ok(!("payer" in corpo), "sem pagador pré-preenchido");
+      assert.equal((await pedidoNoBanco(h, corpo.external_reference)).email, "real@exemplo.com", "o pedido mantém o e-mail de entrega");
+    } finally { await h.mf.dispose(); }
+  });
+
   test("F1: init_point também em produção (MP_ENV=prod) e erro claro se a resposta não trouxer init_point", async () => {
     const prod = await iniciar({ MP_ENV: "prod" });
     try {

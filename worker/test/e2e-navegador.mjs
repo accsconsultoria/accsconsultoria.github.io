@@ -86,6 +86,7 @@ try {
   /* ===== A. Sem backend configurado: o site fica exatamente como antes ===== */
   {
     const ctx = await navegador.newContext({ viewport: { width: 1280, height: 900 } });
+    await ctx.addInitScript(() => { window.CHECKOUT_API = ""; }); // sem backend (o padrão do site é o Worker de produção)
     const p = await ctx.newPage(); const pedidos = [];
     p.on("request", (r) => { if (r.url().startsWith(API)) pedidos.push(r.url()); });
     await p.goto(`${SITE}/catalogo/#/produto/${SLUG}`, { waitUntil: "load" }); await p.waitForTimeout(800);
@@ -144,6 +145,22 @@ try {
   const forjado = await fetch(`${API}/webhook/mercadopago?data.id=123456789&type=payment`, { method: "POST", headers: { "x-signature": "ts=1,v1=00", "x-request-id": "x" }, body: "{}" });
   ok("E. webhook com assinatura forjada é recusado", forjado.status === 401);
   ok("E. arquivo privado não existe em URL pública do site", (await fetch(`${SITE}/fono/vol1.pdf`)).status === 404 && (await fetch(`${API}/fono/vol1.pdf`)).status === 404);
+
+  /* ===== E2. Entrega pela página do pedido (retorno do Mercado Pago com external_reference) ===== */
+  {
+    const pg = await ctx.newPage();
+    await pg.goto(`${SITE}/pedido/?status=success&collection_status=approved&external_reference=${pref.external_reference}&payment_id=123456789`, { waitUntil: "load" });
+    await pg.waitForSelector("#arquivos a", { timeout: 8000 });
+    const botoes = await pg.locator("#arquivos a").all();
+    const hrefs = await Promise.all(botoes.map((b) => b.getAttribute("href")));
+    ok("E2. página do pedido mostra 'Pagamento confirmado' e um botão por arquivo", /Pagamento confirmado/.test(await pg.textContent("h1")) && hrefs.length === 2 && hrefs.every((h) => /\/d\/[\w-]{43}\/[01]$/.test(h)), hrefs.join(" "));
+    ok("E2. endereço da página vira o permanente ?pedido=… (sem os parâmetros do Mercado Pago)", new URL(pg.url()).search === `?pedido=${pref.external_reference}`, pg.url());
+    const viaPagina = await fetch(hrefs[0]);
+    ok("E2. o botão da página baixa o PDF protegido", viaPagina.status === 200 && viaPagina.headers.get("content-type") === "application/pdf");
+    const outro = await fetch(`${API}/api/pedido/00000000-0000-4000-8000-000000000000`);
+    ok("E2. código de pedido inexistente não revela nada", outro.status === 404 && !(await outro.text()).includes("/d/"));
+    await pg.close();
+  }
 
   /* ===== F. Reembolso revoga o acesso ===== */
   mock.pagamentos.get("123456789").status = "refunded";
