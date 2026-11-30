@@ -9,7 +9,14 @@
       "formato": "Coleção integralmente em formato digital (PDF). Após a confirmação do pagamento, os arquivos são encaminhados individualmente pelo atendimento.",
       "ativo": true,
       "precoCentavos": 29900,
-      "arquivos": [],
+      "arquivos": [
+        {
+          "chave": "especialista-ses-fonoaudiologia/especialista-ses-fonoaudiologia.pdf",
+          "nome": "Coleção completa",
+          "bytes": 2187687,
+          "sha256": "34f485ab4b42502243311b2d0e95e2f38e4134a5004a456547655bbe9aab0310"
+        }
+      ],
       "descricaoCurta": "Especialista SES - Fonoaudiologia: coleção de 7 capítulos com 379 itens Certo ou Errado comentados.",
       "descricaoCompleta": "Especialista SES - Fonoaudiologia | Cargo 110 – Fonoaudiólogo | CEBRASPE\n\nUma coleção editorial de preparação especializada, desenvolvida para o concurso de Fonoaudiólogo da Secretaria de Estado de Saúde do Distrito Federal (SES-DF).\n\nSão 7 capítulos, com 328 páginas de conteúdo teórico e questões comentadas, abrangendo áreas fundamentais da Fonoaudiologia.\n\nA coleção combina conteúdo teórico organizado por disciplinas e 379 itens no formato Certo ou Errado, com comentários e explicações para aprofundar a compreensão dos assuntos e auxiliar na preparação para o perfil de cobrança do CEBRASPE.\n\nOs 7 capítulos\n\n1. Fonoaudiologia em Saúde Coletiva – 67 itens.\n2. Linguagem – 68 itens.\n3. Distúrbios Neurológicos e Fonoaudiologia – 55 itens.\n4. Audição – 49 itens.\n5. Voz – 48 itens.\n6. Motricidade Orofacial – 44 itens.\n7. Fonoaudiologia Geral – 48 itens.",
       "conteudo": [
@@ -19,8 +26,8 @@
         "Comentários e explicações das questões",
         "Conteúdo organizado por áreas de conhecimento"
       ],
-      "capa": "assets/capas/especialista-ses-fonoaudiologia-v3.jpg",
-      "previa": "",
+      "capa": "assets/capas/especialista-ses-fonoaudiologia-v4.jpg",
+      "previa": "previews/especialista-ses-fonoaudiologia-previa.pdf",
       "destaque": false,
       "lancamento": false,
       "area": "saude",
