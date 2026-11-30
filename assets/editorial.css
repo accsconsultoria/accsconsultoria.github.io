@@ -202,6 +202,8 @@ p{margin:0}
 /* ---------- Prévia (visualizador PDF) ---------- */
 .previa-cabecalho{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;margin:24px 0}
 .previa-cabecalho h1{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:8px}
+.previa-acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.previa-acoes .botao-comprar{width:auto;min-height:48px;font-size:1rem}
 .visualizador{border:1px solid var(--linha);border-radius:var(--raio);background:#F1EEE7}
 .visualizador-barra{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 14px;background:var(--papel);border-bottom:1px solid var(--linha);border-radius:var(--raio) var(--raio) 0 0}
 .visualizador-barra .botao{min-height:40px;padding:0 14px}
@@ -328,7 +330,17 @@ p{margin:0}
 .cartao-rodape{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
 .cartao-preco{font-family:var(--serif);font-size:1.4rem;font-weight:600;line-height:1;color:var(--tinta);white-space:nowrap}
 .cartao-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--compra);color:var(--navy);font-weight:600;font-size:.94rem;white-space:nowrap;transition:background-color .2s}
-.cartao:hover .cartao-cta,.cartao:focus-visible .cartao-cta{background:var(--compra-forte)}
+.cartao-cta:hover,.cartao-cta:focus-visible{background:var(--compra-forte)}
+/* Cartões com botão de compra: o link do título cobre o cartão; o botão fica por cima, clicável à parte. */
+.cartao,.obra-cartao{position:relative}
+.cartao-alvo,.obra-cartao-alvo{color:inherit;text-decoration:none}
+.cartao-alvo::after,.obra-cartao-alvo::after{content:"";position:absolute;inset:0;z-index:1}
+.cartao-cta,.obra-cartao-comprar{position:relative;z-index:2;text-decoration:none}
+.cartao:focus-within{border-color:var(--linha-forte)}
+.cartao-alvo:focus-visible,.obra-cartao-alvo:focus-visible{outline:none}
+.cartao:has(.cartao-alvo:focus-visible),.obra-cartao:has(.obra-cartao-alvo:focus-visible){outline:3px solid var(--navy);outline-offset:4px}
+.obra-cartao-comprar{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;background:var(--compra);color:var(--navy);font-weight:600;font-size:.9rem;white-space:nowrap;transition:background-color .2s}
+.obra-cartao-comprar:hover,.obra-cartao-comprar:focus-visible{background:var(--compra-forte)}
 
 @media (max-width:880px){
   .obra-cabecalho{padding:22px 0 26px}
@@ -349,7 +361,7 @@ p{margin:0}
   .barra-botao:focus-visible{outline:3px solid #fff;outline-offset:2px}
   body:has(.barra-compra){padding-bottom:84px}
 }
-@media (prefers-reduced-motion:reduce){.barra-compra,.botao-comprar,.cartao-cta{transition:none}}
+@media (prefers-reduced-motion:reduce){.barra-compra,.botao-comprar,.cartao-cta,.obra-cartao-comprar{transition:none}}
 
 /* =========================================================
    CATÁLOGO POR CONCURSO — galeria editorial
@@ -377,8 +389,7 @@ p{margin:0}
 .obra-cartao{display:flex;flex-direction:column;color:inherit;text-decoration:none}
 .obra-cartao-capa{background:var(--area-fundo);border-radius:6px;padding:28px 30px 0;display:flex;justify-content:center;overflow:hidden}
 .obra-cartao-capa img,.obra-cartao-capa .sem-capa{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px 3px 0 0;box-shadow:0 16px 28px -22px rgba(28,43,69,.55);transition:transform .35s ease}
-.obra-cartao:hover .obra-cartao-capa img,.obra-cartao:focus-visible .obra-cartao-capa img{transform:translateY(-6px)}
-.obra-cartao:focus-visible{outline:3px solid var(--navy);outline-offset:6px;border-radius:6px}
+.obra-cartao:hover .obra-cartao-capa img,.obra-cartao:focus-within .obra-cartao-capa img{transform:translateY(-6px)}
 .obra-cartao-corpo{display:flex;flex-direction:column;flex:1;padding-top:18px}
 .obra-cartao-titulo{font-family:var(--serif);font-size:clamp(1.15rem,2.1vw,1.55rem);line-height:1.15;font-weight:600;color:var(--tinta);margin:0}
 .obra-cartao-cargo{margin:6px 0 0;font-size:.95rem;font-weight:600;color:var(--area-tinta)}
@@ -401,6 +412,6 @@ p{margin:0}
   .obra-cartao-certame{font-size:.8rem}
   .obra-cartao-dados{font-size:.78rem;gap:2px 10px}
   .obra-cartao-preco{font-size:1.15rem}
-  .obra-cartao-link{font-size:.82rem}
+  .obra-cartao-comprar{min-height:36px;padding:0 12px;font-size:.82rem}
 }
 @media (prefers-reduced-motion:reduce){.obra-cartao-capa img{transition:none}}
