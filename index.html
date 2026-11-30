@@ -150,7 +150,7 @@
     .trilho::-webkit-scrollbar{display:none}
     .trilho.arrastando{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
     .trilho:focus-visible{outline-offset:6px}
-    .trilho img{-webkit-user-drag:none;user-drag:none}
+    .trilho img,.trilho a{-webkit-user-drag:none;user-drag:none}
     .obra{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:center}
     .obra-texto{transition:opacity .6s var(--ease),transform .6s var(--ease)}
     .obra:not(.ativa) .obra-texto{opacity:.12;transform:translateX(36px)}
@@ -181,12 +181,28 @@
     .livro .frente::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.0) 40%,rgba(255,255,255,.16) 50%,rgba(255,255,255,0) 60%),linear-gradient(90deg,rgba(0,0,0,.35),transparent 6%);
       background-size:250% 100%,100% 100%;background-position:100% 0,0 0;transition:background-position 1.2s var(--ease)}
     .obra-palco:hover .frente::after{background-position:-20% 0,0 0}
+    .livro .frente::after{pointer-events:none}
     .livro .lombada{top:0;left:calc(50% - var(--e) / 2);width:var(--e);height:100%;transform:rotateY(-90deg) translateZ(calc(var(--w) / 2));
       background-size:auto 100%;background-position:left center;filter:brightness(.55) saturate(1.1)}
     .livro .paginas{top:2px;left:calc(50% - var(--e) / 2);width:var(--e);height:calc(100% - 4px);transform:rotateY(90deg) translateZ(calc(var(--w) / 2 - 3px));
       background:repeating-linear-gradient(90deg,#EDE7DA 0 2px,#D9D1C0 2px 3px)}
     .livro .topo-livro{left:0;top:calc(50% - var(--e) / 2);width:calc(100% - 3px);height:var(--e);transform:rotateX(90deg) translateZ(calc(var(--h) / 2 - 2px));
       background:repeating-linear-gradient(0deg,#EDE7DA 0 2px,#D9D1C0 2px 3px)}
+    /* Quadro clicável sobre a capa: a capa inteira leva à página do livro; o quadro (canto inferior direito, onde as capas têm margem) abre o rótulo ao passar o mouse ou focar. */
+    .livro .livro-link{inset:0;display:block;transform:translateZ(calc(var(--e) / 2 + 1px));border-radius:2px 6px 6px 2px;color:var(--papel);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none}
+    .livro-link:focus-visible{outline:3px solid var(--aqua);outline-offset:5px}
+    .quadro{position:absolute;right:6%;bottom:3.2%;display:flex;align-items:center;justify-content:center;gap:calc(var(--h) * .012);height:calc(var(--h) * .1);min-width:calc(var(--h) * .1);padding:0 calc(var(--h) * .026);border:1.5px solid rgba(244,241,234,.9);border-radius:4px;background:rgba(5,5,5,.78);font-family:var(--mono);font-size:calc(var(--h) * .024);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background-color .3s,color .3s,border-color .3s,box-shadow .3s}
+    .quadro-texto{max-width:0;opacity:0;overflow:hidden;transition:max-width .5s var(--ease),opacity .3s}
+    .quadro-seta{font-family:var(--corpo);font-size:calc(var(--h) * .05);line-height:1}
+    .livro-link:hover .quadro,.livro-link:focus-visible .quadro{background:var(--papel);color:#0B0B0F;border-color:var(--papel);box-shadow:0 8px 24px -8px rgba(0,0,0,.7)}
+    .livro-link:hover .quadro-texto,.livro-link:focus-visible .quadro-texto{max-width:12em;opacity:1}
+    /* Livro em Three.js (assets/livro-3d.js): o canvas WebGL fica sobre o palco e o <a> transparente é o alvo real do clique. Sem WebGL, vale o livro em CSS acima. */
+    .obra-palco.webgl .livro{display:none}
+    .livro3d{--w:min(360px,64vw);--h:calc(var(--w) * 4 / 3);position:relative;width:var(--w);height:var(--h)}
+    .livro3d-canvas{position:absolute;left:-25%;top:-8%;width:150%;height:116%;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
+    .carrossel.dentro .obra.ativa .livro3d-canvas{opacity:1}
+    .livro3d .livro-link{position:absolute;inset:0;transform:none;display:block;cursor:pointer;border-radius:4px;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none}
+    .livro3d .livro-link:focus-visible{outline:3px solid var(--aqua);outline-offset:6px}
     .livro .verso{inset:0;transform:rotateY(180deg) translateZ(calc(var(--e) / 2));background:#0B1224;border-radius:6px 2px 2px 6px}
     .obra-palco .sombra{position:absolute;width:calc(var(--w,300px) * 1.1);height:40px;bottom:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);filter:blur(6px)}
     .obra-palco{position:relative}
@@ -344,7 +360,7 @@
       .titulo-secao{font-size:clamp(1.9rem,8.8vw,3.4rem)}
       .concursos-palco{min-height:0}
       .objeto{width:100%}
-      .livro{--w:min(250px,62vw)}
+      .livro,.livro3d{--w:min(250px,62vw)}
       .obra-titulo{font-size:clamp(2.3rem,12vw,3.6rem)}
       .obra-compra .btn{flex:1 1 100%}
       .figuras{grid-template-columns:repeat(12,1fr)}
@@ -530,7 +546,7 @@
       return d.charAt(0).toUpperCase() + d.slice(1);
     };
     const ordenar = (a, b) => (numeroCargo(a) ?? 9999) - (numeroCargo(b) ?? 9999) || a.nome.localeCompare(b.nome, "pt-BR");
-    const linkProduto = (p) => `produtos/${encodeURIComponent(p.slug)}/`;
+    const linkProduto = (p) => `catalogo/#/produto/${encodeURIComponent(p.slug)}`; // página editorial do livro
 
     const concursos = [];
     for (const p of PUBS) {
@@ -605,6 +621,7 @@
           <span class="sombra" aria-hidden="true"></span>
           <div class="livro">
             <div class="frente">${p.capa ? `<img src="${capa}" alt="Capa do livro ${E.esc(p.nome)}" loading="${i === inicio ? "eager" : "lazy"}" decoding="async" draggable="false" width="900" height="1200">` : ""}</div>
+            <a class="livro-link" href="${linkProduto(p)}" draggable="false" aria-label="Abrir a página da publicação ${E.esc(p.nome)}"><span class="quadro" aria-hidden="true"><span class="quadro-texto">Ver publicação</span><span class="quadro-seta">↗</span></span></a>
             <div class="lombada" style="background-image:url('${capa}')" aria-hidden="true"></div>
             <div class="paginas" aria-hidden="true"></div>
             <div class="topo-livro" aria-hidden="true"></div>
@@ -642,6 +659,24 @@
       ativarInclinacao();
     };
 
+    /* Livros em Three.js: só o slide ativo e os vizinhos têm contexto WebGL; os demais são descartados. */
+    let livros3d = null;
+    const sincronizar3D = () => {
+      if (!livros3d) return;
+      livros3d.limparOrfas();
+      const dentro = carrossel.classList.contains("dentro");
+      [...trilho.children].forEach((slide, k) => {
+        const palco = slide.querySelector(".obra-palco");
+        if (!palco) return;
+        if (Math.abs(k - indiceCarrossel) > 1) { livros3d.desmontar(palco); return; }
+        livros3d.definirEstado(palco, { ativa: k === indiceCarrossel, dentro });
+        livros3d.montar(palco, () => {
+          const p = PUBS.find((x) => x.slug === slide.dataset.slug);
+          return { capa: p.capa, href: linkProduto(p), rotulo: `Abrir a página da publicação ${p.nome}`, titulo: especialidade(p), numero: numeroCargo(p) };
+        }).then(() => livros3d.acordar());
+      });
+    };
+
     /* Carrossel: posição, botões, indicadores, teclado e arraste com o mouse. O toque usa a rolagem nativa. */
     const trilho = $("obras"), carrossel = $("carrossel");
     let indiceCarrossel = 0;
@@ -664,6 +699,7 @@
       $("carrosselPontos").querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
       $("carrosselAnterior").disabled = i <= 0;
       $("carrosselProximo").disabled = i >= n - 1;
+      sincronizar3D();
     }
     let quadroCarrossel = 0;
     trilho.addEventListener("scroll", () => { cancelAnimationFrame(quadroCarrossel); quadroCarrossel = requestAnimationFrame(atualizarCarrossel); }, { passive: true });
@@ -677,7 +713,7 @@
     });
     let arrasto = null;
     trilho.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("a,button")) return;
+      if (e.pointerType !== "mouse" || e.button !== 0 || (e.target.closest("a,button") && !e.target.closest(".livro-link"))) return;
       arrasto = { x: e.clientX, inicio: indiceCarrossel, base: trilho.scrollLeft, moveu: false };
     });
     addEventListener("pointermove", (e) => {
@@ -686,11 +722,14 @@
       if (!arrasto.moveu && Math.abs(dx) > 6) { arrasto.moveu = true; trilho.classList.add("arrastando"); }
       if (arrasto.moveu) trilho.scrollLeft = arrasto.base - dx;
     });
+    let arrastoRecente = false;
+    trilho.addEventListener("click", (e) => { if (arrastoRecente) { e.preventDefault(); e.stopPropagation(); } }, true); // soltar depois de arrastar não abre a página
     const fimArrasto = () => {
       if (!arrasto) return;
       const { moveu, inicio } = arrasto;
       arrasto = null;
       if (!moveu) return;
+      arrastoRecente = true; setTimeout(() => { arrastoRecente = false; }, 80);
       const pos = trilho.scrollLeft / larguraSlide();
       const destino = Math.abs(pos - inicio) > 0.18 ? (pos > inicio ? Math.ceil(pos) : Math.floor(pos)) : inicio;
       trilho.classList.remove("arrastando");
@@ -700,7 +739,7 @@
     addEventListener("pointercancel", fimArrasto);
     // A entrada 3D do livro só dispara quando o carrossel aparece; as demais capas são carregadas nesse momento.
     const carregarCapas = () => trilho.querySelectorAll("img[loading=lazy]").forEach((img) => { img.loading = "eager"; });
-    const mostrarCarrossel = () => { carrossel.classList.add("dentro"); carregarCapas(); };
+    const mostrarCarrossel = () => { carrossel.classList.add("dentro"); carregarCapas(); sincronizar3D(); };
     if (reduzir || !("IntersectionObserver" in window)) mostrarCarrossel();
     else {
       const io = new IntersectionObserver((entradas) => { if (entradas.some((x) => x.isIntersecting)) { mostrarCarrossel(); io.disconnect(); } }, { threshold: 0.25 });
@@ -922,9 +961,17 @@
       } catch (falha) {
         console.warn("Cena 3D indisponível; mantendo o fundo 2D.", falha);
       }
+      // Livros do carrossel em Three.js (alternativa: livro em CSS 3D, já presente na página)
+      try {
+        const { criarLivros3D } = await import("./assets/livro-3d.js");
+        livros3d = await criarLivros3D({ reduzir });
+        sincronizar3D();
+      } catch (falha) {
+        console.warn("Livro 3D indisponível; mantendo o livro em CSS.", falha);
+      }
     };
     if (temWebGL) (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(iniciar3D, { timeout: 1500 });
-    if (TESTE) window.__landing = { campo: () => campo, temWebGL, filtro: () => filtro && filtro.chave, produto: () => produto && produto.slug };
+    if (TESTE) window.__landing = { campo: () => campo, livros3d: () => livros3d && livros3d.estado(), temWebGL, filtro: () => filtro && filtro.chave, produto: () => produto && produto.slug };
   </script>
 </body>
 </html>
