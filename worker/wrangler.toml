@@ -1,0 +1,139 @@
+# Backend de checkout — dois ambientes separados (homologação e produção).
+# Nenhum segredo fica neste arquivo. O topo do arquivo NÃO tem bindings de propósito:
+# um `wrangler deploy` sem --env não publica nada utilizável. Use sempre --env.
+#
+# Produção:     accs-checkout  /  accs-checkout-db  /  accs-checkout-files   (bindings DB e BUCKET)
+# Homologação:  nomes neutros, para que os links de teste possam usar o endereço workers.dev
+#               sem a sigla na URL apresentada ao comprador.
+
+name = "checkout"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# Sem registro de requisições: o token do link de download trafega no caminho da URL (/d/<token>).
+# Não habilite observability/Logpush para este Worker sem antes mascarar /d/*.
+[observability]
+enabled = false
+
+# =====================================================================
+# PRODUÇÃO
+# =====================================================================
+[env.producao]
+name = "checkout"
+
+[env.producao.observability]
+enabled = false
+
+[env.producao.triggers]
+# Manutenção a cada 10 min: reentrega, reconciliação de pagamentos e retenção de dados.
+crons = ["*/10 * * * *"]
+
+[env.producao.vars]
+# Origem do site (GitHub Pages): CORS, validação de Origin e páginas de retorno do pagamento.
+SITE_ORIGIN = "https://accsconsultoria.github.io"
+# Endereço deste Worker usado pelo Mercado Pago para o webhook (não é exibido ao comprador).
+# Troque pelo endereço real depois do primeiro deploy.
+WORKER_ORIGIN = "https://checkout.alan-silva58.workers.dev"
+# Origem NEUTRA (https, sem "accs") usada nos links de download enviados ao comprador.
+# Deve apontar para este Worker (domínio próprio + rota). Vazio = checkout desativado (falha segura).
+DOWNLOAD_ORIGIN = "https://checkout.alan-silva58.workers.dev"
+# "true" habilita Pix; "false" deixa só cartão de crédito. Parcelamento: condições padrão do Mercado Pago.
+ENABLE_PIX = "true"
+MP_ENV = "prod"
+LINK_TTL_HOURS = "168"
+MAX_DOWNLOADS = "5"
+EMAIL_FROM = "Loja <onboarding@resend.dev>"
+# Sem domínio próprio: o comprador baixa pela página do pedido; o e-mail (Resend) só avisa o responsável.
+# ALERT_EMAIL é gravado como segredo do Worker (fora do Git).
+ENTREGA_POR_EMAIL = "false"
+SUPPORT_EMAIL = "consultoria.accs@gmail.com"
+# Limitação de requisições em /api/checkout (por IP e por e-mail) e tolerância do timestamp do webhook.
+RATE_IP_MAX = "10"
+RATE_IP_WINDOW_SECONDS = "600"
+RATE_EMAIL_MAX = "5"
+RATE_EMAIL_WINDOW_SECONDS = "3600"
+# Webhook: até 25 h no passado (reenvios do Mercado Pago, ~24 h) e até 15 min no futuro. Chamadas externas: 6 s.
+WEBHOOK_TOLERANCE_SECONDS = "90000"
+WEBHOOK_FUTURE_TOLERANCE_SECONDS = "900"
+HTTP_TIMEOUT_MS = "6000"
+# Retenção de dados pessoais (valores iniciais; validar com o proprietário/assessoria jurídica).
+RETENTION_UNPAID_DAYS = "30"
+RETENTION_PERSONAL_DATA_DAYS = "1825"
+# Validade da preferência de pagamento (horas): depois disso o link do Mercado Pago deixa de iniciar novos
+# pagamentos. Pagamentos já criados continuam valendo. Manter bem abaixo de 7 dias (janela de reconciliação).
+PREFERENCE_TTL_HOURS = "48"
+# Aviso por e-mail sobre ocorrências financeiras (pagamento sem pedido ou com valor divergente).
+# Vazio = usa SUPPORT_EMAIL. O aviso se repete a cada ALERT_REMINDER_HOURS enquanto a ocorrência estiver aberta.
+# ALERT_EMAIL: segredo do Worker em produção (wrangler secret put ALERT_EMAIL --env producao), fora do Git.
+ALERT_REMINDER_HOURS = "24"
+# Preços e PDFs NÃO ficam aqui: vêm do catálogo único (data/publicacoes.json), gerado em
+# src/catalogo-gerado.js por tools/catalogo.mjs e embutido no deploy. Não defina CATALOG_JSON.
+
+[[env.producao.d1_databases]]
+binding = "DB"
+database_name = "accs-checkout-db"
+database_id = "802a00b2-ab64-476e-9175-163637c78c0b"
+
+[[env.producao.r2_buckets]]
+binding = "BUCKET"
+bucket_name = "accs-checkout-files"
+
+# =====================================================================
+# HOMOLOGAÇÃO (credenciais de TESTE do Mercado Pago; dados separados da produção)
+# =====================================================================
+[env.homologacao]
+name = "pub-checkout-homolog"
+
+[env.homologacao.observability]
+enabled = false
+
+[env.homologacao.triggers]
+crons = ["*/10 * * * *"]
+
+[env.homologacao.vars]
+SITE_ORIGIN = "https://accsconsultoria.github.io"
+WORKER_ORIGIN = "https://pub-checkout-homolog.alan-silva58.workers.dev"
+# O endereço workers.dev deste Worker (nome neutro) pode ser usado aqui na homologação.
+DOWNLOAD_ORIGIN = "https://pub-checkout-homolog.alan-silva58.workers.dev"
+ENABLE_PIX = "true"
+MP_ENV = "test"
+LINK_TTL_HOURS = "168"
+MAX_DOWNLOADS = "5"
+EMAIL_FROM = "Homologação <onboarding@resend.dev>"
+ENTREGA_POR_EMAIL = "false"
+# Vendedor de teste: o Mercado Pago recusa misturar com e-mail de conta real.
+MP_PREFILL_PAYER = "false"
+SUPPORT_EMAIL = "consultoria.accs@gmail.com"
+RATE_IP_MAX = "10"
+RATE_IP_WINDOW_SECONDS = "600"
+RATE_EMAIL_MAX = "5"
+RATE_EMAIL_WINDOW_SECONDS = "3600"
+# Webhook: até 25 h no passado (reenvios do Mercado Pago, ~24 h) e até 15 min no futuro. Chamadas externas: 6 s.
+WEBHOOK_TOLERANCE_SECONDS = "90000"
+WEBHOOK_FUTURE_TOLERANCE_SECONDS = "900"
+HTTP_TIMEOUT_MS = "6000"
+RETENTION_UNPAID_DAYS = "30"
+RETENTION_PERSONAL_DATA_DAYS = "1825"
+# Validade da preferência de pagamento (horas): depois disso o link do Mercado Pago deixa de iniciar novos
+# pagamentos. Pagamentos já criados continuam valendo. Manter bem abaixo de 7 dias (janela de reconciliação).
+PREFERENCE_TTL_HOURS = "48"
+# Aviso por e-mail sobre ocorrências financeiras (pagamento sem pedido ou com valor divergente).
+# Vazio = usa SUPPORT_EMAIL. O aviso se repete a cada ALERT_REMINDER_HOURS enquanto a ocorrência estiver aberta.
+ALERT_EMAIL = ""
+ALERT_REMINDER_HOURS = "24"
+# Preços e PDFs NÃO ficam aqui: vêm do catálogo único (data/publicacoes.json), gerado em
+# src/catalogo-gerado.js por tools/catalogo.mjs e embutido no deploy. Não defina CATALOG_JSON.
+
+[[env.homologacao.d1_databases]]
+binding = "DB"
+database_name = "pub-checkout-db-homolog"
+database_id = "b016473c-0e6c-4655-854f-7e1c8bed0915"
+
+[[env.homologacao.r2_buckets]]
+binding = "BUCKET"
+bucket_name = "pub-checkout-files-homolog"
+
+# Segredos, SEPARADOS por ambiente (cadastrar com `wrangler secret put <NOME> --env <ambiente>`):
+#   MP_ACCESS_TOKEN     token de acesso do Mercado Pago (teste na homologação, produção em producao)
+#   MP_WEBHOOK_SECRET   assinatura secreta do webhook (também é a base dos tokens de download)
+#   RESEND_API_KEY      chave de API do provedor de e-mail (Resend)

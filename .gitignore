@@ -1,0 +1,16 @@
+# Trava: PDFs de venda e credenciais nunca vão para o Git (o repositório inteiro é publicado no GitHub Pages).
+# Os PDFs vendidos ficam somente no R2 privado. Só prévias autorizadas, em previews/, podem ser versionadas.
+# Esta regra evita o "git add" acidental; tools/verificar-repositorio.mjs (pre-commit e CI) é a trava efetiva.
+*.pdf
+!previews/*.pdf
+
+# Credenciais e variáveis locais
+.env
+.env.*
+!.env.example
+!.env.sample
+.dev.vars
+*.pem
+*.key
+*.p12
+*.pfx

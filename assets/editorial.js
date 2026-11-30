@@ -1,7 +1,7 @@
 /* =========================================================
    IDENTIDADE EDITORIAL — funções compartilhadas
    Página inicial e catálogo usam estas funções para ler o
-   cadastro (data/publicacoes.json), montar os cartões e os
+   cadastro (data/vitrine.json, gerada do catálogo único), montar os cartões e os
    links de WhatsApp. Para cadastrar uma nova publicação basta
    editar o JSON; nada aqui precisa mudar.
    ========================================================= */
@@ -10,6 +10,12 @@
 
   const CONFIG = {
     whatsapp: "https://wa.me/5561981594773",
+    /* Endereço do backend de checkout (Cloudflare Worker), sem barra no final.
+       Enquanto estiver vazio, o botão de compra online não aparece e o site funciona
+       somente com a consulta pelo WhatsApp. Veja CHECKOUT.md. */
+    // Backend de checkout (Worker de produção). window.CHECKOUT_API, quando definido, substitui (testes/homologação;
+    // "" desliga a compra online). A compra só aparece para produto ativo com preço e PDF no catálogo do Worker.
+    checkoutApi: typeof window.CHECKOUT_API === "string" ? window.CHECKOUT_API : "https://checkout.alan-silva58.workers.dev",
     whatsappExibicao: "(61) 98159-4773",
     email: "consultoria.accs@gmail.com",
     local: "Brasília — Distrito Federal, Brasil",
@@ -87,7 +93,9 @@
      (a última cadastrada é considerada o lançamento mais recente). */
   const carregar = async (raiz) => {
     try {
-      const resposta = await fetch(`${raiz}data/publicacoes.json`, { cache: "no-cache" });
+      // Vitrine GERADA a partir do catálogo único (data/publicacoes.json) por tools/catalogo.mjs:
+      // só produtos ativos, só campos públicos e preço formatado a partir de precoCentavos.
+      const resposta = await fetch(`${raiz}data/vitrine.json`, { cache: "no-cache" });
       if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
       const dados = await resposta.json();
       if (!Array.isArray(dados && dados.publicacoes)) throw new Error("Estrutura inválida");
@@ -172,8 +180,49 @@
     });
   };
 
+  /* ---------- Compra online (Mercado Pago, via backend de checkout) ---------- */
+  let cacheCompra = null;
+
+  /* Tempo limite das chamadas ao backend: sem resposta, a página mostra erro e reativa o botão. */
+  const comTempoLimite = (ms) => (typeof AbortSignal !== "undefined" && AbortSignal.timeout ? { signal: AbortSignal.timeout(ms) } : {});
+
+  /* Produtos vendáveis online: só os que têm preço e arquivo cadastrados no backend. */
+  const catalogoCompra = async () => {
+    if (!CONFIG.checkoutApi) return new Map();
+    if (cacheCompra) return cacheCompra;
+    try {
+      const resposta = await fetch(`${CONFIG.checkoutApi}/api/catalogo`, comTempoLimite(10000));
+      if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+      const dados = await resposta.json();
+      cacheCompra = new Map((dados.produtos || []).map((p) => [p.slug, p]));
+    } catch (erro) {
+      console.warn("Compra online indisponível:", erro);
+      cacheCompra = new Map();
+    }
+    return cacheCompra;
+  };
+
+  /* Cria o pedido no backend (que define o preço) e leva ao Checkout Pro. */
+  const iniciarCompra = async (slug, email) => {
+    const resposta = await fetch(`${CONFIG.checkoutApi}/api/checkout`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug, email }),
+      ...comTempoLimite(20000)
+    });
+    const dados = await resposta.json().catch(() => ({}));
+    if (!resposta.ok || !dados.url) {
+      const erro = new Error(dados.erro || `HTTP ${resposta.status}`);
+      erro.codigo = dados.erro;
+      throw erro;
+    }
+    return dados.url;
+  };
+
   global.Editorial = {
     CONFIG,
+    catalogoCompra,
+    iniciarCompra,
     esc,
     semAcento,
     areaNome,

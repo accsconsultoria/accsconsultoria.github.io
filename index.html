@@ -459,7 +459,7 @@
     }
     iniciarHero();
 
-    /* ---------- Produtos vindos de data/publicacoes.json ---------- */
+    /* ---------- Produtos vindos de data/vitrine.json (gerada do catálogo único) ---------- */
     const grade = document.getElementById('planos-grade');
 
     const cartaoProduto = (p, destaque) => {
@@ -483,7 +483,7 @@
 
     async function carregarProdutos() {
       try {
-        const resposta = await fetch('data/publicacoes.json', { cache: 'no-cache' });
+        const resposta = await fetch('data/vitrine.json', { cache: 'no-cache' }); // gerada do catálogo único (tools/catalogo.mjs)
         if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
         const dados = await resposta.json();
         const lista = (dados.publicacoes || []).filter((p) => p && p.slug && p.nome);
