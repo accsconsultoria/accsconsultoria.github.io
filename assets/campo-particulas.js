@@ -65,6 +65,9 @@ const FRAG = /* glsl */ `
 const amortecer = (atual, alvo, taxa, dt) => atual + (alvo - atual) * (1 - Math.exp(-taxa * dt));
 
 export async function criarCampo(canvas, { reduzir = false, secoes = [] } = {}) {
+  let destruido = false;
+  const ouvintes = [];                                    // [alvo, evento, função, opções]: desfeitos em destruir()
+  const ouvir = (alvo, evento, fn, opcoes) => { alvo.addEventListener(evento, fn, opcoes); ouvintes.push([alvo, evento, fn, opcoes]); };
   THREE.ColorManagement.enabled = false;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -246,7 +249,7 @@ export async function criarCampo(canvas, { reduzir = false, secoes = [] } = {}) 
     if (novo !== estadoAlvo) { estadoAlvo = novo; turbulencia = Math.max(turbulencia, reduzir ? 0 : 0.45); }
     pedirQuadro();
   };
-  addEventListener("scroll", lerEstado, { passive: true });
+  ouvir(window, "scroll", lerEstado, { passive: true });
 
   /* Cursor e toque */
   const ndc = new THREE.Vector2(), raio = new THREE.Raycaster(), plano = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), alvoMouse = new THREE.Vector3(99, 99, 0);
@@ -260,10 +263,10 @@ export async function criarCampo(canvas, { reduzir = false, secoes = [] } = {}) 
     pedirQuadro();
   };
   if (!reduzir) {
-    addEventListener("pointermove", (e) => mover(e.clientX, e.clientY), { passive: true });
-    addEventListener("pointerdown", (e) => { pressionado = true; mover(e.clientX, e.clientY); }, { passive: true });
-    addEventListener("pointerup", () => { pressionado = false; }, { passive: true });
-    addEventListener("pointercancel", () => { pressionado = false; }, { passive: true });
+    ouvir(window, "pointermove", (e) => mover(e.clientX, e.clientY), { passive: true });
+    ouvir(window, "pointerdown", (e) => { pressionado = true; mover(e.clientX, e.clientY); }, { passive: true });
+    ouvir(window, "pointerup", () => { pressionado = false; }, { passive: true });
+    ouvir(window, "pointercancel", () => { pressionado = false; }, { passive: true });
   }
 
   /* Laço: pausa fora da aba; reduz resolução se o aparelho não acompanhar */
@@ -302,15 +305,15 @@ export async function criarCampo(canvas, { reduzir = false, secoes = [] } = {}) 
     if (reduzir) { rodando = false; renderer.setAnimationLoop(null); }
   };
   const pedirQuadro = () => {
-    if (rodando || document.hidden) return;
+    if (destruido || rodando || document.hidden) return;
     rodando = true;
     relogio.getDelta();
     renderer.setAnimationLoop(quadro);
   };
-  document.addEventListener("visibilitychange", () => {
+  ouvir(document, "visibilitychange", () => {
     if (document.hidden) { rodando = false; renderer.setAnimationLoop(null); } else pedirQuadro();
   });
-  addEventListener("resize", () => { compor(); lerEstado(); });
+  ouvir(window, "resize", () => { compor(); lerEstado(); });
 
   compor();
   lerEstado();
@@ -321,6 +324,16 @@ export async function criarCampo(canvas, { reduzir = false, secoes = [] } = {}) 
 
   return {
     definirCapa,
+    /* Para a animação, solta os ouvintes e libera o contexto WebGL (a página de produto sai de cena sem deixar rastro). */
+    destruir: () => {
+      if (destruido) return;
+      destruido = true;
+      rodando = false;
+      renderer.setAnimationLoop(null);
+      for (const [alvo, evento, fn, opcoes] of ouvintes) alvo.removeEventListener(evento, fn, opcoes);
+      geo.dispose(); material.dispose(); renderer.dispose(); renderer.forceContextLoss();
+      canvas.classList.remove("pronto");
+    },
     estado: () => ({ N, desenhadas: geo.drawRange.count === Infinity ? N : geo.drawRange.count, estadoAlvo, pesos: [...uniforms.uP.value].map((v) => +v.toFixed(3)), dpr: renderer.getPixelRatio(), forca: +uniforms.uForca.value.toFixed(2), rodando })
   };
 }
