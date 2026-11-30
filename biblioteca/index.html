@@ -81,6 +81,8 @@
       backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;text-align:left;transition:border-color .25s,background-color .25s}
     .indice button span{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;color:var(--cyan)}
     .indice button strong{font-family:var(--display);font-size:.98rem;font-weight:700}
+    .indice button small{margin-top:4px;font-size:.74rem;color:var(--muted);text-align:left}
+    .tela-pequena .indice button small{font-size:1.2rem}
     .indice button[aria-current="true"],.indice button:hover{border-color:rgba(165,180,252,.55);background:rgba(99,102,241,.2)}
     .dica{position:fixed;z-index:10;right:clamp(16px,4vw,48px);top:clamp(84px,12vh,124px);margin:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--suave);text-align:right;pointer-events:none}
     .dica b{display:block;font-weight:500;color:var(--muted)}
@@ -306,9 +308,12 @@
         b.type = "button";
         b.dataset.indice = String(i);
         const cargo = numeroCargo(p);
-        b.innerHTML = "<span></span><strong></strong>";
+        b.innerHTML = "<span></span><strong></strong><small></small>";
         b.querySelector("span").textContent = cargo !== null ? `CARGO ${cargo}` : (grupoAtual.sigla || "").toUpperCase();
         b.querySelector("strong").textContent = especialidade(p);
+        // Métricas do livro já na tela principal (capítulos, itens comentados, páginas, figuras).
+        b.querySelector("small").textContent = [[p.capitulos || p.volumes, "capítulos"], [p.questoes, "itens comentados"], [p.paginas, "páginas"], [p.figuras, "figuras"]]
+          .filter(([v]) => Number(v) > 0).map(([v, r]) => `${v} ${r}`).join(" · ");
         b.setAttribute("aria-label", `${especialidade(p)}${cargo !== null ? `, cargo ${cargo}` : ""}. Abrir informações`);
         b.addEventListener("mouseenter", () => definirFoco(i));
         b.addEventListener("mouseleave", () => definirFoco(-1));
