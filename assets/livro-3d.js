@@ -174,7 +174,9 @@ export async function criarLivros3D({ reduzir = false } = {}) {
   const acordar = () => { if (!raf && alguemPrecisa()) { ultimo = performance.now(); raf = requestAnimationFrame(laco); } };
   document.addEventListener("visibilitychange", acordar);
 
-  const montar = async (palco, obterDados) => {
+  /* opcoes.semLink: livro só de exibição (página do próprio livro): sem <a> sobre a capa e sem quadro clicável. */
+  const montar = async (palco, obterDados, opcoes = {}) => {
+    const semLink = Boolean(opcoes.semLink);
     if (instancias.has(palco) || criando.has(palco)) return;
     criando.add(palco);
     try {
@@ -187,11 +189,15 @@ export async function criarLivros3D({ reduzir = false } = {}) {
       const canvas = document.createElement("canvas");
       canvas.className = "livro3d-canvas";
       canvas.setAttribute("aria-hidden", "true");
-      const link = document.createElement("a");
+      const link = document.createElement(semLink ? "div" : "a");
       link.className = "livro-link";
-      link.href = d.href;
-      link.draggable = false;
-      link.setAttribute("aria-label", d.rotulo);
+      if (!semLink) {
+        link.href = d.href;
+        link.draggable = false;
+        link.setAttribute("aria-label", d.rotulo);
+      } else {
+        link.setAttribute("aria-hidden", "true");
+      }
       container.append(canvas, link);
       palco.append(container);
 
@@ -262,6 +268,7 @@ export async function criarLivros3D({ reduzir = false } = {}) {
       const quadroMalha = new THREE.Mesh(new THREE.PlaneGeometry(PLANO_Q.w, PLANO_Q.h), new THREE.MeshBasicMaterial({ map: texQuadro, transparent: true, depthWrite: false }));
       const xDir = L / 2 - 0.06 * L;
       quadroMalha.position.set(xDir - PLANO_Q.w / 2, -A / 2 + 0.032 * A + PLANO_Q.h / 2, E / 2 + 0.002);
+      quadroMalha.visible = !semLink;
       livro.add(quadroMalha);
       cena.add(livro);
 

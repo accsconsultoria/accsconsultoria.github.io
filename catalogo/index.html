@@ -2,11 +2,11 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" id="metaViewport" content="width=device-width, initial-scale=1">
   <title>Catálogo de publicações — Concursos públicos</title>
   <meta name="description" content="Catálogo de publicações digitais para concursos públicos, organizado por área profissional, com busca por nome, tema ou concurso.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#FAF8F3">
+  <meta name="theme-color" id="metaTema" content="#FAF8F3">
   <link rel="canonical" href="https://accsconsultoria.github.io/catalogo/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Catálogo de publicações">
@@ -17,7 +17,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/editorial.css">
+  <link rel="stylesheet" href="../assets/produto-landing.css">
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
 </head>
 <body>
   <a class="pular" href="#app">Pular para o conteúdo</a>
@@ -239,99 +244,213 @@
       const frase = inclui.length > 1 ? `${inclui.slice(0, -1).join(", ")} e ${inclui.at(-1)}` : inclui.join("");
       const temSimulado = p.conteudo.some((c) => /simulado/i.test(c));
       const totalItens = p.sumario.reduce((soma, cap) => soma + (cap.itens || 0), 0);
-
       const identificacao = [["Cargo", p.cargo], ["Banca", p.banca], ["Modalidade", p.modalidade ? `Itens ${p.modalidade}` : ""]].filter(([, v]) => v);
 
-      return `
-        <div class="container" data-area="${E.esc(p.area)}">
-          <nav class="trilha" aria-label="Você está em">
-            <a href="#/catalogo">Catálogo</a><span aria-hidden="true">/</span>
-            <a href="${linkCatalogo({ area: p.area })}">${E.esc(E.areaNome(p.area))}</a><span aria-hidden="true">/</span>
-            <span aria-current="page">${E.esc(p.nome)}</span>
-          </nav>
+      const esp = especialidade(p);
+      const pre = p.nome.slice(0, p.nome.length - esp.length).replace(/\s*-\s*$/, "").trim();
+      const maior = Math.max(...esp.split(/[\s-]+/).map((w) => w.length));      // tamanho do título pela maior palavra
+      const classeTitulo = maior > 11 ? " longo mlongo" : maior > 7 ? " longo" : "";
+      const { sigla } = partesConcurso(p);
+      const preco = temPreco ? E.esc(p.preco) : "Consulte o valor";
 
-          <header class="obra-cabecalho">
-            <p class="obra-categoria"><span class="obra-area">${E.esc(E.areaNome(p.area))}</span>${p.concurso ? `<span class="obra-concurso">${E.esc(p.concurso)}</span>` : ""}</p>
-            <h1 class="obra-titulo">${E.esc(p.nome)}</h1>
-            ${identificacao.length ? `<dl class="obra-identificacao">${identificacao.map(([k, v]) => `<div><dt>${k}</dt><dd>${E.esc(v)}</dd></div>`).join("")}</dl>` : ""}
+      // Seções de conteúdo, numeradas na ordem em que existem.
+      const secoes = [];
+      secoes.push(["Apresentação", `
+          <h2 class="pl-h2">Apresentação.</h2>
+          <div class="pl-texto">${paragrafos.map((t) => `<p>${E.esc(t)}</p>`).join("")}</div>`]);
+      if (p.sumario.length) secoes.push(["Conteúdo programático", `
+          <h2 class="pl-h2">Conteúdo programático.</h2>
+          <p class="pl-nota">${E.esc(p.sumarioTitulo || `${p.sumario.length} capítulos`)}${totalItens ? `, com ${totalItens} itens comentados no total` : ""}.${temSimulado ? " Cada capítulo termina com um simulado." : ""}</p>
+          ${p.sumario.some((c) => c.itens) ? `<div class="pl-barras" role="img" aria-label="${E.esc(p.sumario.map((c) => `${c.titulo}: ${c.itens || "sem contagem"} itens`).join("; "))}">${p.sumario.map((c, k) => `<i style="--n:${c.itens || 1};--k:${k}" title="${E.esc(`${c.titulo} — ${c.itens || "—"} itens`)}">${c.itens ? `<b>${c.itens}</b>` : ""}</i>`).join("")}</div>` : ""}
+          <ol class="pl-caps">${p.sumario.map((cap, i) => `
+            <li>
+              <span class="num">${String(i + 1).padStart(2, "0")}</span>
+              <span class="tit">${E.esc(cap.titulo)}</span>
+              ${cap.itens ? `<span class="itens"><strong>${cap.itens}</strong> itens comentados</span>` : ""}
+            </li>`).join("")}
+          </ol>`]);
+      if (p.conteudo.length) secoes.push(["Características e recursos", `
+          <h2 class="pl-h2">Características e recursos.</h2>
+          <ul class="pl-lista">${p.conteudo.map((c) => `<li>${E.esc(c)}</li>`).join("")}</ul>`]);
+      if (p.formato) secoes.push(["Formato digital e entrega", `
+          <h2 class="pl-h2">Formato digital e entrega.</h2>
+          <div class="pl-texto"><p>${E.esc(p.formato)}</p></div>`]);
+      const numero = (n) => String(n).padStart(2, "0");
+
+      return `
+        <div class="pl" data-area="${E.esc(p.area)}">
+          <canvas class="pl-campo" id="plCampo" aria-hidden="true"></canvas>
+          <header class="pl-topo" id="plTopo">
+            <div class="pl-moldura pl-topo-interno">
+              <a class="pl-marca" href="../" aria-label="Publicações para concursos públicos — início"><strong>Publicações</strong><span>CONCURSOS PÚBLICOS</span></a>
+              <nav aria-label="Navegação">
+                <a href="#/catalogo">Catálogo</a>
+                <a href="../biblioteca/">Livros</a>
+                <button type="button" class="pl-botao" id="plTopoComprar">Comprar</button>
+              </nav>
+            </div>
           </header>
 
-          <section class="obra-vitrine" aria-label="Publicação e valor">
-            <div class="obra-capa">${E.capaHTML(p)}</div>
-
-            <div class="obra-valor">
-              <p class="obra-preco compra-valor" id="precoDestaque">${temPreco ? E.esc(p.preco) : "Consulte o valor"}</p>
-              ${temPreco && frase ? `<p class="obra-inclui">Investimento único pela publicação completa: ${E.esc(frase)}, em PDF.</p>` : ""}
-              <button type="button" class="botao-comprar" id="botaoAdquirir">Adquirir esta publicação</button>
-
+          <div class="pl-conteudo">
+            <section class="pl-hero pl-moldura" data-estado="2" aria-label="Publicação e valor">
+              <nav class="pl-trilha mono" aria-label="Você está em">
+                <a href="#/catalogo">Catálogo</a><span aria-hidden="true">/</span>
+                <a href="${linkCatalogo({ area: p.area })}">${E.esc(E.areaNome(p.area))}</a><span aria-hidden="true">/</span>
+                <span aria-current="page">${E.esc(p.nome)}</span>
+              </nav>
+              <div class="pl-hero-grade">
+                <div>
+                  <p class="pl-kicker mono">${E.esc([sigla, p.banca].filter(Boolean).join(" · ") || E.areaNome(p.area))}</p>
+                  <h1 class="pl-titulo" id="plTitulo">${pre ? `<span class="pl-pre">${E.esc(pre)}</span> ` : ""}<span class="pl-esp${classeTitulo}">${E.esc(esp)}</span></h1>
+                  ${identificacao.length ? `<dl class="pl-id">${identificacao.map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${E.esc(v)}</dd></div>`).join("")}</dl>` : ""}
+                  ${p.concurso ? `<p class="pl-inclui" style="margin-top:18px;color:var(--muted)">${E.esc(p.concurso)}</p>` : ""}
+                  <p class="pl-preco compra-valor" id="precoDestaque">${preco}</p>
+                  ${temPreco && frase ? `<p class="pl-inclui">Investimento único pela publicação completa: ${E.esc(frase)}, em PDF.</p>` : ""}
+                  <div class="pl-acoes">
+                    <button type="button" class="pl-botao pl-botao-claro" id="botaoAdquirir">Adquirir esta publicação <span aria-hidden="true">→</span></button>
+                    ${p.previa ? `<a class="pl-botao" href="#/previa/${encodeURIComponent(p.slug)}">Ver prévia</a>` : ""}
+                  </div>
+                </div>
+                <div class="pl-palco" id="plPalco"><span class="sombra" aria-hidden="true"></span><div class="pl-capa-plana">${E.capaHTML(p)}</div></div>
+              </div>
               ${metricas.length ? `
-              <ul class="obra-metricas" aria-label="Dimensão da publicação">
+              <ul class="pl-metricas" aria-label="Dimensão da publicação">
                 ${metricas.map(([v, r]) => `<li><strong>${v}</strong> <span>${r}</span></li>`).join("")}
               </ul>` : ""}
+            </section>
+
+            <div class="pl-moldura" data-estado="3">
+              ${secoes.map(([nome, corpo], i) => `
+              <section class="pl-secao revela" aria-label="${E.esc(nome)}">
+                <p class="pl-indice mono"><b>${numero(i + 1)}</b> ${E.esc(nome)}</p>
+                ${corpo}
+              </section>`).join("")}
             </div>
-          </section>
 
-          <div class="obra-corpo">
-            <section class="obra-secao">
-              <h2>Apresentação</h2>
-              <div class="obra-texto">${paragrafos.map((t) => `<p>${E.esc(t)}</p>`).join("")}</div>
-            </section>
+            <div class="pl-moldura" data-estado="4">
+              <section class="pl-secao revela" aria-labelledby="tituloAquisicao">
+                <p class="pl-indice mono"><b>${numero(secoes.length + 1)}</b> Comprar</p>
+                <div class="pl-compra-grade">
+                  <div aria-hidden="true"></div>
+                  <section class="consulta painel-compra" id="painelCompra" aria-labelledby="tituloAquisicao">
+                    <h2 id="tituloAquisicao">Adquirir a publicação</h2>
+                    <p class="painel-preco" id="precoPainel">${preco}</p>
+                    <p class="painel-condicao" id="condicaoPainel">${temPreco && frase ? `${E.esc(p.nome)}: ${E.esc(frase)}, em PDF.` : "Fale conosco para saber o valor e as condições."}</p>
+                    <div id="compraOnline" class="compra" hidden></div>
+                    <a class="botao-comprar" id="botaoWhatsapp" href="${E.esc(whatsapp)}" target="_blank" rel="noopener">Adquirir pelo WhatsApp</a>
+                    <p class="painel-nota" id="notaPainel">A mensagem já identifica esta publicação.</p>
+                    ${p.previa ? `<a class="painel-previa" href="#/previa/${encodeURIComponent(p.slug)}">Ver prévia do conteúdo</a>` : ""}
+                  </section>
+                </div>
+              </section>
+            </div>
 
-            ${p.sumario.length ? `
-            <section class="obra-secao">
-              <h2>Conteúdo programático</h2>
-              <p class="obra-secao-nota">${E.esc(p.sumarioTitulo || `${p.sumario.length} capítulos`)}${totalItens ? `, com ${totalItens} itens comentados no total` : ""}.${temSimulado ? " Cada capítulo termina com um simulado." : ""}</p>
-              <ol class="capitulos">${p.sumario.map((cap, i) => `
-                <li>
-                  <span class="capitulo-numero">${String(i + 1).padStart(2, "0")}</span>
-                  <span class="capitulo-titulo">${E.esc(cap.titulo)}</span>
-                  ${cap.itens ? `<span class="capitulo-itens"><strong>${cap.itens}</strong> itens comentados</span>` : ""}
-                </li>`).join("")}
-              </ol>
+            <div class="barra-compra pl-barra-oculta" id="barraCompra">
+              <span class="barra-preco">${preco}</span>
+              <button type="button" class="barra-botao" id="barraBotao">Adquirir</button>
+            </div>
+
+            <div data-estado="3">
+            ${outras.length ? `
+            <section class="pl-outras pl-moldura revela" aria-labelledby="titulo-outras">
+              <p class="pl-indice mono"><b>${numero(secoes.length + 2)}</b> Catálogo</p>
+              <h2 class="pl-h2" id="titulo-outras">Outras publicações.</h2>
+              <div class="pl-outras-grade">${outras.map((x) => `
+                <a class="pl-cartao" href="#/produto/${encodeURIComponent(x.slug)}">
+                  ${x.capa ? `<img src="${E.esc(x.capa)}" alt="Capa da publicação ${E.esc(x.nome)}" loading="lazy" width="96" height="128">` : "<span></span>"}
+                  <div><strong>${E.esc(especialidade(x))}</strong><span>${E.esc([x.cargo, x.banca].filter(Boolean).join(" · "))}</span><em>${x.preco ? E.esc(x.preco) : "Consulte o valor"}</em></div>
+                </a>`).join("")}</div>
+              <p style="margin-top:28px"><a class="pl-botao" href="#/catalogo">Ver catálogo completo <span aria-hidden="true">→</span></a></p>
             </section>` : ""}
 
-            ${p.conteudo.length ? `
-            <section class="obra-secao">
-              <h2>Características e recursos</h2>
-              <ul class="lista">${p.conteudo.map((c) => `<li>${E.esc(c)}</li>`).join("")}</ul>
-            </section>` : ""}
-
-            ${p.formato ? `
-            <section class="obra-secao">
-              <h2>Formato digital e entrega</h2>
-              <p>${E.esc(p.formato)}</p>
-            </section>` : ""}
-
-            <section class="consulta painel-compra" id="painelCompra" aria-labelledby="tituloAquisicao">
-              <h2 id="tituloAquisicao">Adquirir a publicação</h2>
-              <p class="painel-preco" id="precoPainel">${temPreco ? E.esc(p.preco) : "Consulte o valor"}</p>
-              <p class="painel-condicao" id="condicaoPainel">${temPreco && frase ? `${E.esc(p.nome)}: ${E.esc(frase)}, em PDF.` : "Fale conosco para saber o valor e as condições."}</p>
-              <div id="compraOnline" class="compra" hidden></div>
-              <a class="botao-comprar" id="botaoWhatsapp" href="${E.esc(whatsapp)}" target="_blank" rel="noopener">Adquirir pelo WhatsApp</a>
-              <p class="painel-nota" id="notaPainel">A mensagem já identifica esta publicação.</p>
-              ${p.previa ? `<a class="painel-previa" href="#/previa/${encodeURIComponent(p.slug)}">Ver prévia do conteúdo</a>` : ""}
-            </section>
-          </div>
-        </div>
-
-        <div class="barra-compra" id="barraCompra">
-          <span class="barra-preco">${temPreco ? E.esc(p.preco) : "Consulte o valor"}</span>
-          <button type="button" class="barra-botao" id="barraBotao">Adquirir</button>
-        </div>
-
-        ${outras.length ? `
-        <section class="relacionadas" aria-labelledby="titulo-outras">
-          <div class="container">
-            <div class="secao-cabecalho">
-              <div>
-                <span class="rotulo">Catálogo</span>
-                <h2 id="titulo-outras">Outras publicações</h2>
+            <footer class="pl-rodape">
+              <div class="pl-moldura pl-rodape-interno">
+                <div><strong style="color:var(--texto)">Publicações para concursos públicos</strong><p>Brasília — Distrito Federal, Brasil</p></div>
+                <nav aria-label="Rodapé">
+                  <a href="../">Início</a>
+                  <a href="#/catalogo">Catálogo</a>
+                  <a href="../biblioteca/">Biblioteca 3D</a>
+                  <a href="${E.esc(E.linkWhatsapp())}" target="_blank" rel="noopener">WhatsApp</a>
+                  <a href="mailto:${E.esc(E.CONFIG.email)}">E-mail</a>
+                </nav>
               </div>
-              <a class="link-seta" href="#/catalogo">Ver catálogo completo →</a>
+            </footer>
             </div>
-            <div class="grade">${outras.map((x) => E.cartao(x, "#/produto/")).join("")}</div>
           </div>
-        </section>` : ""}`;
+        </div>`;
+    };
+
+    /* ---------- Tema da landing na página da publicação: entra ao abrir um livro e sai ao trocar de rota ---------- */
+    const metaViewport = document.getElementById("metaViewport");
+    const metaTema = document.getElementById("metaTema");
+    const viewportOriginal = metaViewport.getAttribute("content");
+    const temaOriginal = metaTema.getAttribute("content");
+    const temWebGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
+    let paginaProdutoAtiva = null;
+
+    const sairDaPaginaProduto = () => {
+      if (!paginaProdutoAtiva) return;
+      const ativa = paginaProdutoAtiva;
+      paginaProdutoAtiva = null;
+      ativa.limpar();
+      document.body.classList.remove("tema-pl");
+      document.documentElement.classList.remove("pl-pequena");
+      metaViewport.setAttribute("content", viewportOriginal);
+      metaTema.setAttribute("content", temaOriginal);
+    };
+
+    const iniciarPaginaProduto = (p) => {
+      sairDaPaginaProduto();
+      const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const limpezas = [];
+      document.body.classList.add("tema-pl");
+      metaViewport.setAttribute("content", "width=1280");           // mesmo layout do desktop no celular, como na landing
+      metaTema.setAttribute("content", "#050505");
+      document.documentElement.classList.toggle("pl-pequena", Math.min(screen.width, screen.height) < 820);
+
+      const topo = document.getElementById("plTopo");
+      const aoRolar = () => topo && topo.classList.toggle("rolado", window.scrollY > 40);
+      window.addEventListener("scroll", aoRolar, { passive: true });
+      limpezas.push(() => window.removeEventListener("scroll", aoRolar));
+      aoRolar();
+      const botaoTopo = document.getElementById("plTopoComprar");
+      if (botaoTopo) botaoTopo.addEventListener("click", irParaAquisicao);
+
+      // entrada suave das seções
+      const reveladas = [...document.querySelectorAll(".pl .revela")];
+      if (reduzir || !("IntersectionObserver" in window)) reveladas.forEach((el) => el.classList.add("visivel"));
+      else {
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
+        reveladas.forEach((el) => io.observe(el));
+        limpezas.push(() => io.disconnect());
+      }
+
+      // Three.js: campo de partículas e livro 3D (a capa plana fica como alternativa sem WebGL)
+      let cancelado = false, campo = null, livros = null;
+      const palco = document.getElementById("plPalco");
+      limpezas.push(() => { cancelado = true; if (campo) campo.destruir(); if (livros && palco) livros.desmontar(palco); });
+      if (temWebGL) {
+        const quando = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+        quando(async () => {
+          try {
+            const [{ criarCampo }, { criarLivros3D }] = await Promise.all([import("../assets/campo-particulas.js"), import("../assets/livro-3d.js")]);
+            if (cancelado) return;
+            const canvas = document.getElementById("plCampo");
+            campo = await criarCampo(canvas, { reduzir, secoes: [...document.querySelectorAll(".pl [data-estado]")] });
+            if (cancelado) { campo.destruir(); campo = null; return; }
+            campo.definirCapa(p.capa);
+            livros = await criarLivros3D({ reduzir });
+            if (cancelado || !palco) return;
+            livros.definirEstado(palco, { ativa: true, dentro: true });
+            await livros.montar(palco, () => ({ capa: p.capa, href: "", rotulo: p.nome, titulo: especialidade(p), numero: numeroCargo(p) }), { semLink: true });
+            livros.acordar();
+          } catch (falha) {
+            console.warn("Cena 3D indisponível; mantendo a capa plana.", falha);
+          }
+        }, { timeout: 1500 });
+      }
+      if (new URLSearchParams(location.search).has("teste")) window.__produto = { campo: () => campo, livros: () => livros && livros.estado() };
+      paginaProdutoAtiva = { limpar: () => limpezas.forEach((f) => f()) };
     };
 
     /* Leva ao painel de compra e põe o cursor no e-mail (quando a compra online está disponível). */
@@ -660,6 +779,7 @@
       if (!caminho.startsWith("/")) {
         if (!document.getElementById(caminho) || !app.innerHTML.trim()) {
           destruirVisualizador();
+          sairDaPaginaProduto();
           app.innerHTML = paginaCatalogo(new URLSearchParams());
           document.title = TITULO_PADRAO;
           marcarNavegacao("/catalogo");
@@ -670,6 +790,7 @@
       }
 
       destruirVisualizador();
+      sairDaPaginaProduto();
       let html;
       let titulo = "";
       let produtoAtual = null;
@@ -697,6 +818,7 @@
       window.scrollTo({ top: 0 });
 
       if (caminho.startsWith("/produto/") && produtoAtual) {
+        iniciarPaginaProduto(produtoAtual);
         const compra = iniciarCompraOnline(produtoAtual);
         iniciarBarraCompra();
         // Vindo de um botão "Comprar" (…?comprar=1): abre direto no painel de compra.
