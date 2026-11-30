@@ -1,5 +1,5 @@
 {
-  "_comoCadastrar": "Fonte ÚNICA do catálogo da loja (veja CATALOGO.md). Um objeto por publicação em \"publicacoes\"; a última do arquivo é exibida como o lançamento mais recente. Vitrine: slug (código único: minúsculas, números e hífens), nome (nome comercial), area (categoria: saude, administracao-publica, direito ou outras), descricaoCurta (descrição), capa (assets/capas/nome.jpg, proporção 3:4), previa (previews/nome.pdf, somente prévia autorizada) e os campos editoriais tipo, concurso, cargo, banca, volumes, capitulos, questoes, paginas, figuras (números; deixe de fora quando não houver), apresentacao (lista de parágrafos), sumarioTitulo, sumario (lista de {titulo, itens}), conteudo (lista de características) e formato. Loja: ativo (true = aparece na vitrine; false = oculto, com os dados preservados), precoCentavos (inteiro, ex.: 8990 = R$ 89,90; null = sem preço) e arquivos (PDFs de entrega no R2 privado: lista de {chave: \"<slug>/<nome>.pdf\", nome, bytes, sha256}). Só é vendido online o produto ativo com preço e ao menos um PDF. Nunca coloque PDFs de venda no repositório. Campos antigos (categoria, descricaoCompleta, destaque, lancamento) são mantidos por compatibilidade. Depois de editar, rode: node tools/catalogo.mjs gerar, node tools/catalogo.mjs verificar e python3 tools/gerar_paginas_produto.py",
+  "_comoCadastrar": "Fonte ÚNICA do catálogo da loja (veja CATALOGO.md). Um objeto por publicação em \"publicacoes\"; a última do arquivo é exibida como o lançamento mais recente. Vitrine: slug (código único: minúsculas, números e hífens), nome (nome comercial), area (categoria: saude, administracao-publica, direito ou outras), descricaoCurta (descrição), capa (assets/capas/nome.jpg, proporção 3:4), previa (previews/nome.pdf, somente prévia autorizada) e os campos editoriais tipo, concurso, cargo, banca, modalidade (ex.: Certo ou Errado), capitulos, questoes, paginas, figuras, areasConhecimento (números; deixe de fora quando não houver), apresentacao (lista de parágrafos), sumarioTitulo, sumario (lista de {titulo, itens}), conteudo (lista de características) e formato. Loja: ativo (true = aparece na vitrine; false = oculto, com os dados preservados), precoCentavos (inteiro, ex.: 8990 = R$ 89,90; null = sem preço) e arquivos (PDFs de entrega no R2 privado: lista de {chave: \"<slug>/<nome>.pdf\", nome, bytes, sha256}). Só é vendido online o produto ativo com preço e ao menos um PDF. Nunca coloque PDFs de venda no repositório. Campos antigos (categoria, descricaoCompleta, destaque, lancamento) são mantidos por compatibilidade. Depois de editar, rode: node tools/catalogo.mjs gerar, node tools/catalogo.mjs verificar e python3 tools/gerar_paginas_produto.py",
   "publicacoes": [
     {
       "slug": "especialista-ses-fonoaudiologia",
@@ -10,10 +10,10 @@
       "ativo": true,
       "precoCentavos": 29900,
       "arquivos": [],
-      "descricaoCurta": "Especialista SES - Fonoaudiologia: coleção de 7 volumes com 379 itens Certo ou Errado comentados.",
-      "descricaoCompleta": "Especialista SES - Fonoaudiologia | Cargo 110 – Fonoaudiólogo | CEBRASPE\n\nUma coleção editorial de preparação especializada, desenvolvida para o concurso de Fonoaudiólogo da Secretaria de Estado de Saúde do Distrito Federal (SES-DF).\n\nSão 7 volumes, com 328 páginas de conteúdo teórico e questões comentadas, abrangendo áreas fundamentais da Fonoaudiologia.\n\nA coleção combina conteúdo teórico organizado por disciplinas e 379 itens no formato Certo ou Errado, com comentários e explicações para aprofundar a compreensão dos assuntos e auxiliar na preparação para o perfil de cobrança do CEBRASPE.\n\nOs 7 volumes\n\n1. Fonoaudiologia em Saúde Coletiva – 67 itens.\n2. Linguagem – 68 itens.\n3. Distúrbios Neurológicos e Fonoaudiologia – 55 itens.\n4. Audição – 49 itens.\n5. Voz – 48 itens.\n6. Motricidade Orofacial – 44 itens.\n7. Fonoaudiologia Geral – 48 itens.",
+      "descricaoCurta": "Especialista SES - Fonoaudiologia: coleção de 7 capítulos com 379 itens Certo ou Errado comentados.",
+      "descricaoCompleta": "Especialista SES - Fonoaudiologia | Cargo 110 – Fonoaudiólogo | CEBRASPE\n\nUma coleção editorial de preparação especializada, desenvolvida para o concurso de Fonoaudiólogo da Secretaria de Estado de Saúde do Distrito Federal (SES-DF).\n\nSão 7 capítulos, com 328 páginas de conteúdo teórico e questões comentadas, abrangendo áreas fundamentais da Fonoaudiologia.\n\nA coleção combina conteúdo teórico organizado por disciplinas e 379 itens no formato Certo ou Errado, com comentários e explicações para aprofundar a compreensão dos assuntos e auxiliar na preparação para o perfil de cobrança do CEBRASPE.\n\nOs 7 capítulos\n\n1. Fonoaudiologia em Saúde Coletiva – 67 itens.\n2. Linguagem – 68 itens.\n3. Distúrbios Neurológicos e Fonoaudiologia – 55 itens.\n4. Audição – 49 itens.\n5. Voz – 48 itens.\n6. Motricidade Orofacial – 44 itens.\n7. Fonoaudiologia Geral – 48 itens.",
       "conteudo": [
-        "Coleção completa com 7 volumes digitais em PDF",
+        "Coleção completa com 7 capítulos em PDF",
         "328 páginas de conteúdo teórico e questões",
         "379 itens no formato Certo ou Errado",
         "Comentários e explicações das questões",
@@ -28,15 +28,17 @@
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Cargo 110 – Fonoaudiólogo",
       "banca": "CEBRASPE",
-      "volumes": 7,
+      "capitulos": 7,
+      "areasConhecimento": 7,
+      "modalidade": "Certo ou Errado",
       "questoes": 379,
       "paginas": 328,
       "apresentacao": [
         "Uma coleção editorial de preparação especializada, desenvolvida para o concurso de Fonoaudiólogo da Secretaria de Estado de Saúde do Distrito Federal (SES-DF).",
-        "São 7 volumes, com 328 páginas de conteúdo teórico e questões comentadas, abrangendo áreas fundamentais da Fonoaudiologia.",
+        "São 7 capítulos, com 328 páginas de conteúdo teórico e questões comentadas, abrangendo áreas fundamentais da Fonoaudiologia.",
         "A coleção combina conteúdo teórico organizado por disciplinas e 379 itens no formato Certo ou Errado, com comentários e explicações para aprofundar a compreensão dos assuntos e auxiliar na preparação para o perfil de cobrança do CEBRASPE."
       ],
-      "sumarioTitulo": "Os 7 volumes",
+      "sumarioTitulo": "Os 7 capítulos",
       "sumario": [
         {
           "titulo": "Fonoaudiologia em Saúde Coletiva",
@@ -101,6 +103,7 @@
       "questoes": 622,
       "paginas": 427,
       "figuras": 96,
+      "modalidade": "Certo ou Errado",
       "apresentacao": [
         "Uma obra editorial de preparação especializada, desenvolvida para o concurso de Farmacêutico-Bioquímico da Secretaria de Estado de Saúde do Distrito Federal (SES-DF).",
         "São 427 páginas, organizadas em 7 capítulos, com conteúdo teórico didático, recursos visuais e questões comentadas, abrangendo áreas fundamentais da Farmácia.",
@@ -109,25 +112,32 @@
       "sumarioTitulo": "Os 7 capítulos",
       "sumario": [
         {
-          "titulo": "Fundamentos da Profissão"
+          "titulo": "Fundamentos da Profissão",
+          "itens": 99
         },
         {
-          "titulo": "Assistência Farmacêutica"
+          "titulo": "Assistência Farmacêutica",
+          "itens": 101
         },
         {
-          "titulo": "Farmacologia"
+          "titulo": "Farmacologia",
+          "itens": 145
         },
         {
-          "titulo": "Farmacotécnica"
+          "titulo": "Farmacotécnica",
+          "itens": 67
         },
         {
-          "titulo": "Farmácia Hospitalar"
+          "titulo": "Farmácia Hospitalar",
+          "itens": 72
         },
         {
-          "titulo": "Vigilância Sanitária e Qualidade"
+          "titulo": "Vigilância Sanitária e Qualidade",
+          "itens": 77
         },
         {
-          "titulo": "Revisão e Consolidação"
+          "titulo": "Revisão e Consolidação",
+          "itens": 61
         }
       ]
     }

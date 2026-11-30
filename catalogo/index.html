@@ -172,22 +172,32 @@
       const p = PUBLICACOES.find((x) => x.slug === slug);
       if (!p) return paginaNaoEncontrada("Publicação não encontrada", "A publicação solicitada não está cadastrada ou o endereço foi alterado.");
 
-      const ficha = [
-        ["Concurso", p.concurso], ["Cargo", p.cargo], ["Banca", p.banca],
-        ["Tipo", p.tipo], ["Formato", E.formatoCurto(p)], ["Valor", p.preco]
-      ].filter(([, v]) => v);
+      const nCapitulos = p.capitulos || p.volumes;
+      // Quatro métricas, só com números do cadastro, nesta ordem de prioridade.
+      const metricas = [
+        [nCapitulos, "capítulos"], [p.paginas, "páginas"], [p.questoes, "itens comentados"],
+        [p.figuras, "figuras"], [p.areasConhecimento, "áreas de conhecimento"]
+      ].filter(([v]) => v).slice(0, 4);
 
       const paragrafos = p.apresentacao.length
         ? p.apresentacao
         : (p.descricaoCompleta ? p.descricaoCompleta.split(/\n\s*\n/) : [p.descricaoCurta]).filter(Boolean);
 
-      const dados = [
-        [p.volumes, "volumes"], [p.capitulos, "capítulos"], [p.paginas, "páginas"],
-        [p.questoes, "itens comentados"], [p.figuras, "figuras"]
-      ].filter(([v]) => v);
-
       const outras = E.maisRecentes(PUBLICACOES.filter((x) => x.slug !== p.slug)).slice(0, 3);
       const whatsapp = E.linkWhatsapp(E.mensagemPublicacao(p));
+      const temPreco = Boolean(p.preco);
+
+      // O que o preço inclui (dados do cadastro), para o valor nunca aparecer isolado.
+      const inclui = [
+        nCapitulos ? `${nCapitulos} capítulos` : "", p.paginas ? `${p.paginas} páginas` : "",
+        p.questoes ? `${p.questoes} itens comentados${p.modalidade ? ` no formato ${p.modalidade}` : ""}` : "",
+        p.figuras ? `${p.figuras} figuras` : ""
+      ].filter(Boolean);
+      const frase = inclui.length > 1 ? `${inclui.slice(0, -1).join(", ")} e ${inclui.at(-1)}` : inclui.join("");
+      const temSimulado = p.conteudo.some((c) => /simulado/i.test(c));
+      const totalItens = p.sumario.reduce((soma, cap) => soma + (cap.itens || 0), 0);
+
+      const identificacao = [["Cargo", p.cargo], ["Banca", p.banca], ["Modalidade", p.modalidade ? `Itens ${p.modalidade}` : ""]].filter(([, v]) => v);
 
       return `
         <div class="container" data-area="${E.esc(p.area)}">
@@ -197,53 +207,73 @@
             <span aria-current="page">${E.esc(p.nome)}</span>
           </nav>
 
-          <article class="publicacao">
-            <div class="publicacao-capa">${E.capaHTML(p)}</div>
+          <header class="obra-cabecalho">
+            <p class="obra-categoria"><span class="obra-area">${E.esc(E.areaNome(p.area))}</span>${p.concurso ? `<span class="obra-concurso">${E.esc(p.concurso)}</span>` : ""}</p>
+            <h1 class="obra-titulo">${E.esc(p.nome)}</h1>
+            ${identificacao.length ? `<dl class="obra-identificacao">${identificacao.map(([k, v]) => `<div><dt>${k}</dt><dd>${E.esc(v)}</dd></div>`).join("")}</dl>` : ""}
+          </header>
 
-            <div>
-              <span class="cartao-area">${E.esc(E.areaNome(p.area))}</span>
-              <h1>${E.esc(p.nome)}</h1>
+          <section class="obra-vitrine" aria-label="Publicação e valor">
+            <div class="obra-capa">${E.capaHTML(p)}</div>
 
-              ${ficha.length ? `<dl class="ficha">${ficha.map(([k, v]) => `<dt>${E.esc(k)}</dt><dd>${E.esc(v)}</dd>`).join("")}</dl>` : ""}
+            <div class="obra-valor">
+              <p class="obra-preco compra-valor" id="precoDestaque">${temPreco ? E.esc(p.preco) : "Consulte o valor"}</p>
+              ${temPreco && frase ? `<p class="obra-inclui">Investimento único pela publicação completa: ${E.esc(frase)}, em PDF.</p>` : ""}
+              <button type="button" class="botao-comprar" id="botaoAdquirir">Adquirir esta publicação</button>
 
-              <div class="publicacao-texto">
-                ${paragrafos.map((t) => `<p>${E.esc(t)}</p>`).join("")}
-              </div>
-
-              ${dados.length ? `
-              <div class="bloco">
-                <h2>Números da publicação</h2>
-                <div class="dados">${dados.map(([v, r]) => `<div class="dado"><strong>${v}</strong><span>${r}</span></div>`).join("")}</div>
-              </div>` : ""}
-
-              ${p.sumario.length ? `
-              <div class="bloco">
-                <h2>Organização do conteúdo</h2>
-                <ol class="sumario">${p.sumario.map((s) => `<li><span class="titulo">${E.esc(s.titulo)}</span>${s.itens ? `<span class="itens">${s.itens} itens</span>` : ""}</li>`).join("")}</ol>
-              </div>` : ""}
-
-              ${p.conteudo.length ? `
-              <div class="bloco">
-                <h2>Características da publicação</h2>
-                <ul class="lista">${p.conteudo.map((c) => `<li>${E.esc(c)}</li>`).join("")}</ul>
-              </div>` : ""}
-
-              ${p.formato ? `
-              <div class="bloco">
-                <h2>Formato digital</h2>
-                <p>${E.esc(p.formato)}</p>
-              </div>` : ""}
-
-              <div class="consulta">
-                <div id="compraOnline" class="compra" hidden></div>
-                <p>Consulte valores e condições de aquisição pelo WhatsApp. A mensagem já identifica esta publicação.</p>
-                <div class="consulta-acoes">
-                  <a class="botao" href="${E.esc(whatsapp)}" target="_blank" rel="noopener">Consultar pelo WhatsApp</a>
-                  ${p.previa ? `<a class="botao botao-contorno" href="#/previa/${encodeURIComponent(p.slug)}">Ver prévia</a>` : ""}
-                </div>
-              </div>
+              ${metricas.length ? `
+              <ul class="obra-metricas" aria-label="Dimensão da publicação">
+                ${metricas.map(([v, r]) => `<li><strong>${v}</strong> <span>${r}</span></li>`).join("")}
+              </ul>` : ""}
             </div>
-          </article>
+          </section>
+
+          <div class="obra-corpo">
+            <section class="obra-secao">
+              <h2>Apresentação</h2>
+              <div class="obra-texto">${paragrafos.map((t) => `<p>${E.esc(t)}</p>`).join("")}</div>
+            </section>
+
+            ${p.sumario.length ? `
+            <section class="obra-secao">
+              <h2>Conteúdo programático</h2>
+              <p class="obra-secao-nota">${E.esc(p.sumarioTitulo || `${p.sumario.length} capítulos`)}${totalItens ? `, com ${totalItens} itens comentados no total` : ""}.${temSimulado ? " Cada capítulo termina com um simulado." : ""}</p>
+              <ol class="capitulos">${p.sumario.map((cap, i) => `
+                <li>
+                  <span class="capitulo-numero">${String(i + 1).padStart(2, "0")}</span>
+                  <span class="capitulo-titulo">${E.esc(cap.titulo)}</span>
+                  ${cap.itens ? `<span class="capitulo-itens"><strong>${cap.itens}</strong> itens comentados</span>` : ""}
+                </li>`).join("")}
+              </ol>
+            </section>` : ""}
+
+            ${p.conteudo.length ? `
+            <section class="obra-secao">
+              <h2>Características e recursos</h2>
+              <ul class="lista">${p.conteudo.map((c) => `<li>${E.esc(c)}</li>`).join("")}</ul>
+            </section>` : ""}
+
+            ${p.formato ? `
+            <section class="obra-secao">
+              <h2>Formato digital e entrega</h2>
+              <p>${E.esc(p.formato)}</p>
+            </section>` : ""}
+
+            <section class="consulta painel-compra" id="painelCompra" aria-labelledby="tituloAquisicao">
+              <h2 id="tituloAquisicao">Adquirir a publicação</h2>
+              <p class="painel-preco" id="precoPainel">${temPreco ? E.esc(p.preco) : "Consulte o valor"}</p>
+              <p class="painel-condicao" id="condicaoPainel">${temPreco && frase ? `${E.esc(p.nome)}: ${E.esc(frase)}, em PDF.` : "Fale conosco para saber o valor e as condições."}</p>
+              <div id="compraOnline" class="compra" hidden></div>
+              <a class="botao-comprar" id="botaoWhatsapp" href="${E.esc(whatsapp)}" target="_blank" rel="noopener">Adquirir pelo WhatsApp</a>
+              <p class="painel-nota" id="notaPainel">A mensagem já identifica esta publicação.</p>
+              ${p.previa ? `<a class="painel-previa" href="#/previa/${encodeURIComponent(p.slug)}">Ver prévia do conteúdo</a>` : ""}
+            </section>
+          </div>
+        </div>
+
+        <div class="barra-compra" id="barraCompra">
+          <span class="barra-preco">${temPreco ? E.esc(p.preco) : "Consulte o valor"}</span>
+          <button type="button" class="barra-botao" id="barraBotao">Adquirir</button>
         </div>
 
         ${outras.length ? `
@@ -261,6 +291,26 @@
         </section>` : ""}`;
     };
 
+    /* Barra fixa de compra no celular: leva ao painel de compra e some quando ele já está na tela. */
+    const iniciarBarraCompra = () => {
+      const barra = document.getElementById("barraCompra");
+      const painel = document.getElementById("painelCompra");
+      const botao = document.getElementById("barraBotao");
+      if (!barra || !painel || !botao) return;
+      const irParaAquisicao = () => {
+        const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        painel.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" });
+        const campo = document.getElementById("emailCompra");
+        if (campo) setTimeout(() => campo.focus({ preventScroll: true }), suave ? 500 : 0);
+      };
+      botao.addEventListener("click", irParaAquisicao);
+      const topo = document.getElementById("botaoAdquirir");
+      if (topo) topo.addEventListener("click", irParaAquisicao);
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([e]) => barra.classList.toggle("oculta", e.isIntersecting), { threshold: 0.15 }).observe(painel);
+      }
+    };
+
     /* Compra online: só aparece se o backend estiver configurado e o produto tiver preço e arquivo. */
     const iniciarCompraOnline = async (p) => {
       const alvo = document.getElementById("compraOnline");
@@ -269,17 +319,27 @@
       if (!item || !document.body.contains(alvo)) return;
       alvo.innerHTML = `
         <form id="formCompra" novalidate>
-          <h2>Comprar online com Pix ou cartão</h2>
-          <p class="compra-meios">Pagamento pelo Mercado Pago, com os meios disponíveis na sua conta.</p>
-          <p class="compra-valor">${E.esc(item.price)}</p>
-          <label for="emailCompra">E-mail para receber os arquivos</label>
+          <label for="emailCompra">Seu e-mail</label>
           <input class="campo" id="emailCompra" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com">
           <label for="emailConfirmacao">Confirme o e-mail</label>
           <input class="campo" id="emailConfirmacao" type="email" name="emailConfirmacao" autocomplete="off" inputmode="email" required placeholder="repita o e-mail">
-          <button class="botao" type="submit">Comprar agora</button>
-          <p class="compra-nota">Pagamento seguro pelo Mercado Pago. Os links individuais de download chegam por e-mail assim que o pagamento é confirmado.</p>
+          <button class="botao-comprar" type="submit">Comprar agora</button>
+          <p class="compra-nota">Pagamento seguro pelo Mercado Pago. Ao concluir, você volta para a página do pedido, onde o download é liberado.</p>
           <p class="compra-erro" id="erroCompra" role="alert" hidden></p>
         </form>`;
+      // Venda online disponível: o preço exibido passa a ser o do servidor e o WhatsApp vira opção secundária.
+      for (const id of ["precoPainel", "precoDestaque"]) {
+        const preco = document.getElementById(id);
+        if (preco) preco.textContent = item.price;
+      }
+      const condicao = document.getElementById("condicaoPainel");
+      if (condicao) condicao.textContent = "Pague com Pix ou cartão pelo Mercado Pago. O download é liberado assim que o pagamento é confirmado.";
+      const whatsapp = document.getElementById("botaoWhatsapp");
+      if (whatsapp) { whatsapp.className = "painel-duvida"; whatsapp.textContent = "Tirar dúvidas pelo WhatsApp"; }
+      const nota = document.getElementById("notaPainel");
+      if (nota) nota.hidden = true;
+      const barra = document.querySelector("#barraCompra .barra-preco");
+      if (barra) barra.textContent = item.price;
       alvo.hidden = false;
       const form = alvo.querySelector("#formCompra");
       const erro = alvo.querySelector("#erroCompra");
@@ -572,6 +632,7 @@
       window.scrollTo({ top: 0 });
 
       if (caminho.startsWith("/produto/") && produtoAtual) iniciarCompraOnline(produtoAtual);
+      if (caminho.startsWith("/produto/") && produtoAtual) iniciarBarraCompra();
 
       if (caminho.startsWith("/previa/") && produtoAtual && produtoAtual.previa) {
         iniciarVisualizador(produtoAtual);
