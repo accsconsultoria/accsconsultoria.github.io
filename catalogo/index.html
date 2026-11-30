@@ -38,9 +38,9 @@
 
       <nav class="navegacao" id="navegacao" aria-label="Navegação principal">
         <a href="../">Início</a>
-        <a href="#/catalogo" data-rota="catalogo">Catálogo</a>
-        <a href="../#lancamentos">Lançamentos</a>
-        <a href="../#sobre">Sobre as publicações</a>
+        <a href="#concursos">Concursos</a>
+        <a href="#/catalogo" data-rota="catalogo">Publicações</a>
+        <a href="#sobre">Sobre</a>
         <a href="#contato">Contato</a>
       </nav>
     </div>
@@ -53,7 +53,7 @@
   <footer class="rodape" id="contato">
     <div class="container">
       <div class="rodape-grade">
-        <div>
+        <div id="sobre">
           <h2>Publicações para concursos públicos</h2>
           <p>Publicações digitais especializadas, organizadas por área profissional, para a preparação em concursos públicos.</p>
         </div>
@@ -105,55 +105,98 @@
       return `#/catalogo${s ? `?${s}` : ""}`;
     };
 
+    /* Concurso -> órgão -> cargo -> publicação, só com dados do cadastro.
+       "SES-DF — Secretaria de Estado..." vira sigla + órgão; a chave normalizada da sigla evita
+       separar o mesmo certame por diferenças de acento, caixa, espaço ou pontuação. */
+    const partesConcurso = (p) => {
+      const [sigla = "", ...resto] = String(p.concurso || "").split(/\s+[—–]\s+/);
+      return { sigla: sigla.trim(), orgao: resto.join(" — ").trim() };
+    };
+    const chaveConcurso = (sigla) => E.semAcento(sigla).replace(/[^a-z0-9]/g, "");
+    const numeroCargo = (p) => { const m = String(p.cargo || "").match(/cargo\s*(\d+)/i); return m ? Number(m[1]) : null; };
+    const especialidade = (p) => p.nome.split(/\s+-\s+/).pop().trim();
+    const listaHumana = (itens) => (itens.length > 1 ? `${itens.slice(0, -1).join(", ")} e ${itens.at(-1)}` : itens.join(""));
+
+    const agruparPorConcurso = (itens) => {
+      const grupos = new Map();
+      for (const p of itens) {
+        const { sigla, orgao } = partesConcurso(p);
+        const chave = chaveConcurso(sigla) || "outras";
+        if (!grupos.has(chave)) grupos.set(chave, { chave, sigla: sigla || "Outras publicações", orgao, itens: [] });
+        const g = grupos.get(chave);
+        if (!g.orgao && orgao) g.orgao = orgao;
+        g.itens.push(p);
+      }
+      for (const g of grupos.values()) {
+        g.itens.sort((a, b) => (numeroCargo(a) ?? 9999) - (numeroCargo(b) ?? 9999) || a.nome.localeCompare(b.nome, "pt-BR"));
+        g.bancas = [...new Set(g.itens.map((p) => p.banca).filter(Boolean))];
+        g.cargos = g.itens.map(numeroCargo).filter((n) => n !== null);
+      }
+      return [...grupos.values()].sort((a, b) => (a.chave === "outras") - (b.chave === "outras") || a.sigla.localeCompare(b.sigla, "pt-BR"));
+    };
+
+    /* Cartão do catálogo por concurso: porta de entrada para a página individual. */
+    const cartaoObra = (p) => {
+      const { sigla } = partesConcurso(p);
+      const cargo = numeroCargo(p);
+      const dados = [[p.capitulos || p.volumes, "capítulos"], [p.paginas, "páginas"], [p.questoes, "itens comentados"], [p.figuras, "figuras"]].filter(([v]) => v);
+      return `
+        <a class="obra-cartao" data-area="${E.esc(p.area)}" href="#/produto/${encodeURIComponent(p.slug)}">
+          <div class="obra-cartao-capa">${E.capaHTML(p)}</div>
+          <div class="obra-cartao-corpo">
+            <h3 class="obra-cartao-titulo">${E.esc(especialidade(p))}</h3>
+            ${cargo !== null ? `<p class="obra-cartao-cargo">Cargo ${cargo}</p>` : ""}
+            ${sigla || p.banca ? `<p class="obra-cartao-certame">${E.esc([sigla, p.banca ? `banca ${p.banca}` : ""].filter(Boolean).join(", "))}</p>` : ""}
+            ${dados.length ? `<ul class="obra-cartao-dados">${dados.map(([v, r]) => `<li><strong>${v}</strong> ${r}</li>`).join("")}</ul>` : ""}
+            <p class="obra-cartao-rodape">
+              <span class="obra-cartao-preco">${p.preco ? E.esc(p.preco) : "Consulte o valor"}</span>
+              <span class="obra-cartao-link">Conhecer publicação</span>
+            </p>
+          </div>
+        </a>`;
+    };
+
     const paginaCatalogo = (parametros) => {
+      // Compatibilidade com endereços antigos (?area=…, ?busca=…), sem filtros na tela.
       const area = E.CONFIG.areas.some((a) => a.id === parametros.get("area")) ? parametros.get("area") : "";
       const busca = (parametros.get("busca") || "").trim();
-      const ordem = parametros.get("ordem") === "titulo" ? "titulo" : "recentes";
       const termo = E.semAcento(busca);
-
       let itens = PUBLICACOES.filter((p) => !area || p.area === area);
       if (termo) {
         itens = itens.filter((p) =>
-          E.semAcento([
-            p.nome, p.descricaoCurta, p.concurso, p.cargo, p.banca, p.tipo, E.areaNome(p.area),
-            ...p.sumario.map((s) => s.titulo), ...p.conteudo
-          ].join(" ")).includes(termo)
+          E.semAcento([p.nome, p.descricaoCurta, p.concurso, p.cargo, p.banca, ...p.sumario.map((s) => s.titulo)].join(" ")).includes(termo)
         );
       }
-      itens = ordem === "titulo" ? itens.slice().sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")) : E.maisRecentes(itens);
-
-      const contagem = (id) => PUBLICACOES.filter((p) => !id || p.area === id).length;
-      const abas = [{ id: "", nome: "Todas" }, ...E.CONFIG.areas]
-        .map((a) => `<li><a href="${linkCatalogo({ area: a.id, busca, ordem })}" ${a.id === area ? 'aria-current="true"' : ""}>${E.esc(a.nome)} <span>${contagem(a.id)}</span></a></li>`)
-        .join("");
-
-      const vazio = erroCarga
-        ? "Não foi possível carregar o catálogo agora. Tente novamente em instantes."
-        : busca ? "Nenhuma publicação corresponde à busca." : "Ainda não há publicações nesta área.";
+      const grupos = agruparPorConcurso(itens);
+      const recorte = area || busca
+        ? `<p class="pub-recorte">Mostrando ${plural(itens.length, "publicação", "publicações")}${area ? ` de ${E.esc(E.areaNome(area))}` : ""}${busca ? ` para “${E.esc(busca)}”` : ""}. <a href="#/catalogo">Ver todas</a></p>`
+        : "";
+      const vazio = erroCarga ? "Não foi possível carregar o catálogo agora. Tente novamente em instantes." : "Nenhuma publicação encontrada.";
 
       return `
-        <section class="catalogo-topo">
+        <section class="pub-topo">
           <div class="container">
-            <span class="rotulo">Catálogo</span>
-            <h1>Catálogo de publicações</h1>
-            <p>Publicações digitais organizadas por área profissional. Busque pelo nome, pelo tema ou pelo concurso.</p>
-            <ul class="areas" aria-label="Áreas profissionais">${abas}</ul>
-            <form class="ferramentas" id="formBusca" role="search">
-              <label class="sr-only" for="busca">Buscar publicações</label>
-              <input class="campo" id="busca" type="search" name="busca" value="${E.esc(busca)}" placeholder="Buscar por nome, tema ou concurso" enterkeyhint="search">
-              <input type="hidden" name="area" value="${E.esc(area)}">
-              <label class="sr-only" for="ordem">Ordenar publicações</label>
-              <select class="campo" id="ordem" name="ordem">
-                <option value="recentes" ${ordem === "recentes" ? "selected" : ""}>Lançamentos mais recentes</option>
-                <option value="titulo" ${ordem === "titulo" ? "selected" : ""}>Título (A–Z)</option>
-              </select>
-            </form>
-            <p class="resultado" aria-live="polite">${plural(itens.length, "publicação", "publicações")}${area ? ` em ${E.esc(E.areaNome(area))}` : ""}${busca ? ` para “${E.esc(busca)}”` : ""}.</p>
+            <h1 class="pub-titulo">Publicações</h1>
+            <p class="pub-subtitulo">Encontre sua preparação.</p>
+            <p class="pub-apoio">Materiais digitais organizados por concurso e cargo. Escolha o certame e conheça a publicação do seu cargo.</p>
+            ${grupos.length > 1 ? `<nav class="pub-indice" aria-label="Concursos">${grupos.map((g) => `<a href="#concurso-${g.chave}">${E.esc(g.sigla)}</a>`).join("")}</nav>` : ""}
+            ${recorte}
           </div>
         </section>
-        <section class="container" style="padding-bottom:88px">
-          ${itens.length ? `<div class="grade">${itens.map((p) => E.cartao(p, "#/produto/")).join("")}</div>` : `<p class="vazio">${vazio}</p>`}
-        </section>`;
+        <div class="container pub-concursos" id="concursos">
+          ${grupos.length ? grupos.map((g) => `
+          <section class="concurso" id="concurso-${g.chave}" aria-labelledby="titulo-${g.chave}">
+            <header class="concurso-cabecalho">
+              <h2 class="concurso-sigla" id="titulo-${g.chave}">${E.esc(g.sigla)}</h2>
+              <div class="concurso-dados">
+                ${g.orgao ? `<p class="concurso-orgao">${E.esc(g.orgao)}</p>` : ""}
+                ${g.bancas.length ? `<p class="concurso-banca">Banca: ${E.esc(listaHumana(g.bancas))}.</p>` : ""}
+                <p class="concurso-conjunto">${plural(g.itens.length, "publicação disponível", "publicações disponíveis")}${g.cargos.length ? ` para ${g.cargos.length > 1 ? "os cargos" : "o cargo"} ${listaHumana(g.cargos.map(String))}` : ""}.</p>
+              </div>
+            </header>
+            <div class="concurso-grade">${g.itens.map(cartaoObra).join("")}</div>
+          </section>`).join("") : `<p class="vazio">${vazio}</p>`}
+        </div>`;
     };
 
     /* =========================================================
@@ -603,8 +646,23 @@
 
     const renderizarRota = () => {
       if (!pronto) return;
-      destruirVisualizador();
       const { caminho, parametros } = obterRota();
+
+      // Âncora simples (#concursos, #sobre, #contato, #concurso-…): rola até a seção. Se ela não estiver
+      // na tela (ex.: #concursos a partir de uma publicação), abre o catálogo antes.
+      if (!caminho.startsWith("/")) {
+        if (!document.getElementById(caminho) || !app.innerHTML.trim()) {
+          destruirVisualizador();
+          app.innerHTML = paginaCatalogo(new URLSearchParams());
+          document.title = TITULO_PADRAO;
+          marcarNavegacao("/catalogo");
+        }
+        const alvo = document.getElementById(caminho);
+        if (alvo) alvo.scrollIntoView({ block: "start" }); else window.scrollTo({ top: 0 });
+        return;
+      }
+
+      destruirVisualizador();
       let html;
       let titulo = "";
       let produtoAtual = null;
