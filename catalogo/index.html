@@ -481,8 +481,10 @@
     const iniciarCompraOnline = async (p) => {
       const alvo = document.getElementById("compraOnline");
       if (!alvo) return;
+      // O formulário aparece em todo botão de compra de um livro com preço, desde que a compra online esteja configurada.
+      // Se o servidor ainda não listar o livro, o envio informa isso e nada é criado.
+      if (!E.CONFIG.checkoutApi || !p.preco || !document.body.contains(alvo)) return;
       const item = (await E.catalogoCompra()).get(p.slug);
-      if (!item || !document.body.contains(alvo)) return;
       alvo.innerHTML = `
         <form id="formCompra" novalidate>
           <label for="emailCompra">Seu e-mail</label>
@@ -494,9 +496,10 @@
           <p class="compra-erro" id="erroCompra" role="alert" hidden></p>
         </form>`;
       // Venda online disponível: o preço exibido passa a ser o do servidor e o WhatsApp vira opção secundária.
+      const precoOficial = item ? item.price : p.preco;
       for (const id of ["precoPainel", "precoDestaque"]) {
         const preco = document.getElementById(id);
-        if (preco) preco.textContent = item.price;
+        if (preco) preco.textContent = precoOficial;
       }
       const condicao = document.getElementById("condicaoPainel");
       if (condicao) condicao.textContent = "Pague com Pix ou cartão pelo Mercado Pago. O download é liberado assim que o pagamento é confirmado.";
@@ -505,7 +508,7 @@
       const nota = document.getElementById("notaPainel");
       if (nota) nota.hidden = true;
       const barra = document.querySelector("#barraCompra .barra-preco");
-      if (barra) barra.textContent = item.price;
+      if (barra) barra.textContent = precoOficial;
       alvo.hidden = false;
       const form = alvo.querySelector("#formCompra");
       const erro = alvo.querySelector("#erroCompra");
@@ -534,7 +537,8 @@
           const mensagens = {
             email_invalido: "Informe um e-mail válido para receber os arquivos.",
             muitas_tentativas: "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.",
-            checkout_indisponivel: "O pagamento online está indisponível no momento. Consulte pelo WhatsApp."
+            checkout_indisponivel: "O pagamento online está indisponível no momento. Consulte pelo WhatsApp.",
+            produto_indisponivel: "Esta publicação ainda não está disponível para pagamento online. Consulte pelo WhatsApp."
           };
           erro.textContent = mensagens[falha.codigo]
             || "Não foi possível iniciar o pagamento agora. Tente novamente ou consulte pelo WhatsApp.";

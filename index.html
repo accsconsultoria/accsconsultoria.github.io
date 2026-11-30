@@ -897,9 +897,10 @@
         <div class="total"><span>Valor</span><strong>${p.preco ? E.esc(p.preco) : "Consulte"}</strong></div>`;
       const alvo = $("acaoCompra");
       alvo.innerHTML = `<p class="nota">Verificando a compra online…</p>`;
-      const item = (await vendaveis).get(p.slug);
+      await vendaveis;
       if (p !== produto) return;
-      if (!item || !p.preco) {
+      // Formulário de e-mail em todo livro com preço, desde que a compra online esteja configurada (ver catalogo/index.html).
+      if (!E.CONFIG.checkoutApi || !p.preco) {
         alvo.innerHTML = `
           <p class="condicoes">Aquisição pelo atendimento no WhatsApp.${p.formato ? ` ${E.esc(p.formato)}` : ""}</p>
           <a class="btn btn-claro" style="margin-top:18px" href="${E.esc(E.linkWhatsapp(E.mensagemPublicacao(p)))}" target="_blank" rel="noopener">Comprar pelo WhatsApp <span class="seta" aria-hidden="true">→</span></a>`;
@@ -926,7 +927,12 @@
         botao.disabled = true; botao.textContent = "Abrindo o pagamento…";
         try { location.assign(await E.iniciarCompra(p.slug, email)); }
         catch (falha) {
-          erro.textContent = falha.codigo === "limite" ? "Muitas tentativas. Aguarde alguns minutos." : "Não foi possível abrir o pagamento agora. Tente novamente ou fale pelo WhatsApp.";
+          const mensagens = {
+            produto_indisponivel: "Esta publicação ainda não está disponível para pagamento online. Consulte pelo WhatsApp.",
+            muitas_tentativas: "Muitas tentativas. Aguarde alguns minutos.",
+            limite: "Muitas tentativas. Aguarde alguns minutos."
+          };
+          erro.textContent = mensagens[falha.codigo] || "Não foi possível abrir o pagamento agora. Tente novamente ou fale pelo WhatsApp.";
           erro.hidden = false; botao.disabled = false; botao.textContent = `Comprar agora · ${p.preco}`;
         }
       });
