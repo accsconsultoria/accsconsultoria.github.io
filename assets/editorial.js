@@ -67,6 +67,8 @@
       cargo: texto(item.cargo),
       banca: texto(item.banca),
       volumes: numero(item.volumes),
+      areasConhecimento: numero(item.areasConhecimento),
+      modalidade: texto(item.modalidade),
       capitulos: numero(item.capitulos),
       questoes: numero(item.questoes),
       paginas: numero(item.paginas),
@@ -117,7 +119,8 @@
 
   const metadados = (p) =>
     [
-      p.volumes ? `${p.volumes} volumes` : p.capitulos ? `${p.capitulos} capítulos` : "",
+      // Na apresentação comercial a unidade é sempre o capítulo.
+      p.capitulos || p.volumes ? `${p.capitulos || p.volumes} capítulos` : "",
       p.questoes ? `${p.questoes} itens comentados` : "",
       formatoCurto(p)
     ].filter(Boolean);
@@ -153,7 +156,10 @@
         ${p.banca ? `<p class="cartao-banca">Banca: ${esc(p.banca)}</p>` : ""}
         ${p.descricaoCurta ? `<p class="cartao-descricao">${esc(descricaoCartao(p))}</p>` : ""}
         <div class="cartao-meta">${metadados(p).map((m) => `<span>${esc(m)}</span>`).join("")}</div>
-        <span class="cartao-link">Ver publicação →</span>
+        <div class="cartao-rodape">
+          <span class="cartao-preco">${p.preco ? esc(p.preco) : "Consulte o valor"}</span>
+          <span class="cartao-cta">${p.preco ? "Ver e comprar" : "Ver publicação"}</span>
+        </div>
       </div>
     </a>`;
 
@@ -221,6 +227,7 @@
 
   global.Editorial = {
     CONFIG,
+    concursoCurto,
     catalogoCompra,
     iniciarCompra,
     esc,
