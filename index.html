@@ -144,13 +144,31 @@
     .catalogo-cabeca{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
     .filtro-atual{color:var(--muted)}
     .filtro-atual b{color:var(--texto);font-weight:600}
-    .obras{display:grid;gap:clamp(90px,16vh,180px);margin-top:clamp(56px,10vh,110px)}
-    .obra{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:center}
-    .obra:nth-child(2n) .obra-palco{order:2}
+    /* Carrossel horizontal: um livro por vez, com ajuste automático (scroll-snap) */
+    .carrossel{margin-top:clamp(40px,7vh,80px)}
+    .trilho{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;padding-block:1rem}
+    .trilho::-webkit-scrollbar{display:none}
+    .trilho.arrastando{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+    .trilho:focus-visible{outline-offset:6px}
+    .trilho img{-webkit-user-drag:none;user-drag:none}
+    .obra{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:center}
+    .obra-texto{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+    .obra:not(.ativa) .obra-texto{opacity:.12;transform:translateX(36px)}
+    .carrossel-barra{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:clamp(20px,4vh,40px);padding-top:1.25rem;border-top:1px solid var(--linha)}
+    .carrossel-barra[hidden]{display:none}
+    .carrossel-contador{margin:0;color:var(--muted);min-width:5.5rem}
+    .carrossel-contador b{color:var(--texto);font-weight:500}
+    .carrossel-pontos{display:flex;flex:1;justify-content:center;gap:.4rem}
+    .carrossel-pontos button{width:2.4rem;height:1.6rem;padding:.65rem 0;border:0;background:var(--linha-forte);background-clip:content-box;border-radius:99px;cursor:pointer;transition:background-color .3s,width .4s var(--ease)}
+    .carrossel-pontos button[aria-current="true"]{width:3.8rem;background-color:var(--papel)}
+    .carrossel-setas{display:flex;gap:.7rem}
+    .seta-btn{display:grid;place-items:center;width:3.5rem;height:3.5rem;padding:0;border-radius:50%;border:1px solid var(--linha-forte);background:rgba(244,241,234,.04);color:var(--texto);font-size:1.3rem;line-height:1;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s,opacity .3s}
+    .seta-btn:hover:not(:disabled){background:var(--papel);color:#0B0B0F;border-color:var(--papel)}
+    .seta-btn:disabled{opacity:.28;cursor:default}
     .obra-palco{display:flex;justify-content:center;perspective:1800px;padding:20px 0 50px}
     .livro{--w:min(360px,64vw);--h:calc(var(--w) * 4 / 3);--e:calc(var(--w) * .085);position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;
       transform:rotateY(-58deg) rotateX(8deg) translateZ(-60px);opacity:0;transition:transform 1.4s var(--ease),opacity 1s var(--ease)}
-    .obra.visivel .livro{transform:rotateY(var(--ry,-22deg)) rotateX(var(--rx,4deg));opacity:1}
+    .carrossel.dentro .obra.ativa .livro{transform:rotateY(var(--ry,-22deg)) rotateX(var(--rx,4deg));opacity:1}
     .livro>*{position:absolute;backface-visibility:hidden}
     .livro .frente{inset:0;transform:translateZ(calc(var(--e) / 2));border-radius:2px 6px 6px 2px;overflow:hidden;background:var(--navy)}
     .livro .frente img{width:100%;height:100%;object-fit:cover}
@@ -166,9 +184,10 @@
     .livro .verso{inset:0;transform:rotateY(180deg) translateZ(calc(var(--e) / 2));background:#0B1224;border-radius:6px 2px 2px 6px}
     .obra-palco .sombra{position:absolute;width:calc(var(--w,300px) * 1.1);height:40px;bottom:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);filter:blur(6px)}
     .obra-palco{position:relative}
+    .obra-texto{min-width:0}
     .obra-texto .mono{color:var(--aqua)}
     .obra-titulo{margin:16px 0 14px;font-size:clamp(2.6rem,6.4vw,6rem);font-weight:800;line-height:.9;letter-spacing:-.045em;overflow-wrap:normal;hyphens:manual}
-    .obra-titulo.longo{font-size:clamp(2.2rem,4.3vw,4.4rem)}
+    .obra-titulo.longo{font-size:clamp(2.2rem,3.7vw,4.2rem)}
     .obra-cargo{font-size:clamp(1.05rem,1.5vw,1.25rem);font-weight:500}
     .obra-certame{color:var(--muted);margin-top:4px}
     .obra-desc{color:#C4C4CC;margin-top:22px;max-width:50ch}
@@ -199,20 +218,42 @@
     .barras{display:grid;gap:10px}
     .barras-livro{display:grid;gap:5px}
     .barras-livro>span{font-size:.78rem;color:var(--muted)}
-    .barras-faixa{display:flex;gap:3px;height:34px}
-    .barras-faixa i{display:block;flex:var(--n) 1 0;border-radius:3px;background:var(--cor,var(--lavanda));transform:scaleY(.15);transform-origin:bottom;transition:transform .9s var(--ease);transition-delay:calc(var(--k) * 70ms)}
+    .barras-faixa{display:flex;gap:3px;height:3.1rem}
+    .barras-faixa i{display:flex;align-items:flex-end;justify-content:center;flex:var(--n) 1 0;min-width:0;border-radius:3px;background:var(--cor,var(--lavanda));transform:scaleY(.15);transform-origin:bottom;transition:transform .9s var(--ease),filter .25s;transition-delay:calc(var(--k) * 70ms),0s}
+    .barras-faixa i:hover{filter:brightness(1.15)}
+    .barras-faixa i b{font:500 .72rem var(--mono);color:#0B0B0F;padding-bottom:.4rem}
+    .barras-total{margin-top:.2rem;color:var(--suave)}
+    .barras-total b{color:var(--texto);font-weight:500}
     .dif.visivel .barras-faixa i{transform:none}
     .barras-faixa i:nth-child(3n+2){--cor:var(--aqua)}
     .barras-faixa i:nth-child(3n){--cor:#8EA2E8}
-    .dif .numero-gigante{font-family:var(--display);font-size:clamp(4.2rem,11vw,9.5rem);font-weight:800;line-height:.82;letter-spacing:-.06em;color:var(--papel)}
+    .dif .numero-gigante{font-family:var(--display);font-size:clamp(3.4rem,7.4vw,6.8rem);font-weight:800;line-height:.82;letter-spacing:-.06em;color:var(--papel)}
     .dif .numero-gigante small{display:block;font-family:var(--corpo);font-size:.9rem;font-weight:400;letter-spacing:0;color:var(--muted);margin-top:14px}
-    .ce{display:flex;gap:10px;margin-top:4px}
-    .ce span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid var(--linha-forte);font-family:var(--display);font-weight:700}
-    .ce span:first-child{background:var(--papel);color:var(--bg)}
+    .item-mock{display:grid;gap:.7rem;margin-top:1.4rem;padding:1.1rem 1.2rem 1.2rem;border:1px solid var(--linha-forte);border-radius:1.1rem;background:rgba(244,241,234,.03)}
+    .item-mock .linha{display:block;height:.45rem;border-radius:99px;background:var(--linha-forte)}
+    .item-mock .l2{width:72%}
+    .ce{display:flex;align-items:center;gap:.6rem}
+    .ce span{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--linha-forte);font-family:var(--display);font-weight:700;transition:background-color .4s,color .4s,border-color .4s;transition-delay:.9s}
+    .dif.visivel .ce span:first-child{background:var(--papel);color:var(--bg);border-color:var(--papel)}
+    .ce em{margin-left:auto;font-style:normal;color:var(--aqua)}
+    .comentario{display:grid;gap:.45rem;padding-top:.7rem;border-top:1px dashed var(--linha-forte)}
+    .comentario .mono{color:var(--aqua)}
+    .comentario .linha{transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease) 1.2s}
+    .comentario .l3{width:92%}.comentario .l4{width:64%;transition-delay:1.35s}
+    .dif.visivel .comentario .linha{transform:none}
     .figuras{display:grid;grid-template-columns:repeat(16,1fr);gap:5px}
     .figuras i{aspect-ratio:1;border-radius:2px;background:rgba(199,210,254,.14)}
     .figuras i.f{background:var(--rosa);opacity:.0;transition:opacity .5s;transition-delay:calc(var(--k) * 8ms)}
     .dif.visivel .figuras i.f{opacity:.85}
+    .legenda-fig{margin-top:.8rem;color:var(--suave)}
+    .legenda-fig b{color:var(--texto);font-weight:500}
+    .fluxo{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .fluxo::before{content:"";position:absolute;left:0;right:0;top:.55rem;height:1px;background:var(--linha-forte);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease)}
+    .dif.visivel .fluxo::before{transform:none}
+    .fluxo-no{position:relative;padding-top:1.9rem}
+    .fluxo-no::before{content:"";position:absolute;top:0;left:0;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--bg);border:1px solid var(--aqua);box-shadow:0 0 0 .3rem rgba(165,243,252,.08)}
+    .fluxo-no .mono{display:block;color:var(--aqua)}
+    .fluxo-no b{display:block;margin-top:.35rem;font-family:var(--display);font-size:clamp(1.15rem,1.9vw,1.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;overflow-wrap:anywhere}
     .alvos{display:flex;flex-wrap:wrap;gap:10px}
     .alvos span{padding:10px 16px;border-radius:999px;border:1px solid var(--linha-forte);font-size:.9rem}
     .alvos span.forte{background:var(--navy-claro);border-color:transparent}
@@ -275,7 +316,6 @@
       .hero-base{grid-template-columns:minmax(0,1fr)}
       .hero-acoes{justify-content:flex-start}
       .obra,.compra{grid-template-columns:minmax(0,1fr)}
-      .obra:nth-child(2n) .obra-palco{order:0}
       .dif:nth-child(n){grid-column:span 12}
       .compra-espaco{display:none}
     }
@@ -320,7 +360,7 @@
       <a class="marca" href="#inicio" aria-label="Publicações para concursos públicos — início"><strong>Publicações</strong><span>CONCURSOS PÚBLICOS</span></a>
       <nav aria-label="Seções">
         <a href="#concursos">Concursos</a>
-        <a href="#livros">Livros</a>
+        <a href="biblioteca/">Livros</a>
         <a href="#diferenciais">Diferenciais</a>
         <a class="btn" href="#comprar">Comprar</a>
       </nav>
@@ -363,7 +403,17 @@
         <h2 class="titulo-secao revela" id="titulo-livros">A coleção.</h2>
         <p class="filtro-atual" id="filtroAtual" aria-live="polite"></p>
       </div>
-      <div class="obras" id="obras"></div>
+      <div class="carrossel" id="carrossel" role="region" aria-roledescription="carrossel" aria-label="Livros da coleção">
+        <div class="trilho" id="obras" tabindex="0"></div>
+        <div class="carrossel-barra" id="carrosselBarra" hidden>
+          <p class="mono carrossel-contador" id="carrosselContador" aria-live="polite"></p>
+          <div class="carrossel-pontos" id="carrosselPontos" role="group" aria-label="Escolher livro"></div>
+          <div class="carrossel-setas">
+            <button type="button" class="seta-btn" id="carrosselAnterior" aria-label="Livro anterior">←</button>
+            <button type="button" class="seta-btn" id="carrosselProximo" aria-label="Próximo livro">→</button>
+          </div>
+        </div>
+      </div>
       <p class="extra-catalogo">
         <a href="biblioteca/">Ver a biblioteca em 3D</a>
         <a href="catalogo/#/catalogo">Lista completa por concurso</a>
@@ -431,11 +481,23 @@
       const y = $(id).getBoundingClientRect().top + scrollY;
       scrollTo({ top: y, behavior: reduzir ? "auto" : "smooth" });
     });
+    /* Números que "sobem" até o valor real quando a seção aparece */
+    const contar = (el) => {
+      const alvo = Number(el.dataset.contar);
+      if (!alvo || reduzir) return;
+      const t0 = performance.now(), duracao = 1400;
+      const passo = (t) => {
+        const k = Math.min(1, (t - t0) / duracao);
+        el.textContent = Math.round(alvo * (1 - Math.pow(1 - k, 3))).toLocaleString("pt-BR");
+        if (k < 1) requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    };
     const observarRevelacao = (raiz = document) => {
-      const els = raiz.querySelectorAll(".revela:not(.visivel), .obra:not(.visivel), .dif:not(.visivel)");
+      const els = raiz.querySelectorAll(".revela:not(.visivel), .dif:not(.visivel)");
       if (reduzir || !("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("visivel")); return; }
       const io = new IntersectionObserver((entradas) => {
-        for (const e of entradas) if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); }
+        for (const e of entradas) if (e.isIntersecting) { e.target.classList.add("visivel"); e.target.querySelectorAll("[data-contar]").forEach(contar); io.unobserve(e.target); }
       }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
       els.forEach((el) => io.observe(el));
     };
@@ -523,15 +585,15 @@
 
     /* ---------- 03: livros ---------- */
     const metricas = (p) => [[p.paginas, "páginas"], [p.questoes, "itens comentados"], [p.capitulos || p.volumes, "capítulos"], [p.figuras, "figuras"]].filter(([v]) => v);
-    const obraHTML = (p) => {
+    const obraHTML = (p, i = 0, total = 1) => {
       const { sigla, orgao } = partesConcurso(p);
       const capa = E.esc(p.capa);
       return `
-      <article class="obra" data-slug="${E.esc(p.slug)}" aria-labelledby="obra-${E.esc(p.slug)}">
+      <article class="obra" data-slug="${E.esc(p.slug)}" aria-labelledby="obra-${E.esc(p.slug)}" aria-roledescription="slide" data-posicao="${i + 1} de ${total}"${i ? " inert" : ""}>
         <div class="obra-palco">
           <span class="sombra" aria-hidden="true"></span>
           <div class="livro">
-            <div class="frente">${p.capa ? `<img src="${capa}" alt="Capa do livro ${E.esc(p.nome)}" loading="lazy" decoding="async" width="900" height="1200">` : ""}</div>
+            <div class="frente">${p.capa ? `<img src="${capa}" alt="Capa do livro ${E.esc(p.nome)}" loading="${i ? "lazy" : "eager"}" decoding="async" draggable="false" width="900" height="1200">` : ""}</div>
             <div class="lombada" style="background-image:url('${capa}')" aria-hidden="true"></div>
             <div class="paginas" aria-hidden="true"></div>
             <div class="topo-livro" aria-hidden="true"></div>
@@ -556,10 +618,80 @@
     const desenharObras = () => {
       const lista = filtro ? filtro.itens : [];
       $("filtroAtual").innerHTML = filtro ? `${filtro.tipo === "area" ? "Área" : "Concurso"} <b>${E.esc(filtro.rotulo)}</b> · ${plural(lista.length, "livro", "livros")}` : "";
-      $("obras").innerHTML = lista.map(obraHTML).join("");
-      observarRevelacao($("obras"));
+      trilho.scrollTo({ left: 0, behavior: "instant" });
+      trilho.innerHTML = lista.map((p, i) => obraHTML(p, i, lista.length)).join("");
+      $("carrosselPontos").innerHTML = lista.map((p, i) => `<button type="button" data-i="${i}" aria-label="Ver ${E.esc(especialidade(p))} (${i + 1} de ${lista.length})"></button>`).join("");
+      $("carrosselBarra").hidden = lista.length < 2;
+      indiceCarrossel = 0;
+      // Um quadro depois: a entrada do livro anima mesmo quando a coleção é trocada.
+      requestAnimationFrame(() => requestAnimationFrame(atualizarCarrossel));
+      if (carrossel.classList.contains("dentro")) carregarCapas();
       ativarInclinacao();
     };
+
+    /* Carrossel: posição, botões, indicadores, teclado e arraste com o mouse. O toque usa a rolagem nativa. */
+    const trilho = $("obras"), carrossel = $("carrossel");
+    let indiceCarrossel = 0;
+    const larguraSlide = () => trilho.clientWidth || 1;
+    const irPara = (i, suave = true) => {
+      const n = trilho.children.length;
+      if (!n) return;
+      trilho.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * larguraSlide(), behavior: suave && !reduzir ? "smooth" : "instant" });
+    };
+    function atualizarCarrossel() {
+      const n = trilho.children.length;
+      const i = n ? Math.max(0, Math.min(n - 1, Math.round(trilho.scrollLeft / larguraSlide()))) : 0;
+      indiceCarrossel = i;
+      [...trilho.children].forEach((slide, k) => {
+        slide.classList.toggle("ativa", k === i);
+        slide.toggleAttribute("inert", k !== i); // só o livro em foco recebe foco e leitura
+      });
+      $("carrosselContador").innerHTML = n ? `<b>${String(i + 1).padStart(2, "0")}</b> / ${String(n).padStart(2, "0")}` : "";
+      $("carrosselPontos").querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
+      $("carrosselAnterior").disabled = i <= 0;
+      $("carrosselProximo").disabled = i >= n - 1;
+    }
+    let quadroCarrossel = 0;
+    trilho.addEventListener("scroll", () => { cancelAnimationFrame(quadroCarrossel); quadroCarrossel = requestAnimationFrame(atualizarCarrossel); }, { passive: true });
+    $("carrosselAnterior").addEventListener("click", () => irPara(indiceCarrossel - 1));
+    $("carrosselProximo").addEventListener("click", () => irPara(indiceCarrossel + 1));
+    $("carrosselPontos").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) irPara(Number(b.dataset.i)); });
+    carrossel.addEventListener("keydown", (e) => {
+      if (e.target.closest("input,textarea,select") || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); irPara(indiceCarrossel + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); irPara(indiceCarrossel - 1); }
+    });
+    let arrasto = null;
+    trilho.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("a,button")) return;
+      arrasto = { x: e.clientX, inicio: indiceCarrossel, base: trilho.scrollLeft, moveu: false };
+    });
+    addEventListener("pointermove", (e) => {
+      if (!arrasto) return;
+      const dx = e.clientX - arrasto.x;
+      if (!arrasto.moveu && Math.abs(dx) > 6) { arrasto.moveu = true; trilho.classList.add("arrastando"); }
+      if (arrasto.moveu) trilho.scrollLeft = arrasto.base - dx;
+    });
+    const fimArrasto = () => {
+      if (!arrasto) return;
+      const { moveu, inicio } = arrasto;
+      arrasto = null;
+      if (!moveu) return;
+      const pos = trilho.scrollLeft / larguraSlide();
+      const destino = Math.abs(pos - inicio) > 0.18 ? (pos > inicio ? Math.ceil(pos) : Math.floor(pos)) : inicio;
+      trilho.classList.remove("arrastando");
+      irPara(destino);
+    };
+    addEventListener("pointerup", fimArrasto);
+    addEventListener("pointercancel", fimArrasto);
+    // A entrada 3D do livro só dispara quando o carrossel aparece; as demais capas são carregadas nesse momento.
+    const carregarCapas = () => trilho.querySelectorAll("img[loading=lazy]").forEach((img) => { img.loading = "eager"; });
+    const mostrarCarrossel = () => { carrossel.classList.add("dentro"); carregarCapas(); };
+    if (reduzir || !("IntersectionObserver" in window)) mostrarCarrossel();
+    else {
+      const io = new IntersectionObserver((entradas) => { if (entradas.some((x) => x.isIntersecting)) { mostrarCarrossel(); io.disconnect(); } }, { threshold: 0.25 });
+      io.observe(carrossel);
+    }
     const ativarInclinacao = () => {
       if (!ponteiroFino || reduzir) return;
       document.querySelectorAll(".obra-palco").forEach((palcoLivro) => {
@@ -589,22 +721,29 @@
       const cargos = PUBS.map((p) => p.cargo).filter(Boolean);
       const bancas = [...new Set(PUBS.map((p) => p.banca).filter(Boolean))];
       const blocos = [];
+      const siglas = [...new Set(PUBS.map((p) => partesConcurso(p).sigla).filter(Boolean))];
+      const numeros = [...new Set(PUBS.map(numeroCargo).filter((n) => n !== null))].sort((a, b) => a - b);
       blocos.push(`
         <article class="dif">
-          <div><span class="mono">Estrutura</span><h3>Conteúdo organizado por disciplinas.</h3>
-          <p>Cada livro é dividido em capítulos temáticos. Cada barra abaixo é um capítulo, na proporção real de itens que ele traz.</p></div>
+          <div><span class="mono">Estrutura</span><h3>Organizado por capítulos.</h3>
+          <p>Conteúdo organizado por disciplinas e capítulos temáticos. A distribuição acompanha a quantidade real de itens de cada capítulo.</p></div>
           <div class="barras">${comSumario.map((p) => `
-            <div class="barras-livro"><span>${E.esc(especialidade(p))} · ${p.sumario.length} capítulos</span>
-              <div class="barras-faixa" role="img" aria-label="${E.esc(p.sumario.map((s) => `${s.titulo}: ${s.itens || "—"} itens`).join("; "))}">
-                ${p.sumario.map((s, k) => `<i style="--n:${s.itens || 1};--k:${k}" title="${E.esc(`${s.titulo} — ${s.itens || "—"} itens`)}"></i>`).join("")}
-              </div></div>`).join("")}</div>
+            <div class="barras-livro"><span>${E.esc(especialidade(p))}</span>
+              <div class="barras-faixa" role="img" aria-label="${E.esc(`${especialidade(p)}: ` + p.sumario.map((s) => `${s.titulo}, ${s.itens || "sem contagem"} itens`).join("; "))}">
+                ${p.sumario.map((s, k) => `<i style="--n:${s.itens || 1};--k:${k}" title="${E.esc(`${s.titulo} — ${s.itens || "—"} itens`)}">${s.itens ? `<b>${s.itens}</b>` : ""}</i>`).join("")}
+              </div>
+              <p class="mono barras-total"><b>${p.sumario.length}</b> capítulos${p.paginas ? ` · <b>${p.paginas}</b> páginas` : ""}</p></div>`).join("")}</div>
         </article>`);
       if (totalItens) blocos.push(`
         <article class="dif">
           <div><span class="mono">Prática</span><h3>Questões comentadas.</h3>
-          <p>Cada item traz gabarito e comentário explicativo${modalidades.length ? `, no formato ${E.esc(listaHumana(modalidades))}` : ""}.</p></div>
-          <div><p class="numero-gigante" data-contar="${totalItens}">${totalItens.toLocaleString("pt-BR")}<small>itens comentados somando ${plural(PUBS.length, "livro", "livros")}</small></p>
-          ${modalidades.includes("Certo ou Errado") ? `<div class="ce" aria-hidden="true"><span>C</span><span>E</span></div>` : ""}</div>
+          <p>Questões com gabarito e comentários explicativos, desenvolvidas para exercitar e consolidar o conhecimento.</p></div>
+          <div><p class="numero-gigante"><span data-contar="${totalItens}">${totalItens.toLocaleString("pt-BR")}</span><small>itens comentados somando ${plural(PUBS.length, "livro", "livros")}</small></p>
+          <div class="item-mock" aria-hidden="true">
+            <span class="linha l1"></span><span class="linha l2"></span>
+            ${modalidades.includes("Certo ou Errado") ? `<div class="ce"><span>C</span><span>E</span><em class="mono">Gabarito</em></div>` : ""}
+            <div class="comentario"><span class="mono">Comentário</span><span class="linha l3"></span><span class="linha l4"></span></div>
+          </div></div>
         </article>`);
       if (comFiguras.length) {
         const nFig = comFiguras.reduce((s, p) => s + p.figuras, 0);
@@ -612,15 +751,23 @@
         blocos.push(`
         <article class="dif">
           <div><span class="mono">Visual</span><h3>Ilustrações didáticas.</h3>
-          <p>${nFig} figuras de apoio ao conteúdo em ${E.esc(listaHumana(comFiguras.map((p) => especialidade(p))))}.</p></div>
-          <div class="figuras" role="img" aria-label="${nFig} figuras">${Array.from({ length: total }, (_, k) => `<i class="${k < nFig ? "f" : ""}" style="--k:${k}"></i>`).join("")}</div>
+          <p>Ilustrações, esquemas e recursos gráficos que facilitam a compreensão de conteúdos e conceitos.</p></div>
+          <div><div class="figuras" role="img" aria-label="${nFig} figuras">${Array.from({ length: total }, (_, k) => `<i class="${k < nFig ? "f" : ""}" style="--k:${k}"></i>`).join("")}</div>
+          <p class="mono legenda-fig"><b>${nFig} figuras</b> em ${E.esc(listaHumana(comFiguras.map((p) => especialidade(p))))}</p></div>
         </article>`);
       }
       if (cargos.length || bancas.length) blocos.push(`
         <article class="dif">
-          <div><span class="mono">Foco</span><h3>Preparação direcionada ao cargo e à banca.</h3>
-          <p>Cada livro é escrito para um cargo específico, no perfil de cobrança da banca examinadora.</p></div>
-          <div class="alvos">${bancas.map((b) => `<span class="forte">${E.esc(b)}</span>`).join("")}${cargos.map((c) => `<span>${E.esc(c)}</span>`).join("")}</div>
+          <div><span class="mono">Foco</span><h3>Direcionado ao cargo.</h3>
+          <p>Preparação direcionada ao cargo, com conteúdo alinhado ao edital e abordagem compatível com o perfil de cobrança da banca examinadora.</p></div>
+          <div>
+            <div class="fluxo">
+              <div class="fluxo-no"><span class="mono">Cargo</span><b>${numeros.length ? E.esc(`${numeros.length > 1 ? "Cargos" : "Cargo"} ${listaHumana(numeros.map(String))}`) : E.esc(plural(cargos.length, "cargo", "cargos"))}</b></div>
+              <div class="fluxo-no"><span class="mono">Edital</span><b>${E.esc(listaHumana(siglas) || "—")}</b></div>
+              <div class="fluxo-no"><span class="mono">Banca</span><b>${E.esc(listaHumana(bancas) || "—")}</b></div>
+            </div>
+            <div class="alvos" style="margin-top:1.6rem">${cargos.map((c) => `<span>${E.esc(c)}</span>`).join("")}</div>
+          </div>
         </article>`);
       $("difs").innerHTML = blocos.join("");
       observarRevelacao($("difs"));
