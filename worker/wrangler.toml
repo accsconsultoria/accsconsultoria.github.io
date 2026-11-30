@@ -64,7 +64,7 @@ RETENTION_PERSONAL_DATA_DAYS = "1825"
 PREFERENCE_TTL_HOURS = "48"
 # Aviso por e-mail sobre ocorrências financeiras (pagamento sem pedido ou com valor divergente).
 # Vazio = usa SUPPORT_EMAIL. O aviso se repete a cada ALERT_REMINDER_HOURS enquanto a ocorrência estiver aberta.
-ALERT_EMAIL = ""
+# ALERT_EMAIL: segredo do Worker em produção (wrangler secret put ALERT_EMAIL --env producao), fora do Git.
 ALERT_REMINDER_HOURS = "24"
 # Preços e PDFs NÃO ficam aqui: vêm do catálogo único (data/publicacoes.json), gerado em
 # src/catalogo-gerado.js por tools/catalogo.mjs e embutido no deploy. Não defina CATALOG_JSON.
@@ -72,7 +72,7 @@ ALERT_REMINDER_HOURS = "24"
 [[env.producao.d1_databases]]
 binding = "DB"
 database_name = "accs-checkout-db"
-database_id = "PREENCHER-APOS-wrangler-d1-create"
+database_id = "802a00b2-ab64-476e-9175-163637c78c0b"
 
 [[env.producao.r2_buckets]]
 binding = "BUCKET"

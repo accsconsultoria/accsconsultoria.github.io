@@ -1011,7 +1011,8 @@ describe("F2 — alerta persistente ao responsável", () => {
     const toml = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
     assert.equal((toml.match(/PREFERENCE_TTL_HOURS = "48"/g) || []).length, 2);
     assert.equal((toml.match(/ALERT_REMINDER_HOURS = "24"/g) || []).length, 2);
-    assert.equal((toml.match(/ALERT_EMAIL = ""/g) || []).length, 2, "destinatário não é versionado");
+    assert.ok(!/^ALERT_EMAIL = "[^"]+"/m.test(toml), "destinatário nunca é versionado com valor (em produção é segredo do Worker)");
+    assert.equal((toml.match(/^ALERT_EMAIL = ""$/gm) || []).length, 1, "homologação: vazio no arquivo");
     const doc = readFileSync(new URL("../../CHECKOUT.md", import.meta.url), "utf8");
     for (const termo of ["PREFERENCE_TTL_HOURS", "payment_incidents", "ALERT_EMAIL", "init_point"]) assert.match(doc, new RegExp(termo), termo);
   });
