@@ -160,7 +160,13 @@
     .carrossel-contador b{color:var(--texto);font-weight:500}
     .carrossel-pontos{display:flex;flex:1;justify-content:center;gap:.4rem}
     .carrossel-pontos button{width:2.4rem;height:1.6rem;padding:.65rem 0;border:0;background:var(--linha-forte);background-clip:content-box;border-radius:99px;cursor:pointer;transition:background-color .3s,width .4s var(--ease)}
-    .carrossel-pontos button[aria-current="true"]{width:3.8rem;background-color:var(--papel)}
+    .carrossel{--p:0}
+    .carrossel-pontos button{position:relative;overflow:hidden}
+    .carrossel-pontos button[aria-current="true"]{width:3.8rem}
+    .carrossel-pontos button[aria-current="true"]::after{content:"";position:absolute;left:0;right:0;top:.65rem;bottom:.65rem;border-radius:99px;background:var(--papel);transform:scaleX(var(--p));transform-origin:left;transition:transform .12s linear}
+    .carrossel.sem-giro .carrossel-pontos button[aria-current="true"]::after{transform:none}
+    .carrossel.sem-botao .seta-giro{display:none}
+    .seta-giro{font-size:.8rem;letter-spacing:-.1em}
     .carrossel-setas{display:flex;gap:.7rem}
     .seta-btn{display:grid;place-items:center;width:3.5rem;height:3.5rem;padding:0;border-radius:50%;border:1px solid var(--linha-forte);background:rgba(244,241,234,.04);color:var(--texto);font-size:1.3rem;line-height:1;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s,opacity .3s}
     .seta-btn:hover:not(:disabled){background:var(--papel);color:#0B0B0F;border-color:var(--papel)}
@@ -186,8 +192,8 @@
     .obra-palco{position:relative}
     .obra-texto{min-width:0}
     .obra-texto .mono{color:var(--aqua)}
-    .obra-titulo{margin:16px 0 14px;font-size:clamp(2.6rem,6.4vw,6rem);font-weight:800;line-height:.9;letter-spacing:-.045em;overflow-wrap:normal;hyphens:manual}
-    .obra-titulo.longo{font-size:clamp(2.2rem,3.7vw,4.2rem)}
+    .obra-titulo{margin:16px 0 14px;font-size:clamp(2.6rem,5.2vw,5rem);font-weight:800;line-height:.9;letter-spacing:-.045em;overflow-wrap:break-word;hyphens:manual}
+    .obra-titulo.longo{font-size:clamp(2rem,3.4vw,3.8rem)}
     .obra-cargo{font-size:clamp(1.05rem,1.5vw,1.25rem);font-weight:500}
     .obra-certame{color:var(--muted);margin-top:4px}
     .obra-desc{color:#C4C4CC;margin-top:22px;max-width:50ch}
@@ -202,6 +208,11 @@
     .obra-preco small{display:block;font-family:var(--corpo);font-size:.8rem;font-weight:400;color:var(--muted);letter-spacing:0}
     .obra-link{color:var(--muted);font-size:.92rem;text-underline-offset:5px}
     .obra-link:hover{color:var(--texto)}
+    .filtro-atual{margin-top:1.6rem}
+    .agregador{margin-top:clamp(70px,12vh,130px);padding-top:1.4rem;border-top:1px solid var(--linha)}
+    .agregador-titulo{margin:0;color:var(--aqua)}
+    .agregador-dica{margin-top:.5rem;color:var(--muted)}
+    .agregador .concursos-palco{margin-top:clamp(28px,5vh,56px)}
     .extra-catalogo{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:center;margin-top:clamp(70px,12vh,120px);color:var(--muted)}
     .extra-catalogo a{text-underline-offset:5px}
 
@@ -304,8 +315,8 @@
     .tela-pequena .dif:nth-child(1),.tela-pequena .dif:nth-child(4){grid-column:span 12}
     .tela-pequena .dif:nth-child(2),.tela-pequena .dif:nth-child(3){grid-column:span 6}
     .tela-pequena .compra{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-    .tela-pequena .obra-titulo.longo{font-size:3.7vw}
-    .tela-pequena .obra-titulo{font-size:5.6vw}
+    .tela-pequena .obra-titulo.longo{font-size:3.4vw}
+    .tela-pequena .obra-titulo{font-size:5.2vw}
     .tela-pequena .obra-dados{display:grid;grid-template-columns:1fr 1fr}
     .tela-pequena .obra-dados div,.tela-pequena .obra-dados div+div{margin:0;padding:16px 0 14px;border:0}
     .tela-pequena .obra-dados div:nth-child(even){padding-left:18px;border-left:1px solid var(--linha)}
@@ -382,54 +393,54 @@
           <p class="hero-fatos mono" id="heroFatos" aria-live="polite"></p>
         </div>
         <div class="hero-acoes revela">
-          <a class="btn btn-claro" href="#concursos">Explorar os livros <span class="seta" aria-hidden="true">→</span></a>
+          <a class="btn btn-claro" href="biblioteca/">Explorar os livros <span class="seta" aria-hidden="true">→</span></a>
           <a class="btn" data-whatsapp href="https://wa.me/5561981594773" target="_blank" rel="noopener">Falar no WhatsApp</a>
         </div>
       </div>
     </section>
 
-    <!-- 02 — CONCURSOS -->
-    <section class="secao moldura" id="concursos" data-estado="1" aria-labelledby="titulo-concursos">
-      <p class="indice-secao mono"><b>02</b> Explorar concursos</p>
-      <h2 class="titulo-secao revela" id="titulo-concursos">Escolha o seu concurso.</h2>
-      <p class="lead revela">Cada seleção reúne apenas os livros escritos para os seus cargos. Toque em um concurso para abrir a coleção.</p>
-      <div class="concursos-palco" id="palcoConcursos" role="group" aria-label="Concursos e áreas disponíveis"></div>
-    </section>
-
-    <!-- 03 — CATÁLOGO -->
-    <section class="secao moldura" id="livros" data-estado="2" aria-labelledby="titulo-livros">
-      <p class="indice-secao mono"><b>03</b> Catálogo de livros</p>
-      <div class="catalogo-cabeca">
-        <h2 class="titulo-secao revela" id="titulo-livros">A coleção.</h2>
+    <!-- 02 — EXPLORAR CONCURSOS: carrossel de livros + agregador por concurso -->
+    <section class="secao moldura" id="concursos" aria-labelledby="titulo-concursos">
+      <div id="livros" data-estado="2">
+        <p class="indice-secao mono"><b>02</b> Explorar concursos</p>
+        <h2 class="titulo-secao revela" id="titulo-concursos">Escolha o seu concurso.</h2>
+        <p class="lead revela">Cada seleção reúne apenas os livros escritos para os seus cargos.</p>
         <p class="filtro-atual" id="filtroAtual" aria-live="polite"></p>
-      </div>
-      <div class="carrossel" id="carrossel" role="region" aria-roledescription="carrossel" aria-label="Livros da coleção">
-        <div class="trilho" id="obras" tabindex="0"></div>
-        <div class="carrossel-barra" id="carrosselBarra" hidden>
-          <p class="mono carrossel-contador" id="carrosselContador" aria-live="polite"></p>
-          <div class="carrossel-pontos" id="carrosselPontos" role="group" aria-label="Escolher livro"></div>
-          <div class="carrossel-setas">
-            <button type="button" class="seta-btn" id="carrosselAnterior" aria-label="Livro anterior">←</button>
-            <button type="button" class="seta-btn" id="carrosselProximo" aria-label="Próximo livro">→</button>
+        <div class="carrossel" id="carrossel" role="region" aria-roledescription="carrossel" aria-label="Livros da coleção">
+          <div class="trilho" id="obras" tabindex="0"></div>
+          <div class="carrossel-barra" id="carrosselBarra" hidden>
+            <p class="mono carrossel-contador" id="carrosselContador" aria-live="off"></p>
+            <div class="carrossel-pontos" id="carrosselPontos" role="group" aria-label="Escolher livro"></div>
+            <div class="carrossel-setas">
+              <button type="button" class="seta-btn seta-giro" id="carrosselGiro" aria-label="Pausar a rotação automática">❚❚</button>
+              <button type="button" class="seta-btn" id="carrosselAnterior" aria-label="Livro anterior">←</button>
+              <button type="button" class="seta-btn" id="carrosselProximo" aria-label="Próximo livro">→</button>
+            </div>
           </div>
         </div>
       </div>
-      <p class="extra-catalogo">
-        <a href="biblioteca/">Ver a biblioteca em 3D</a>
-        <a href="catalogo/#/catalogo">Lista completa por concurso</a>
-      </p>
+
+      <div class="agregador" data-estado="1">
+        <p class="mono agregador-titulo">Concursos disponíveis</p>
+        <p class="agregador-dica">Toque em um concurso para trocar a coleção acima.</p>
+        <div class="concursos-palco" id="palcoConcursos" role="group" aria-label="Concursos e áreas disponíveis"></div>
+        <p class="extra-catalogo">
+          <a href="biblioteca/">Ver a biblioteca em 3D</a>
+          <a href="catalogo/#/catalogo">Lista completa por concurso</a>
+        </p>
+      </div>
     </section>
 
     <!-- 04 — DIFERENCIAIS -->
     <section class="secao moldura" id="diferenciais" data-estado="3" aria-labelledby="titulo-dif">
-      <p class="indice-secao mono"><b>04</b> Diferenciais</p>
+      <p class="indice-secao mono"><b>03</b> Diferenciais</p>
       <h2 class="titulo-secao revela" id="titulo-dif">Feito para estudar.</h2>
       <div class="difs" id="difs"></div>
     </section>
 
     <!-- 05 — CONVERSÃO -->
     <section class="secao moldura" id="comprar" data-estado="4" aria-labelledby="titulo-comprar">
-      <p class="indice-secao mono"><b>05</b> Comprar</p>
+      <p class="indice-secao mono"><b>04</b> Comprar</p>
       <h2 class="titulo-secao revela" id="titulo-comprar">Comece hoje.</h2>
       <div class="compra">
         <div class="compra-espaco" aria-hidden="true"></div>
@@ -585,15 +596,15 @@
 
     /* ---------- 03: livros ---------- */
     const metricas = (p) => [[p.paginas, "páginas"], [p.questoes, "itens comentados"], [p.capitulos || p.volumes, "capítulos"], [p.figuras, "figuras"]].filter(([v]) => v);
-    const obraHTML = (p, i = 0, total = 1) => {
+    const obraHTML = (p, i = 0, total = 1, inicio = 0) => {
       const { sigla, orgao } = partesConcurso(p);
       const capa = E.esc(p.capa);
       return `
-      <article class="obra" data-slug="${E.esc(p.slug)}" aria-labelledby="obra-${E.esc(p.slug)}" aria-roledescription="slide" data-posicao="${i + 1} de ${total}"${i ? " inert" : ""}>
+      <article class="obra" data-slug="${E.esc(p.slug)}" aria-labelledby="obra-${E.esc(p.slug)}" aria-roledescription="slide" data-posicao="${i + 1} de ${total}"${i !== inicio ? " inert" : ""}>
         <div class="obra-palco">
           <span class="sombra" aria-hidden="true"></span>
           <div class="livro">
-            <div class="frente">${p.capa ? `<img src="${capa}" alt="Capa do livro ${E.esc(p.nome)}" loading="${i ? "lazy" : "eager"}" decoding="async" draggable="false" width="900" height="1200">` : ""}</div>
+            <div class="frente">${p.capa ? `<img src="${capa}" alt="Capa do livro ${E.esc(p.nome)}" loading="${i === inicio ? "eager" : "lazy"}" decoding="async" draggable="false" width="900" height="1200">` : ""}</div>
             <div class="lombada" style="background-image:url('${capa}')" aria-hidden="true"></div>
             <div class="paginas" aria-hidden="true"></div>
             <div class="topo-livro" aria-hidden="true"></div>
@@ -602,7 +613,7 @@
         </div>
         <div class="obra-texto">
           <p class="mono">${E.esc([sigla, p.banca].filter(Boolean).join(" · "))}</p>
-          <h3 class="obra-titulo${especialidade(p).length > 14 ? " longo" : ""}" id="obra-${E.esc(p.slug)}">${E.esc(especialidade(p))}</h3>
+          <h3 class="obra-titulo${Math.max(...especialidade(p).split(/\s+/).map((w) => w.length)) > 7 ? " longo" : ""}" id="obra-${E.esc(p.slug)}">${E.esc(especialidade(p))}</h3>
           ${p.cargo ? `<p class="obra-cargo">${E.esc(p.cargo)}</p>` : ""}
           ${orgao ? `<p class="obra-certame">${E.esc(orgao)}</p>` : ""}
           ${p.descricaoCurta ? `<p class="obra-desc">${E.esc(descricaoSemTitulo(p))}</p>` : ""}
@@ -615,17 +626,19 @@
         </div>
       </article>`;
     };
-    const desenharObras = () => {
+    const desenharObras = (inicio = 0) => {
       const lista = filtro ? filtro.itens : [];
       $("filtroAtual").innerHTML = filtro ? `${filtro.tipo === "area" ? "Área" : "Concurso"} <b>${E.esc(filtro.rotulo)}</b> · ${plural(lista.length, "livro", "livros")}` : "";
-      trilho.scrollTo({ left: 0, behavior: "instant" });
-      trilho.innerHTML = lista.map((p, i) => obraHTML(p, i, lista.length)).join("");
+      trilho.innerHTML = lista.map((p, i) => obraHTML(p, i, lista.length, inicio)).join("");
+      trilho.scrollTo({ left: inicio * larguraSlide(), behavior: "instant" });
       $("carrosselPontos").innerHTML = lista.map((p, i) => `<button type="button" data-i="${i}" aria-label="Ver ${E.esc(especialidade(p))} (${i + 1} de ${lista.length})"></button>`).join("");
       $("carrosselBarra").hidden = lista.length < 2;
-      indiceCarrossel = 0;
+      indiceCarrossel = inicio;
+      progressoGiro = 0;
       // Um quadro depois: a entrada do livro anima mesmo quando a coleção é trocada.
       requestAnimationFrame(() => requestAnimationFrame(atualizarCarrossel));
       if (carrossel.classList.contains("dentro")) carregarCapas();
+      sincronizarGiro();
       ativarInclinacao();
     };
 
@@ -641,6 +654,7 @@
     function atualizarCarrossel() {
       const n = trilho.children.length;
       const i = n ? Math.max(0, Math.min(n - 1, Math.round(trilho.scrollLeft / larguraSlide()))) : 0;
+      if (i !== indiceCarrossel) progressoGiro = 0;
       indiceCarrossel = i;
       [...trilho.children].forEach((slide, k) => {
         slide.classList.toggle("ativa", k === i);
@@ -692,6 +706,41 @@
       const io = new IntersectionObserver((entradas) => { if (entradas.some((x) => x.isIntersecting)) { mostrarCarrossel(); io.disconnect(); } }, { threshold: 0.25 });
       io.observe(carrossel);
     }
+    /* Rotação automática: um livro a cada TEMPO_GIRO. Pausa com o mouse em cima, foco do teclado, toque,
+       aba oculta, carrossel fora da tela e pelo botão. Com movimento reduzido não gira sozinho. */
+    const PARAMS = new URLSearchParams(location.search);
+    const TEMPO_GIRO = (TESTE && Number(PARAMS.get("tempo"))) || 7000;
+    const GIRO_ATIVO = !reduzir && (!TESTE || PARAMS.has("giro"));
+    let progressoGiro = 0, giroPausadoPorMim = false, carrosselVisivel = false;
+    const pausasTemporarias = new Set();
+    const sincronizarGiro = () => {
+      carrossel.classList.toggle("sem-giro", !GIRO_ATIVO || giroPausadoPorMim || trilho.children.length < 2);
+      carrossel.classList.toggle("sem-botao", !GIRO_ATIVO || trilho.children.length < 2); // o botão fica visível mesmo pausado, para retomar
+      const b = $("carrosselGiro");
+      b.textContent = giroPausadoPorMim ? "▶" : "❚❚";
+      b.setAttribute("aria-label", giroPausadoPorMim ? "Retomar a rotação automática" : "Pausar a rotação automática");
+    };
+    $("carrosselGiro").addEventListener("click", () => { giroPausadoPorMim = !giroPausadoPorMim; progressoGiro = 0; sincronizarGiro(); });
+    const pausar = (motivo, ligado) => { ligado ? pausasTemporarias.add(motivo) : pausasTemporarias.delete(motivo); };
+    carrossel.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") pausar("mouse", true); });
+    carrossel.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") pausar("mouse", false); });
+    carrossel.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) pausar("foco", true); });
+    carrossel.addEventListener("focusout", () => pausar("foco", false));
+    let retomarToque = 0;
+    carrossel.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") { clearTimeout(retomarToque); pausar("toque", true); } });
+    const soltarToque = (e) => { if (e.pointerType !== "mouse") { clearTimeout(retomarToque); retomarToque = setTimeout(() => pausar("toque", false), 3000); } };
+    addEventListener("pointerup", soltarToque); addEventListener("pointercancel", soltarToque);
+    if ("IntersectionObserver" in window) new IntersectionObserver((e) => { carrosselVisivel = e.some((x) => x.isIntersecting); }, { threshold: 0.4 }).observe(carrossel);
+    else carrosselVisivel = true;
+    setInterval(() => {
+      const n = trilho.children.length;
+      if (!GIRO_ATIVO || giroPausadoPorMim || pausasTemporarias.size || arrasto || !carrosselVisivel || document.hidden || n < 2) return;
+      progressoGiro += 100 / TEMPO_GIRO;
+      if (progressoGiro >= 1) { progressoGiro = 0; irPara(indiceCarrossel >= n - 1 ? 0 : indiceCarrossel + 1); }
+      carrossel.style.setProperty("--p", Math.min(1, progressoGiro).toFixed(3));
+    }, 100);
+    // O preenchimento do indicador acompanha o tempo do livro atual.
+    new MutationObserver(() => carrossel.style.setProperty("--p", "0")).observe($("carrosselPontos"), { attributes: true, subtree: true, attributeFilter: ["aria-current"] });
     const ativarInclinacao = () => {
       if (!ponteiroFino || reduzir) return;
       document.querySelectorAll(".obra-palco").forEach((palcoLivro) => {
@@ -846,7 +895,17 @@
     }
 
     desenharConcursos();
-    desenharObras();
+    /* Na entrada, o carrossel começa por um livro diferente do último que o visitante viu. */
+    const escolherInicio = (lista) => {
+      if (lista.length < 2) return 0;
+      let ultimo = null;
+      try { ultimo = localStorage.getItem("livroInicial"); } catch { /* sem armazenamento: só sorteia */ }
+      const candidatos = lista.map((_, i) => i).filter((i) => lista[i].slug !== ultimo);
+      const i = candidatos[Math.floor(Math.random() * candidatos.length)];
+      try { localStorage.setItem("livroInicial", lista[i].slug); } catch { /* ignora */ }
+      return i;
+    };
+    desenharObras(escolherInicio(filtro ? filtro.itens : []));
     desenharDiferenciais();
     if (produto) { desenharEscolha(); desenharResumo(); }
     observarRevelacao();
