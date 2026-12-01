@@ -548,7 +548,7 @@
       return { sigla: sigla.trim(), orgao: resto.join(" — ").trim() };
     };
     const chave = (t) => E.semAcento(t).replace(/[^a-z0-9]/g, "");
-    const numeroCargo = (p) => { const m = p.cargo.match(/cargo\s*(\d+)/i); return m ? Number(m[1]) : null; };
+    const numeroCargo = (p) => { const m = String(p.cargo || "").match(/cargo\s*(\d+)/i); return m ? Number(m[1]) : null; };
     const especialidade = (p) => p.nome.split(/\s+-\s+/).pop().trim();
     const listaHumana = (v) => (v.length > 1 ? `${v.slice(0, -1).join(", ")} e ${v.at(-1)}` : v.join(""));
     const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;

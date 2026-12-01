@@ -196,7 +196,7 @@ npx wrangler login
 npx wrangler d1 create pub-checkout-db-homolog      # copie o database_id para [env.homologacao] do wrangler.toml
 npx wrangler d1 execute pub-checkout-db-homolog --remote --env homologacao --file=schema.sql
 npx wrangler r2 bucket create pub-checkout-files-homolog
-npx wrangler r2 object put pub-checkout-files-homolog/<chave>.pdf --file=./caminho/arquivo.pdf --remote
+npx wrangler r2 object put pub-checkout-files-homolog/<slug>.pdf --file=./caminho/arquivo.pdf --content-type application/pdf --remote   # raiz do bucket, sem pasta (volumes: <slug>-vol-NN.pdf)
 npm run deploy:homologacao                            # cria o Worker pub-checkout-homolog
 npx wrangler secret put MP_ACCESS_TOKEN   --env homologacao   # token de TESTE
 npx wrangler secret put MP_WEBHOOK_SECRET --env homologacao
@@ -206,7 +206,7 @@ npx wrangler secret put RESEND_API_KEY    --env homologacao
 npx wrangler d1 create accs-checkout-db             # copie o database_id para [env.producao]
 npx wrangler d1 execute accs-checkout-db --remote --env producao --file=schema.sql
 npx wrangler r2 bucket create accs-checkout-files
-npx wrangler r2 object put accs-checkout-files/<chave>.pdf --file=./caminho/arquivo.pdf --remote
+npx wrangler r2 object put accs-checkout-files/<slug>.pdf --file=./caminho/arquivo.pdf --content-type application/pdf --remote   # raiz do bucket, sem pasta (volumes: <slug>-vol-NN.pdf)
 npm run deploy:producao                               # cria o Worker accs-checkout
 npx wrangler secret put MP_ACCESS_TOKEN   --env producao      # token de PRODUÇÃO
 npx wrangler secret put MP_WEBHOOK_SECRET --env producao

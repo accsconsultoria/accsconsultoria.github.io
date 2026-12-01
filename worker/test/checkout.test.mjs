@@ -20,7 +20,7 @@ describe("checkout e entrega — regressão (Mercado Pago Checkout Pro)", () => 
     assert.deepEqual(dados.produtos.map((p) => p.slug), ["livro-teste"]);
     assert.equal(dados.produtos[0].priceCents, 4990);
     assert.match(dados.produtos[0].price, /49,90/);
-    assert.ok(!JSON.stringify(dados).includes("vol1.pdf"), "chave de arquivo vazou no catálogo");
+    assert.ok(!JSON.stringify(dados).includes("vol-01.pdf"), "chave de arquivo vazou no catálogo");
   });
 
   test("checkout usa o preço do servidor e ignora qualquer preço enviado pelo cliente", async () => {
@@ -283,11 +283,34 @@ describe("checkout e entrega — regressão (Mercado Pago Checkout Pro)", () => 
     const { orderId, email } = await novoPedido(ctx);
     await webhook(ctx.mf, pagamento(ctx, orderId).id);
     const token = tokenDoEmail(emailsPara(ctx, email)[0]);
-    await ctx.r2.delete("livro-teste/vol1.pdf");
+    await ctx.r2.delete("livro-teste-vol-01.pdf");
     assert.equal((await req(ctx.mf, `/d/${token}/0`)).status, 503);
     const { downloads } = await ctx.db.prepare("SELECT downloads FROM download_links WHERE order_id = ?").bind(orderId).first();
     assert.equal(downloads, 0);
-    await ctx.r2.put("livro-teste/vol1.pdf", PDF);
+    await ctx.r2.put("livro-teste-vol-01.pdf", PDF);
+  });
+
+  /* PDFs na RAIZ do bucket ("<slug>.pdf" / "<slug>-vol-NN.pdf"), com fallback TEMPORÁRIO para a pasta antiga. */
+  test("raiz do bucket: entrega o PDF da raiz e, só na falta dele, o do caminho antigo com pasta (fallback temporário)", async () => {
+    const { orderId, email } = await novoPedido(ctx);
+    await webhook(ctx.mf, pagamento(ctx, orderId).id);
+    const token = tokenDoEmail(emailsPara(ctx, email)[0]);
+    const corpo = async (r) => new TextDecoder().decode(await r.arrayBuffer());
+    // 1) na raiz: é o que vale
+    assert.equal((await req(ctx.mf, `/d/${token}/0`)).status, 200);
+    // 2) só no caminho antigo: o fallback entrega o mesmo arquivo
+    const ANTIGO = new TextEncoder().encode("%PDF-1.4 caminho-antigo");
+    await ctx.r2.delete("livro-teste-vol-01.pdf");
+    await ctx.r2.put("livro-teste/livro-teste-vol-01.pdf", ANTIGO);
+    const viaAntigo = await req(ctx.mf, `/d/${token}/0`);
+    assert.equal(viaAntigo.status, 200, "fallback para <slug>/<chave>");
+    assert.equal(await corpo(viaAntigo), "%PDF-1.4 caminho-antigo");
+    // 3) nos dois lugares: a raiz tem prioridade (zera o contador: cada link tem limite de downloads)
+    await ctx.db.prepare("UPDATE download_links SET downloads = 0 WHERE order_id = ?").bind(orderId).run();
+    await ctx.r2.put("livro-teste-vol-01.pdf", PDF);
+    const viaRaiz = await req(ctx.mf, `/d/${token}/0`);
+    assert.equal(await corpo(viaRaiz), new TextDecoder().decode(PDF), "a raiz é consultada primeiro");
+    await ctx.r2.delete("livro-teste/livro-teste-vol-01.pdf");
   });
 
   /* ===== Reembolso total e cancelamento ===== */

@@ -1,5 +1,5 @@
 {
-  "_comoCadastrar": "Fonte ÚNICA do catálogo da loja (veja CATALOGO.md). Um objeto por publicação em \"publicacoes\"; a última do arquivo é exibida como o lançamento mais recente. Vitrine: slug (código único: minúsculas, números e hífens), nome (nome comercial), area (categoria: saude, administracao-publica, direito ou outras), descricaoCurta (descrição), capa (assets/capas/nome.jpg, proporção 3:4), previa (previews/nome.pdf, somente prévia autorizada) e os campos editoriais tipo, concurso, cargo, banca, modalidade (ex.: Certo ou Errado), capitulos, questoes, paginas, figuras, areasConhecimento (números; deixe de fora quando não houver), apresentacao (lista de parágrafos), sumarioTitulo, sumario (lista de {titulo, itens}), conteudo (lista de características) e formato. Loja: ativo (true = aparece na vitrine; false = oculto, com os dados preservados), precoCentavos (inteiro, ex.: 8990 = R$ 89,90; null = sem preço) e arquivos (PDFs de entrega no R2 privado: lista de {chave: \"<slug>/<nome>.pdf\", nome, bytes, sha256}). Só é vendido online o produto ativo com preço e ao menos um PDF. Nunca coloque PDFs de venda no repositório. Campos antigos (categoria, descricaoCompleta, destaque, lancamento) são mantidos por compatibilidade. Depois de editar, rode: node tools/catalogo.mjs gerar, node tools/catalogo.mjs verificar e python3 tools/gerar_paginas_produto.py",
+  "_comoCadastrar": "Fonte ÚNICA do catálogo da loja (veja CATALOGO.md). Um objeto por publicação em \"publicacoes\"; a última do arquivo é exibida como o lançamento mais recente. Vitrine: slug (código único: minúsculas, números e hífens), nome (nome comercial), area (categoria: saude, administracao-publica, direito ou outras), descricaoCurta (descrição), capa (assets/capas/nome.jpg, proporção 3:4), previa (previews/nome.pdf, somente prévia autorizada) e os campos editoriais tipo, concurso, cargo, banca, modalidade (ex.: Certo ou Errado), capitulos, questoes, paginas, figuras, areasConhecimento (números; deixe de fora quando não houver), apresentacao (lista de parágrafos), sumarioTitulo, sumario (lista de {titulo, itens}), conteudo (lista de características) e formato. Loja: ativo (true = aparece na vitrine; false = oculto, com os dados preservados), precoCentavos (inteiro, ex.: 8990 = R$ 89,90; null = sem preço) e arquivos (PDFs de entrega no R2 privado: lista de {chave: \"<slug>.pdf\" ou \"<slug>-vol-NN.pdf\" (na raiz do bucket, sem pasta), nome, bytes, sha256}). Só é vendido online o produto ativo com preço e ao menos um PDF. Nunca coloque PDFs de venda no repositório. Campos antigos (categoria, descricaoCompleta, destaque, lancamento) são mantidos por compatibilidade. Depois de editar, rode: node tools/catalogo.mjs gerar, node tools/catalogo.mjs verificar e python3 tools/gerar_paginas_produto.py",
   "publicacoes": [
     {
       "slug": "especialista-ses-fonoaudiologia",
@@ -11,7 +11,7 @@
       "precoCentavos": 29900,
       "arquivos": [
         {
-          "chave": "especialista-ses-fonoaudiologia/especialista-ses-fonoaudiologia.pdf",
+          "chave": "especialista-ses-fonoaudiologia.pdf",
           "nome": "Coleção completa",
           "bytes": 2187687,
           "sha256": "34f485ab4b42502243311b2d0e95e2f38e4134a5004a456547655bbe9aab0310"
@@ -78,14 +78,22 @@
       ]
     },
     {
-      "slug": "farmaceutico-bioquimico",
+      "slug": "especialista-ses-farmaceutico-bioquimico",
+      "slugsAnteriores": [
+        "farmaceutico-bioquimico"
+      ],
       "nome": "Especialista SES - Farmacêutico-Bioquímico",
       "categoria": "livros-digitais",
       "autor": "",
       "formato": "Livro integralmente em formato digital (PDF). Após a confirmação do pagamento, o arquivo é encaminhado pelo atendimento.",
       "ativo": true,
       "precoCentavos": 29900,
-      "arquivos": [],
+      "arquivos": [
+        {
+          "chave": "especialista-ses-farmaceutico-bioquimico.pdf",
+          "nome": "Livro completo"
+        }
+      ],
       "descricaoCurta": "Especialista SES - Farmacêutico-Bioquímico: preparação com 622 itens Certo ou Errado comentados.",
       "descricaoCompleta": "Especialista SES - Farmacêutico-Bioquímico | Cargo 106 – CEBRASPE\n\nUma obra editorial de preparação especializada, desenvolvida para o concurso de Farmacêutico-Bioquímico da Secretaria de Estado de Saúde do Distrito Federal (SES-DF).\n\nSão 427 páginas, organizadas em 7 capítulos, com conteúdo teórico didático, recursos visuais e questões comentadas, abrangendo áreas fundamentais da Farmácia.\n\nA obra combina conteúdo teórico organizado por áreas de conhecimento e 622 itens no formato Certo ou Errado, com gabarito, comentários e explicações para aprofundar a compreensão dos assuntos e auxiliar na preparação para o perfil de cobrança do CEBRASPE.\n\nOs 7 capítulos\n\n1. Fundamentos da Profissão.\n2. Assistência Farmacêutica.\n3. Farmacologia.\n4. Farmacotécnica.\n5. Farmácia Hospitalar.\n6. Vigilância Sanitária e Qualidade.\n7. Revisão e Consolidação.",
       "conteudo": [
@@ -98,7 +106,7 @@
         "Conteúdo organizado para estudo, revisão e consolidação dos conhecimentos"
       ],
       "capa": "assets/capas/farmaceutico-bioquimico-v2.jpg",
-      "previa": "previews/farmaceutico-bioquimico-previa.pdf",
+      "previa": "previews/especialista-ses-farmaceutico-bioquimico-previa.pdf",
       "destaque": false,
       "lancamento": false,
       "area": "saude",
@@ -146,6 +154,128 @@
           "titulo": "Revisão e Consolidação",
           "itens": 61
         }
+      ]
+    },
+    {
+      "slug": "especialista-ses-medico-veterinario",
+      "nome": "Especialista SES - Médico-Veterinário",
+      "ativo": true,
+      "precoCentavos": 29900,
+      "arquivos": [
+        {
+          "chave": "especialista-ses-medico-veterinario.pdf",
+          "nome": "Livro completo"
+        }
+      ],
+      "descricaoCurta": "Medicina Veterinária — questões comentadas para Especialista em Saúde (SES-DF · CEBRASPE). Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-medico-veterinario.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "banca": "CEBRASPE",
+      "modalidade": "Certo ou Errado",
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Médico-Veterinário",
+      "previa": "previews/especialista-ses-medico-veterinario-previa.pdf"
+    },
+    {
+      "slug": "especialista-ses-nutricionista",
+      "nome": "Especialista SES - Nutricionista",
+      "ativo": true,
+      "precoCentavos": 29900,
+      "arquivos": [
+        {
+          "chave": "especialista-ses-nutricionista.pdf",
+          "nome": "Livro completo"
+        }
+      ],
+      "descricaoCurta": "Nutrição — questões comentadas para Especialista em Saúde (SES-DF · CEBRASPE). Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-nutricionista.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "banca": "CEBRASPE",
+      "modalidade": "Certo ou Errado",
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Nutricionista"
+    },
+    {
+      "slug": "especialista-ses-psicologia",
+      "nome": "Especialista SES - Psicologia",
+      "ativo": true,
+      "precoCentavos": 29900,
+      "arquivos": [
+        {
+          "chave": "especialista-ses-psicologia.pdf",
+          "nome": "Livro completo"
+        }
+      ],
+      "descricaoCurta": "Psicologia — questões comentadas para Especialista em Saúde, Cargo 111 (SES-DF · CEBRASPE). Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-psicologia.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "banca": "CEBRASPE",
+      "modalidade": "Certo ou Errado",
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Cargo 111 – Psicologia",
+      "previa": "previews/especialista-ses-psicologia-previa.pdf"
+    },
+    {
+      "slug": "lingua-portuguesa-cebraspe",
+      "nome": "Língua Portuguesa - CEBRASPE",
+      "ativo": true,
+      "precoCentavos": null,
+      "arquivos": [
+        {
+          "chave": "lingua-portuguesa-cebraspe.pdf",
+          "nome": "Livro completo"
+        }
+      ],
+      "descricaoCurta": "Língua Portuguesa — questões comentadas para concursos públicos (CEBRASPE). Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/lingua-portuguesa-cebraspe.jpg",
+      "area": "outras",
+      "tipo": "Questões comentadas",
+      "banca": "CEBRASPE",
+      "modalidade": "Certo ou Errado",
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ]
+    },
+    {
+      "slug": "lodf-lc-840-2011",
+      "nome": "LODF e LC 840/2011",
+      "ativo": true,
+      "precoCentavos": 9900,
+      "arquivos": [
+        {
+          "chave": "lodf-lc-840-2011.pdf",
+          "nome": "Livro completo"
+        }
+      ],
+      "descricaoCurta": "Legislação do Distrito Federal: LODF e LC 840/2011 — questões comentadas para concursos. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/lodf-lc-840-2011.jpg",
+      "area": "direito",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
       ]
     }
   ]

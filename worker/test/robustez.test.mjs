@@ -1172,7 +1172,7 @@ describe("F5 — data.id do webhook no corpo quando a URL não o traz", () => {
 });
 
 describe("F8 — cliques repetidos reaproveitam o pedido aberto", () => {
-  const DOIS = JSON.stringify([...CATALOGO, { slug: "livro-dois", title: "Livro Dois", priceCents: 2990, files: [{ key: "livro-dois/v1.pdf", name: "V1" }] }]);
+  const DOIS = JSON.stringify([...CATALOGO, { slug: "livro-dois", title: "Livro Dois", priceCents: 2990, files: [{ key: "livro-dois.pdf", name: "V1" }] }]);
   const contar = async (ctx) => (await ctx.db.prepare("SELECT COUNT(*) AS n FROM orders").first()).n;
   const comprar = (ctx, email, slug = "livro-teste") => postJson(ctx.mf, "/api/checkout", { slug, email });
 

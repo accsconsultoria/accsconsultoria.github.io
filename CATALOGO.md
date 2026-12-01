@@ -22,7 +22,7 @@ Como os dois saem da mesma fonte, o preço exibido é sempre o preço cobrado. O
 | Preço em reais | `precoCentavos` | **Inteiro em centavos** (`8990` = R$ 89,90), entre 100 e 1.000.000. `null` = sem preço. |
 | Capa | `capa` | `assets/capas/<nome>.jpg` (ou .png/.webp), proporção 3:4. O arquivo precisa existir. |
 | Categoria | `area` | `saude`, `administracao-publica`, `direito` ou `outras`. |
-| PDF e identificador no R2 | `arquivos` | Lista de `{ "chave": "<slug>/<nome>.pdf", "nome": "Volume 01", "bytes": 123, "sha256": "…" }`. A chave começa obrigatoriamente pela pasta do produto. |
+| PDF e identificador no R2 | `arquivos` | Lista de `{ "chave": "<slug>.pdf", "nome": "Coleção completa", "bytes": 123, "sha256": "…" }`. O PDF fica **solto na raiz do bucket**, sem pasta: `<slug>.pdf` ou, em volumes, `<slug>-vol-NN.pdf` (ex.: `<slug>-vol-01.pdf`). |
 | Situação | `ativo` | `true` = aparece na vitrine; `false` = oculto da vitrine e da venda, **com todos os dados preservados**. |
 
 **Venda online** só acontece para produto **ativo + com preço + com ao menos um PDF**. Produto ativo sem preço ou sem PDF aparece na vitrine e é vendido pelo WhatsApp, como antes.

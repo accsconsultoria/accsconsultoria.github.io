@@ -60,6 +60,7 @@
     return {
       ordem,
       slug: texto(item.slug),
+      slugsAnteriores: lista(item.slugsAnteriores),
       nome: texto(item.nome),
       area: areaValida(texto(item.area)),
       tipo: texto(item.tipo),
@@ -137,7 +138,7 @@
       : `<div class="sem-capa" role="img" aria-label="Capa não cadastrada">Capa em preparação</div>`;
 
   /* No cartão: concurso na forma curta (antes do travessão) e descrição sem repetir o título */
-  const concursoCurto = (p) => p.concurso.split(" — ")[0];
+  const concursoCurto = (p) => String(p.concurso || "").split(" — ")[0];
   const descricaoCartao = (p) => {
     const prefixo = `${p.nome}:`;
     if (!p.descricaoCurta.startsWith(prefixo)) return p.descricaoCurta;
