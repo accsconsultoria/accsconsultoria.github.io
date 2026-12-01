@@ -48,11 +48,18 @@ describe("Catálogo único — fonte e derivados", () => {
 
   test("nenhum preço ou PDF foi inventado: preços informados pelo proprietário e PDFs na raiz do bucket", () => {
     const fonte = lerFonte().publicacoes;
-    // Informado pelo proprietário: livros de profissão R$ 299,00; LODF (e SUS) R$ 99,00; Língua Portuguesa ainda sem preço.
+    // Informado pelo proprietário: teoria de profissão R$ 299,00; LODF, SUS, Língua Portuguesa e Raciocínio Lógico R$ 99,00.
     const PRECOS = {
       "especialista-ses-fonoaudiologia": 29900, "especialista-ses-farmaceutico-bioquimico": 29900,
       "especialista-ses-medico-veterinario": 29900, "especialista-ses-nutricionista": 29900,
-      "especialista-ses-psicologia": 29900, "lodf-lc-840-2011": 9900, "lingua-portuguesa-cebraspe": null
+      "especialista-ses-psicologia": 29900, "especialista-ses-assistente-social": 29900,
+      "lingua-portuguesa-cebraspe": 9900, "raciocinio-logico-matematico": 9900,
+      "lodf-lc-840-2011": 9900, "sus-para-concursos": 9900,
+      // Livros de questões: R$ 199,00; Língua Portuguesa e Raciocínio Lógico: R$ 99,00 (informado pelo proprietário).
+      "especialista-ses-fonoaudiologia-questoes": 19900, "especialista-ses-farmaceutico-bioquimico-questoes": 19900,
+      "especialista-ses-medico-veterinario-questoes": 19900, "especialista-ses-nutricionista-questoes": 19900,
+      "especialista-ses-psicologia-questoes": 19900, "lingua-portuguesa-cebraspe-questoes": 9900,
+      "raciocinio-logico-matematico-questoes": 9900, "lodf-lc-840-2011-questoes": 19900, "sus-para-concursos-questoes": 19900
     };
     assert.deepEqual(Object.fromEntries(fonte.map((p) => [p.slug, p.precoCentavos])), PRECOS);
     const fono = fonte.find((p) => p.slug === "especialista-ses-fonoaudiologia");

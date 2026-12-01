@@ -142,13 +142,151 @@
     },
     {
       "slug": "especialista-ses-medico-veterinario",
-      "nome": "Especialista SES - Questões de Medicina Veterinária",
-      "descricaoCurta": "Medicina Veterinária — questões comentadas para Especialista em Saúde (SES-DF · CEBRASPE). Só questões, com gabarito e comentário em cada item.",
+      "nome": "Especialista SES - Médico-Veterinário",
+      "descricaoCurta": "Medicina Veterinária em Saúde Pública: conteúdo teórico e questões comentadas para o cargo de Médico-Veterinário (SES-DF · CEBRASPE).",
       "capa": "assets/capas/especialista-ses-medico-veterinario.jpg",
       "area": "saude",
-      "tipo": "Questões comentadas",
       "banca": "CEBRASPE",
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Médico-Veterinário",
+      "tipo": "Livro",
+      "paginas": 453,
+      "previa": "previews/especialista-ses-medico-veterinario-previa.pdf",
+      "preco": "R$ 299,00"
+    },
+    {
+      "slug": "especialista-ses-nutricionista",
+      "nome": "Especialista SES - Nutricionista",
+      "descricaoCurta": "Nutrição para Concursos: livro didático para o cargo de Nutricionista (SES-DF · CEBRASPE).",
+      "capa": "assets/capas/especialista-ses-nutricionista.jpg",
+      "area": "saude",
+      "banca": "CEBRASPE",
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Nutricionista",
+      "tipo": "Livro",
+      "paginas": 218,
+      "previa": "previews/especialista-ses-nutricionista-previa.pdf",
+      "preco": "R$ 299,00"
+    },
+    {
+      "slug": "especialista-ses-psicologia",
+      "nome": "Especialista SES - Psicologia",
+      "descricaoCurta": "Psicologia: clínica, hospital e saúde mental no SUS, para o Cargo 111 (SES-DF · CEBRASPE).",
+      "capa": "assets/capas/especialista-ses-psicologia.jpg",
+      "area": "saude",
+      "banca": "CEBRASPE",
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Cargo 111 – Psicologia",
+      "tipo": "Livro",
+      "paginas": 373,
+      "previa": "previews/especialista-ses-psicologia-previa.pdf",
+      "preco": "R$ 299,00"
+    },
+    {
+      "slug": "especialista-ses-assistente-social",
+      "nome": "Especialista SES - Assistente Social",
+      "descricaoCurta": "Serviço Social: fundamentos, políticas sociais e prática, para o Cargo 102 (SES-DF · CEBRASPE).",
+      "capa": "assets/capas/especialista-ses-assistente-social.jpg",
+      "area": "saude",
+      "tipo": "Livro",
+      "paginas": 54,
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Cargo 102 – Assistente Social",
+      "banca": "CEBRASPE",
+      "preco": "R$ 299,00"
+    },
+    {
+      "slug": "lingua-portuguesa-cebraspe",
+      "nome": "CEBRASPE - Língua Portuguesa",
+      "descricaoCurta": "Língua Portuguesa: teoria aplicada e itens comentados — texto, gramática e reescrita (CEBRASPE).",
+      "capa": "assets/capas/lingua-portuguesa-cebraspe.jpg",
+      "area": "outras",
+      "banca": "CEBRASPE",
+      "tipo": "Livro",
+      "paginas": 185,
+      "previa": "previews/lingua-portuguesa-cebraspe-previa.pdf",
+      "preco": "R$ 99,00"
+    },
+    {
+      "slug": "raciocinio-logico-matematico",
+      "nome": "Concursos - Raciocínio Lógico e Matemático",
+      "descricaoCurta": "Raciocínio Lógico e Matemático: teoria passo a passo e questões comentadas para concursos públicos.",
+      "capa": "assets/capas/raciocinio-logico-matematico.jpg",
+      "area": "outras",
+      "tipo": "Livro",
+      "paginas": 189,
+      "previa": "previews/raciocinio-logico-matematico-previa.pdf",
+      "preco": "R$ 99,00"
+    },
+    {
+      "slug": "lodf-lc-840-2011",
+      "nome": "Legislação do DF - LODF e LC 840/2011",
+      "descricaoCurta": "Lei Orgânica do DF e LC 840/2011: teoria comentada e questões reais de concursos.",
+      "capa": "assets/capas/lodf-lc-840-2011.jpg",
+      "area": "direito",
+      "tipo": "Livro",
+      "paginas": 398,
+      "previa": "previews/lodf-lc-840-2011-previa.pdf",
+      "preco": "R$ 99,00"
+    },
+    {
+      "slug": "sus-para-concursos",
+      "nome": "Saúde Pública - Sistema Único de Saúde",
+      "descricaoCurta": "Sistema Único de Saúde: livro didático para concursos públicos.",
+      "capa": "assets/capas/sus-para-concursos.jpg",
+      "area": "saude",
+      "tipo": "Livro",
+      "paginas": 248,
+      "previa": "previews/sus-para-concursos-previa.pdf",
+      "preco": "R$ 99,00"
+    },
+    {
+      "slug": "especialista-ses-fonoaudiologia-questoes",
+      "nome": "Especialista SES - Questões de Fonoaudiologia",
+      "descricaoCurta": "Fonoaudiologia, Cargo 110 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-fonoaudiologia-questoes.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
+      "paginas": 159,
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Cargo 110 – Fonoaudiólogo",
+      "banca": "CEBRASPE",
+      "preco": "R$ 199,00"
+    },
+    {
+      "slug": "especialista-ses-farmaceutico-bioquimico-questoes",
+      "nome": "Especialista SES - Questões de Farmacêutico-Bioquímico",
+      "descricaoCurta": "Farmacêutico-Bioquímico, Cargo 106 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-farmaceutico-bioquimico-questoes.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 206,
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Cargo 106 – Farmacêutico-Bioquímico",
+      "banca": "CEBRASPE",
+      "preco": "R$ 199,00"
+    },
+    {
+      "slug": "especialista-ses-medico-veterinario-questoes",
+      "nome": "Especialista SES - Questões de Medicina Veterinária",
+      "descricaoCurta": "Medicina Veterinária para Médico-Veterinário (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-medico-veterinario-questoes.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 173,
       "conteudo": [
         "Só questões",
         "Gabarito e comentário em cada item",
@@ -156,18 +294,19 @@
       ],
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Médico-Veterinário",
-      "previa": "previews/especialista-ses-medico-veterinario-previa.pdf",
-      "preco": "R$ 299,00"
+      "banca": "CEBRASPE",
+      "previa": "previews/especialista-ses-medico-veterinario-questoes-previa.pdf",
+      "preco": "R$ 199,00"
     },
     {
-      "slug": "especialista-ses-nutricionista",
+      "slug": "especialista-ses-nutricionista-questoes",
       "nome": "Especialista SES - Questões de Nutrição",
-      "descricaoCurta": "Nutrição — questões comentadas para Especialista em Saúde (SES-DF · CEBRASPE). Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/especialista-ses-nutricionista.jpg",
+      "descricaoCurta": "Nutrição para Nutricionista (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-nutricionista-questoes.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
-      "banca": "CEBRASPE",
       "modalidade": "Certo ou Errado",
+      "paginas": 86,
       "conteudo": [
         "Só questões",
         "Gabarito e comentário em cada item",
@@ -175,18 +314,19 @@
       ],
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Nutricionista",
-      "previa": "previews/especialista-ses-nutricionista-previa.pdf",
-      "preco": "R$ 299,00"
+      "banca": "CEBRASPE",
+      "previa": "previews/especialista-ses-nutricionista-questoes-previa.pdf",
+      "preco": "R$ 199,00"
     },
     {
-      "slug": "especialista-ses-psicologia",
+      "slug": "especialista-ses-psicologia-questoes",
       "nome": "Especialista SES - Questões de Psicologia",
-      "descricaoCurta": "Psicologia — questões comentadas para Especialista em Saúde, Cargo 111 (SES-DF · CEBRASPE). Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/especialista-ses-psicologia.jpg",
+      "descricaoCurta": "Psicologia, Cargo 111 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-psicologia-questoes.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
-      "banca": "CEBRASPE",
       "modalidade": "Certo ou Errado",
+      "paginas": 116,
       "conteudo": [
         "Só questões",
         "Gabarito e comentário em cada item",
@@ -194,41 +334,76 @@
       ],
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Cargo 111 – Psicologia",
-      "previa": "previews/especialista-ses-psicologia-previa.pdf",
-      "preco": "R$ 299,00"
+      "banca": "CEBRASPE",
+      "previa": "previews/especialista-ses-psicologia-questoes-previa.pdf",
+      "preco": "R$ 199,00"
     },
     {
-      "slug": "lingua-portuguesa-cebraspe",
+      "slug": "lingua-portuguesa-cebraspe-questoes",
       "nome": "CEBRASPE - Questões de Língua Portuguesa",
-      "descricaoCurta": "Língua Portuguesa — questões comentadas para concursos públicos (CEBRASPE). Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/lingua-portuguesa-cebraspe.jpg",
+      "descricaoCurta": "Língua Portuguesa para concursos (CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/lingua-portuguesa-cebraspe-questoes.jpg",
       "area": "outras",
       "tipo": "Questões comentadas",
-      "banca": "CEBRASPE",
       "modalidade": "Certo ou Errado",
+      "paginas": 79,
       "conteudo": [
         "Só questões",
         "Gabarito e comentário em cada item",
         "Treinamento intensivo"
       ],
-      "previa": "previews/lingua-portuguesa-cebraspe-previa.pdf",
-      "preco": ""
+      "banca": "CEBRASPE",
+      "previa": "previews/lingua-portuguesa-cebraspe-questoes-previa.pdf",
+      "preco": "R$ 99,00"
     },
     {
-      "slug": "lodf-lc-840-2011",
+      "slug": "raciocinio-logico-matematico-questoes",
+      "nome": "Concursos - Questões de Raciocínio Lógico e Matemático",
+      "descricaoCurta": "Raciocínio Lógico e Matemático para concursos públicos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/raciocinio-logico-matematico-questoes.jpg",
+      "area": "outras",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 99,
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "preco": "R$ 99,00"
+    },
+    {
+      "slug": "lodf-lc-840-2011-questoes",
       "nome": "Legislação do DF - Questões de LODF e LC 840/2011",
-      "descricaoCurta": "Legislação do Distrito Federal: LODF e LC 840/2011 — questões comentadas para concursos. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/lodf-lc-840-2011.jpg",
+      "descricaoCurta": "LODF e LC 840/2011 para concursos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/lodf-lc-840-2011-questoes.jpg",
       "area": "direito",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
+      "paginas": 270,
       "conteudo": [
         "Só questões",
         "Gabarito e comentário em cada item",
         "Treinamento intensivo"
       ],
-      "previa": "previews/lodf-lc-840-2011-previa.pdf",
-      "preco": "R$ 99,00"
+      "preco": "R$ 199,00"
+    },
+    {
+      "slug": "sus-para-concursos-questoes",
+      "nome": "Saúde Pública - Questões do Sistema Único de Saúde",
+      "descricaoCurta": "Sistema Único de Saúde para concursos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/sus-para-concursos-questoes.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 136,
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "previa": "previews/sus-para-concursos-questoes-previa.pdf",
+      "preco": "R$ 199,00"
     }
   ]
 }
