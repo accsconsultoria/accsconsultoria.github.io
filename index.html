@@ -256,6 +256,34 @@
     .agregador-titulo{margin:0;color:var(--aqua)}
     .agregador-dica{margin-top:.5rem;color:var(--muted)}
     .agregador .concursos-palco{margin-top:clamp(28px,5vh,56px)}
+    /* "Encontre seu material de estudo": três opções (1 concurso + 2 coleções), cada uma com identidade própria. */
+    .agregador-chamada{margin-top:.9rem;font-family:var(--display);font-size:clamp(2rem,4.6vw,3.8rem);font-weight:800;letter-spacing:-.035em;line-height:.98;text-transform:uppercase;max-width:16ch}
+    .agregador .agregador-dica{font-size:clamp(1.02rem,1.3vw,1.2rem);color:#C4C4CC;max-width:48ch;margin-top:1rem}
+    .palco-colecoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;min-height:0;gap:clamp(16px,2vw,28px)}
+    .palco-colecoes .objeto.colecao{width:auto;display:flex;flex-direction:column;min-height:330px;padding:30px 30px 24px;--acento:var(--aqua)}
+    .colecao-topo{display:flex;justify-content:space-between;align-items:baseline}
+    .palco-colecoes .colecao .mono{color:var(--acento);letter-spacing:.18em;text-transform:uppercase;font-size:.72rem}
+    .colecao-num{font-family:var(--display);font-weight:800;font-size:1.6rem;letter-spacing:-.04em;color:var(--acento);opacity:.55}
+    .palco-colecoes .colecao strong{font-size:clamp(2rem,3.2vw,2.9rem);margin:auto 0 12px;padding-top:28px}
+    .colecao-texto{display:block;color:#D4D4D8;font-size:1rem;line-height:1.5;max-width:30ch}
+    .palco-colecoes .colecao .objeto-rodape{margin-top:26px}
+    .palco-colecoes .colecao .objeto-rodape b{color:var(--acento)}
+    .colecao::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;border-radius:28px 28px 0 0;background:var(--acento);opacity:.85}
+    /* Identidades: SES-DF (concurso, ciano e órgão); Teoria e Questões (lavanda, dois blocos); Questões (lilás, item C/E). */
+    .palco-colecoes .colecao.colecao-sesdf{--acento:#A5F3FC;background:linear-gradient(165deg,rgba(6,182,212,.14),rgba(5,5,5,.6) 55%)}
+    .palco-colecoes .colecao.colecao-teoria{--acento:#C7D2FE;background:linear-gradient(165deg,rgba(99,102,241,.16),rgba(5,5,5,.6) 55%)}
+    .palco-colecoes .colecao.colecao-questoes{--acento:#E9B8FF;background:linear-gradient(165deg,rgba(168,85,247,.16),rgba(5,5,5,.6) 55%)}
+    .palco-colecoes .colecao[aria-pressed="true"]{border-color:var(--acento);box-shadow:0 0 0 1px var(--acento) inset,0 40px 90px -40px var(--acento)}
+    .colecoes-nota{margin-top:18px;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+    .colecoes-todos{background:none;border:0;padding:0;color:var(--texto);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+    .colecoes-todos:hover{color:var(--aqua)}
+    @media (max-width:900px){.palco-colecoes{grid-template-columns:minmax(0,1fr)}.palco-colecoes .objeto.colecao{min-height:0}}
+    .palco-colecoes .objeto.colecao{animation:none;transform:none}
+    .palco-colecoes .colecao.colecao-mapas{--acento:#FDE68A;background:repeating-linear-gradient(135deg,rgba(253,230,138,.05) 0 2px,transparent 2px 14px),rgba(5,5,5,.6);border-style:dashed;cursor:default}
+    .palco-colecoes .colecao.colecao-mapas:hover{border-color:var(--linha-forte)}
+    .colecao-breve{display:inline-block;padding:4px 10px;border:1px solid var(--acento);border-radius:99px;color:var(--acento);font-size:.78rem;font-weight:600;letter-spacing:.04em}
+    .tela-pequena .palco-colecoes{grid-template-columns:minmax(0,1fr)}
+    .tela-pequena .palco-colecoes .objeto.colecao{min-height:0;width:auto}
     .extra-catalogo{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:center;margin-top:clamp(70px,12vh,120px);color:var(--muted)}
     .extra-catalogo a{text-underline-offset:5px}
 
@@ -491,9 +519,11 @@
       </div>
 
       <div class="agregador" data-estado="1">
-        <p class="mono agregador-titulo">Concursos disponíveis</p>
-        <p class="agregador-dica">Toque em um concurso para trocar a coleção acima.</p>
-        <div class="concursos-palco" id="palcoConcursos" role="group" aria-label="Concursos e áreas disponíveis"></div>
+        <p class="mono agregador-titulo">Concursos e coleções</p>
+        <h3 class="agregador-chamada">Encontre seu material de estudo.</h3>
+        <p class="agregador-dica">Explore as coleções e encontre a preparação adequada ao seu objetivo.</p>
+        <div class="concursos-palco palco-colecoes" id="palcoConcursos" role="group" aria-label="Concurso e coleções disponíveis"></div>
+        <p class="colecoes-nota">Um mesmo livro pode aparecer em mais de uma opção. <button type="button" class="colecoes-todos" id="verTodos">Ver todos os livros</button></p>
         <p class="extra-catalogo">
           <a href="biblioteca/">Ver a biblioteca em 3D</a>
           <a href="catalogo/#/catalogo">Lista completa por concurso</a>
@@ -618,6 +648,22 @@
     // Seleção inicial: todos os livros. Concursos e áreas continuam filtrando a coleção.
     const todos = { tipo: "todos", chave: "todos", rotulo: "Todos os livros", orgao: "", itens: [...PUBS].sort(ordenar), bancas: [...new Set(PUBS.map((p) => p.banca).filter(Boolean))] };
     let filtro = PUBS.length ? todos : null;
+    // Três opções comerciais. SES-DF é filtro de CONCURSO; as outras duas são filtros de TIPO DE MATERIAL
+    // (livros de questões têm tipo "Questões comentadas"; os demais trazem teoria e itens comentados).
+    // As opções não são exclusivas: um livro do SES-DF também está em uma das coleções.
+    const ehQuestoes = (p) => /^questões/i.test(p.tipo || "");
+    const sesdf = concursos.find((g) => g.chave === "sesdf");
+    const colecoes = [
+      sesdf && { ...sesdf, tipo: "concurso", chave: "sesdf", estilo: "sesdf", rotulo: "SES-DF", marca: "Concurso",
+        texto: "Materiais direcionados ao concurso da Secretaria de Estado de Saúde do Distrito Federal." },
+      { tipo: "colecao", chave: "teoria-questoes", estilo: "teoria", rotulo: "Teoria e Questões", marca: "Coleção",
+        texto: "Livros que integram conteúdo teórico e exercícios comentados.", itens: PUBS.filter((p) => !ehQuestoes(p)).sort(ordenar) },
+      { tipo: "colecao", chave: "questoes", estilo: "questoes", rotulo: "Questões", marca: "Coleção",
+        texto: "Livros dedicados à prática, com gabaritos e comentários explicativos.", itens: PUBS.filter(ehQuestoes).sort(ordenar) }
+    ].filter((g) => g && g.itens.length);
+    // Mapas mentais: ainda sem livros no catálogo. Aparece como "Em breve", sem número e sem filtro.
+    const mapasMentais = { tipo: "breve", chave: "mapas-mentais", estilo: "mapas", rotulo: "Mapas mentais", marca: "Coleção",
+      texto: "Mapas mentais para revisar os conteúdos de forma visual.", itens: [] };
 
     /* Fatos do hero, calculados do catálogo */
     if (PUBS.length) {
@@ -638,22 +684,36 @@
         return;
       }
       const cartao = (g, i) => `
-        <button type="button" class="objeto ${g.tipo === "area" ? "objeto-menor" : ""} ${Math.max(...g.rotulo.split(/\s+/).map((w) => w.length)) > 9 ? "objeto-longo" : ""}" data-tipo="${g.tipo}" data-chave="${E.esc(g.chave)}"
+        <button type="button" class="objeto colecao colecao-${g.estilo}" data-tipo="${g.tipo}" data-chave="${E.esc(g.chave)}"
           aria-pressed="${filtro === g}" style="--atraso:${-i * 1.7}s">
-          <span class="mono">${g.tipo === "area" ? "Área" : g.tipo === "todos" ? "Coleção" : "Concurso"}</span>
+          <span class="colecao-topo"><span class="mono">${E.esc(g.marca)}</span><span class="colecao-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span></span>
           <strong>${E.esc(g.rotulo)}</strong>
-          ${g.orgao ? `<span class="orgao">${E.esc(g.orgao)}</span>` : ""}
-          <span class="objeto-rodape"><span>${g.bancas && g.bancas.length ? `Banca <b>${E.esc(listaHumana(g.bancas))}</b>` : "Todas as seleções"}</span><b>${plural(g.itens.length, "livro", "livros")}</b></span>
+          <span class="colecao-texto">${E.esc(g.texto)}</span>
+          <span class="objeto-rodape"><span>${g.tipo === "concurso" ? "Filtrar por concurso" : "Filtrar por tipo de material"}</span><b>${plural(g.itens.length, "livro", "livros")}</b></span>
         </button>`;
-      palco.innerHTML = [todos, ...concursos, ...areas].map(cartao).join("");
+      const breve = (g, i) => `
+        <div class="objeto colecao colecao-${g.estilo}" role="note" aria-label="${E.esc(g.rotulo)}: em breve">
+          <span class="colecao-topo"><span class="mono">${E.esc(g.marca)}</span><span class="colecao-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span></span>
+          <strong>${E.esc(g.rotulo)}</strong>
+          <span class="colecao-texto">${E.esc(g.texto)}</span>
+          <span class="objeto-rodape"><span>Novidade no catálogo</span><span class="colecao-breve">Em breve</span></span>
+        </div>`;
+      palco.innerHTML = colecoes.map(cartao).join("") + breve(mapasMentais, colecoes.length);
     };
     palco.addEventListener("click", (e) => {
       const b = e.target.closest(".objeto");
       if (!b) return;
-      const g = b.dataset.tipo === "todos" ? todos : (b.dataset.tipo === "area" ? areas : concursos).find((x) => x.chave === b.dataset.chave);
+      const g = colecoes.find((x) => x.chave === b.dataset.chave);
       if (!g) return;
       filtro = g;
       palco.querySelectorAll(".objeto").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      desenharObras();
+      rolarPara("livros");
+    });
+    // "Ver todos os livros": volta à coleção completa, para nenhum livro ficar fora de alcance.
+    $("verTodos").addEventListener("click", () => {
+      filtro = todos;
+      palco.querySelectorAll(".objeto").forEach((o) => o.setAttribute("aria-pressed", "false"));
       desenharObras();
       rolarPara("livros");
     });
@@ -705,7 +765,7 @@
     };
     const desenharObras = (inicio = 0) => {
       const lista = filtro ? filtro.itens : [];
-      $("filtroAtual").innerHTML = filtro ? `${filtro.tipo === "area" ? "Área " : filtro.tipo === "todos" ? "" : "Concurso "}<b>${E.esc(filtro.rotulo)}</b> · ${plural(lista.length, "livro", "livros")}` : "";
+      $("filtroAtual").innerHTML = filtro ? `${filtro.tipo === "area" ? "Área " : filtro.tipo === "colecao" ? "Coleção " : filtro.tipo === "todos" ? "" : "Concurso "}<b>${E.esc(filtro.rotulo)}</b> · ${plural(lista.length, "livro", "livros")}` : "";
       trilho.innerHTML = lista.map((p, i) => obraHTML(p, i, lista.length, inicio)).join("");
       trilho.scrollTo({ left: inicio * larguraSlide(), behavior: "instant" });
       $("carrosselPontos").innerHTML = lista.map((p, i) => `<button type="button" data-i="${i}" aria-label="Ver ${E.esc(especialidade(p))} (${i + 1} de ${lista.length})"></button>`).join("");
