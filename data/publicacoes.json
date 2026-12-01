@@ -13,8 +13,8 @@
         {
           "chave": "especialista-ses-fonoaudiologia.pdf",
           "nome": "Coleção completa",
-          "bytes": 2187687,
-          "sha256": "34f485ab4b42502243311b2d0e95e2f38e4134a5004a456547655bbe9aab0310"
+          "bytes": 2208884,
+          "sha256": "1736bd0bec0cba8c881385772215d7e3e5becfeef521f0d1a6030d3a331eb413"
         }
       ],
       "descricaoCurta": "Especialista SES - Fonoaudiologia: coleção de 7 capítulos com 379 itens Certo ou Errado comentados.",
@@ -91,7 +91,9 @@
       "arquivos": [
         {
           "chave": "especialista-ses-farmaceutico-bioquimico.pdf",
-          "nome": "Livro completo"
+          "nome": "Livro completo",
+          "bytes": 2826072,
+          "sha256": "62ba0881e447fb0378331ff7ce5600364b33b7c94bcd560270cb6e28f32ffea1"
         }
       ],
       "descricaoCurta": "Especialista SES - Farmacêutico-Bioquímico: preparação com 622 itens Certo ou Errado comentados.",
@@ -164,7 +166,9 @@
       "arquivos": [
         {
           "chave": "especialista-ses-medico-veterinario.pdf",
-          "nome": "Livro completo"
+          "nome": "Livro completo",
+          "bytes": 2614012,
+          "sha256": "30ce172696b8e9834a6fc0fe20500bf1aae1b177cb128501f5c3351fc74288c2"
         }
       ],
       "descricaoCurta": "Medicina Veterinária — questões comentadas para Especialista em Saúde (SES-DF · CEBRASPE). Só questões, com gabarito e comentário em cada item.",
@@ -190,7 +194,9 @@
       "arquivos": [
         {
           "chave": "especialista-ses-nutricionista.pdf",
-          "nome": "Livro completo"
+          "nome": "Livro completo",
+          "bytes": 1412394,
+          "sha256": "789c6259e6282ddaf84d40cb014ee79615fa626bf9b629e3168263cfac8f0571"
         }
       ],
       "descricaoCurta": "Nutrição — questões comentadas para Especialista em Saúde (SES-DF · CEBRASPE). Só questões, com gabarito e comentário em cada item.",
@@ -215,7 +221,9 @@
       "arquivos": [
         {
           "chave": "especialista-ses-psicologia.pdf",
-          "nome": "Livro completo"
+          "nome": "Livro completo",
+          "bytes": 2439509,
+          "sha256": "58dfa274604f0f4c565ad43ea90c3683f1b54682325c6b089f3b4bea1ebdfad9"
         }
       ],
       "descricaoCurta": "Psicologia — questões comentadas para Especialista em Saúde, Cargo 111 (SES-DF · CEBRASPE). Só questões, com gabarito e comentário em cada item.",
@@ -241,7 +249,9 @@
       "arquivos": [
         {
           "chave": "lingua-portuguesa-cebraspe.pdf",
-          "nome": "Livro completo"
+          "nome": "Livro completo",
+          "bytes": 1016577,
+          "sha256": "a1670af8f43ea734ef01211ff1806b851fcd2640b6d4549d053ccb9b2aa89187"
         }
       ],
       "descricaoCurta": "Língua Portuguesa — questões comentadas para concursos públicos (CEBRASPE). Só questões, com gabarito e comentário em cada item.",
@@ -264,7 +274,9 @@
       "arquivos": [
         {
           "chave": "lodf-lc-840-2011.pdf",
-          "nome": "Livro completo"
+          "nome": "Livro completo",
+          "bytes": 2230191,
+          "sha256": "010faf96a7a19021a7f58d3654196211e455d04b66126767306c9a7b30dbbefe"
         }
       ],
       "descricaoCurta": "Legislação do Distrito Federal: LODF e LC 840/2011 — questões comentadas para concursos. Só questões, com gabarito e comentário em cada item.",
