@@ -1,67 +1,139 @@
-"""Gera uma página estática por publicação, com metadados Open Graph próprios.
+"""Gera o endereço próprio de cada publicação e de cada prévia, com metadados Open Graph próprios.
 
-Robôs de compartilhamento (WhatsApp, Facebook, Telegram etc.) não executam
-JavaScript e não enxergam o trecho após o '#'. Por isso cada produto ganha
-uma página em produtos/<slug>/index.html, que traz nome, descrição e capa
-do produto e redireciona as pessoas para a vitrine.
+Robôs de compartilhamento (WhatsApp, Facebook, Telegram etc.) não executam JavaScript e não
+enxergam o trecho após o '#'. Um link "catalogo/#/produto/<slug>" apareceria sempre como
+"Catálogo". Por isso cada publicação tem um endereço real:
+
+  produtos/<slug>/          página da publicação
+  produtos/<slug>/previa/   prévia da publicação (só quando há prévia autorizada)
+
+Cada uma é uma cópia do catálogo (catalogo/index.html) com <base href> apontando para
+catalogo/, título, descrição e capa da própria publicação no <head> e a rota inicial já
+definida. O visitante continua nesse endereço, então o link copiado da barra do navegador
+mostra, ao ser compartilhado, o nome e a capa do conteúdo aberto.
+
+Endereços anteriores (campo "slugsAnteriores") viram redirecionamentos para o endereço atual.
 
 Uso: python3 tools/gerar_paginas_produto.py   (rodar após node tools/catalogo.mjs gerar)
 
 Lê o catálogo único (data/publicacoes.json) e gera a página de TODOS os produtos, ativos ou
-inativos, usando só campos públicos (slug, nome, descricaoCurta, capa). Assim um link já
-compartilhado continua funcionando mesmo com o produto desativado.
+inativos, usando só campos públicos (slug, nome, descricaoCurta, capa, previa) e o preço já
+formatado da vitrine (data/vitrine.json). Assim um link já compartilhado continua funcionando
+mesmo com o produto desativado.
 """
 import html
 import json
 import pathlib
+import re
 import shutil
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://accsconsultoria.github.io"  # endereço técnico do GitHub Pages (não exibido ao visitante)
 DADOS = json.loads((RAIZ / "data/publicacoes.json").read_text(encoding="utf-8"))["publicacoes"]
+PRECOS = {p["slug"]: p.get("preco", "") for p in json.loads((RAIZ / "data/vitrine.json").read_text(encoding="utf-8"))["publicacoes"]}
+MODELO = (RAIZ / "catalogo/index.html").read_text(encoding="utf-8")
 SAIDA = RAIZ / "produtos"
+
+# Metadados do catálogo que são substituídos pelos da publicação.
+REMOVER = re.compile(
+    r'\n\s*(?:<title>.*?</title>|<meta name="description"[^>]*>|<link rel="canonical"[^>]*>|<meta property="og:[^>]*>)'
+)
+
+
+def esc(texto):
+    return html.escape(texto, quote=True)
+
+
+def cabecalho(p, previa):
+    nome = p["nome"]
+    preco = PRECOS.get(p["slug"], "")
+    if previa:
+        titulo = f"Prévia — {nome}"
+        descricao = f"Folheie as primeiras páginas de {nome} antes de comprar."
+    else:
+        titulo = nome
+        descricao = p.get("descricaoCurta") or "Publicação digital para concursos públicos."
+    if preco:
+        descricao = f"{descricao} {preco} · livro digital em PDF."
+    url = f"{BASE}/produtos/{p['slug']}/{'previa/' if previa else ''}"
+    capa = p.get("capa") or ""
+    imagem = f"{BASE}/{capa}" if capa and not capa.startswith("http") else ""
+    linhas = [
+        f'<base href="{"../../../" if previa else "../../"}catalogo/">',
+        f"<title>{esc(titulo)} — Publicações para concursos públicos</title>",
+        f'<meta name="description" content="{esc(descricao)}">',
+        f'<link rel="canonical" href="{esc(url)}">',
+        '<meta property="og:type" content="product">',
+        '<meta property="og:site_name" content="Publicações para concursos públicos">',
+        '<meta property="og:locale" content="pt_BR">',
+        f'<meta property="og:title" content="{esc(titulo)}">',
+        f'<meta property="og:description" content="{esc(descricao)}">',
+        f'<meta property="og:url" content="{esc(url)}">',
+    ]
+    if imagem:
+        linhas += [
+            f'<meta property="og:image" content="{esc(imagem)}">',
+            f'<meta property="og:image:alt" content="{esc("Capa do livro " + nome)}">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:title" content="{esc(titulo)}">',
+            f'<meta name="twitter:description" content="{esc(descricao)}">',
+            f'<meta name="twitter:image" content="{esc(imagem)}">',
+        ]
+    else:
+        linhas.append('<meta name="twitter:card" content="summary">')
+    rota = f"#/{'previa' if previa else 'produto'}/{p['slug']}"
+    # Rota inicial no próprio endereço (caminho absoluto: o <base> não interfere) e âncoras internas
+    # (#app, #comprar…) rolam na página em vez de abrir o catálogo.
+    linhas.append(
+        "<script>"
+        f'if(!location.hash)history.replaceState(null,"",location.pathname+location.search+{json.dumps(rota)});'
+        'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=\'#\']");'
+        'if(!a)return;var h=a.getAttribute("href");if(h.charAt(1)==="/")return;var el=document.getElementById(h.slice(1));'
+        'if(el){e.preventDefault();el.scrollIntoView();}},true);'
+        "</script>"
+    )
+    return "\n  ".join(linhas)
+
+
+def pagina(p, previa):
+    corpo = REMOVER.sub("", MODELO)
+    assert corpo.count('<meta charset="UTF-8">') == 1
+    return corpo.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  ' + cabecalho(p, previa), 1)
+
+
+def redirecionamento(destino, titulo):
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>{esc(titulo)}</title>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={destino}">
+  <script>location.replace("{destino}" + location.hash);</script>
+</head>
+<body>
+  <p>Abrindo <a href="{destino}">{esc(titulo)}</a>…</p>
+</body>
+</html>
+"""
+
+
+def gravar(endereco, conteudo):
+    pasta = SAIDA / endereco
+    pasta.mkdir(parents=True, exist_ok=True)
+    (pasta / "index.html").write_text(conteudo, encoding="utf-8")
+    print("gerada:", f"produtos/{endereco}/index.html")
+
 
 if SAIDA.exists():
     shutil.rmtree(SAIDA)
 
-for p, endereco in [(p, s) for p in DADOS for s in [p["slug"], *p.get("slugsAnteriores", [])]]:
+for p in DADOS:
     slug = p["slug"]
-    nome = html.escape(p["nome"])
-    desc = html.escape(p.get("descricaoCurta") or "Publicação digital para concursos públicos.")
-    url = f"{BASE}/produtos/{slug}/"
-    destino = f"../../catalogo/#/produto/{slug}"
-    capa = p.get("capa") or ""
-    imagem = f"{BASE}/{capa}" if capa and not capa.startswith("http") else ""
-    tags_imagem = (
-        f'<meta property="og:image" content="{html.escape(imagem)}">\n'
-        f'  <meta name="twitter:card" content="summary_large_image">\n'
-        f'  <meta name="twitter:image" content="{html.escape(imagem)}">'
-        if imagem else '<meta name="twitter:card" content="summary">'
-    )
-    pagina = f"""<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{nome} — Catálogo de publicações</title>
-  <meta name="description" content="{desc}">
-  <link rel="canonical" href="{url}">
-  <meta name="robots" content="index, follow">
-  <meta property="og:type" content="product">
-  <meta property="og:site_name" content="Publicações para concursos públicos">
-  <meta property="og:title" content="{nome}">
-  <meta property="og:description" content="{desc}">
-  <meta property="og:url" content="{url}">
-  {tags_imagem}
-  <meta http-equiv="refresh" content="0; url={destino}">
-  <script>location.replace("{destino}");</script>
-</head>
-<body>
-  <p>Abrindo <a href="{destino}">{nome}</a>…</p>
-</body>
-</html>
-"""
-    pasta = SAIDA / endereco  # slug atual ou anterior; o anterior redireciona para o atual
-    pasta.mkdir(parents=True)
-    (pasta / "index.html").write_text(pagina, encoding="utf-8")
-    print("gerada:", f"produtos/{endereco}/index.html")
+    gravar(slug, pagina(p, False))
+    if p.get("previa"):
+        gravar(f"{slug}/previa", pagina(p, True))
+    for antigo in p.get("slugsAnteriores", []):
+        gravar(antigo, redirecionamento(f"../{slug}/", p["nome"]))
+        if p.get("previa"):
+            gravar(f"{antigo}/previa", redirecionamento(f"../../{slug}/previa/", f"Prévia — {p['nome']}"))

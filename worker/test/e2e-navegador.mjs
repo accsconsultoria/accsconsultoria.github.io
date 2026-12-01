@@ -114,7 +114,7 @@ try {
   await p.fill("#emailCompra", "comprador@exemplo.com"); await p.fill("#emailConfirmacao", "comprador@exemplo.com");
   const chamadasAntes = chamadas.length;
   await p.click("#formCompra button"); await p.waitForTimeout(900);
-  ok("B. envio sem o livro no servidor: mensagem clara e nenhum pedido criado", /ainda não está disponível/.test(await p.textContent("#erroCompra")) && chamadas.length === chamadasAntes + 1 && p.url().includes("/catalogo/"), await p.textContent("#erroCompra"));
+  ok("B. envio sem o livro no servidor: mensagem clara e nenhum pedido criado", /ainda não está disponível/.test(await p.textContent("#erroCompra")) && chamadas.length === chamadasAntes + 1 && p.url().startsWith(`${SITE}/produtos/`), await p.textContent("#erroCompra"));
   const base = chamadas.length; // a partir daqui, contar só as chamadas dos próximos cenários
 
   await p.goto(`${SITE}/catalogo/#/produto/${SLUG}`, { waitUntil: "load" }); await p.waitForSelector("#formCompra");
@@ -188,7 +188,7 @@ try {
   const h = await ctx3.newPage();
   await h.goto(`${SITE}/catalogo/#/produto/${SLUG}`, { waitUntil: "load" }); await h.waitForSelector("#formCompra");
   await h.fill("#emailCompra", "outro@exemplo.com"); await h.fill("#emailConfirmacao", "outro@exemplo.com"); await h.click("#formCompra button"); await h.waitForTimeout(600);
-  ok("H. erro do Worker: mensagem clara, botão reativado, sem redirecionamento", (await h.isVisible("#erroCompra")) && !(await h.isDisabled("#formCompra button")) && h.url().includes("/catalogo/"));
+  ok("H. erro do Worker: mensagem clara, botão reativado, sem redirecionamento", (await h.isVisible("#erroCompra")) && !(await h.isDisabled("#formCompra button")) && h.url().startsWith(`${SITE}/produtos/`));
   await ctx3.close();
 
   /* ===== H2. Limite de tentativas: mensagem própria ===== */

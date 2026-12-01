@@ -558,7 +558,7 @@
       return d.charAt(0).toUpperCase() + d.slice(1);
     };
     const ordenar = (a, b) => (numeroCargo(a) ?? 9999) - (numeroCargo(b) ?? 9999) || a.nome.localeCompare(b.nome, "pt-BR");
-    const linkProduto = (p) => `catalogo/#/produto/${encodeURIComponent(p.slug)}`; // página editorial do livro
+    const linkProduto = (p) => `produtos/${encodeURIComponent(p.slug)}/`; // endereço próprio do livro (link compartilhável)
 
     const concursos = [];
     for (const p of PUBS) {
@@ -641,7 +641,7 @@
             <div class="verso" aria-hidden="true"></div>
           </div>
         </div>
-        ${p.previa ? `<a class="btn-previa grande" href="catalogo/#/previa/${encodeURIComponent(p.slug)}" aria-label="Ver prévia do livro ${E.esc(p.nome)}"><span class="play" aria-hidden="true"><svg viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6z"/></svg></span><span><strong>Ver prévia</strong><small>Folheie o livro</small></span></a>` : ""}
+        ${p.previa ? `<a class="btn-previa grande" href="produtos/${encodeURIComponent(p.slug)}/previa/" aria-label="Ver prévia do livro ${E.esc(p.nome)}"><span class="play" aria-hidden="true"><svg viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6z"/></svg></span><span><strong>Ver prévia</strong><small>Folheie o livro</small></span></a>` : ""}
         </div>
         <div class="obra-texto">
           <p class="mono">${E.esc([sigla, p.banca].filter(Boolean).join(" · "))}</p>

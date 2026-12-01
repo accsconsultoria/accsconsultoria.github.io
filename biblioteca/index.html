@@ -241,8 +241,8 @@
       [p.capitulos || p.volumes, "capítulos"], [p.paginas, "páginas"], [p.questoes, "itens comentados"], [p.figuras, "figuras"]
     ].filter(([v]) => Number(v) > 0);
 
-    const linkProduto = (p) => `${RAIZ}catalogo/#/produto/${encodeURIComponent(p.slug)}`;
-    const linkCompra = (p) => `${RAIZ}catalogo/#/produto/${encodeURIComponent(p.slug)}?comprar=1`;
+    const linkProduto = (p) => `${RAIZ}produtos/${encodeURIComponent(p.slug)}/`;
+    const linkCompra = (p) => `${RAIZ}produtos/${encodeURIComponent(p.slug)}/#/produto/${encodeURIComponent(p.slug)}?comprar=1`;
     const rotuloCompra = (p) => (p.preco ? `Comprar · ${p.preco}` : "Consultar valor");
 
     let GRUPOS = [];
