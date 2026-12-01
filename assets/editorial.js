@@ -150,6 +150,12 @@
      online, WhatsApp). linkBase: prefixo da página individual ("catalogo/#/produto/" ou "#/produto/"). */
   const linkCompra = (p, linkBase) => `${linkBase}${encodeURIComponent(p.slug)}?comprar=1`;
   const rotuloCompra = (p) => (p.preco ? "Comprar" : "Consultar");
+  /* Selo de parcelamento no botão de compra: só para livro com preço (vendido online pelo Mercado Pago).
+     Condição confirmada pelo proprietário: até 12x sem juros na conta Mercado Pago de produção. */
+  const parcelamento = (p, raiz = "") =>
+    p && p.preco
+      ? `<span class="mp-parcelas"><img class="mp-logo" src="${raiz}assets/marcas/mercado-pago.png" alt="" width="20" height="18" aria-hidden="true">em até 12x sem juros</span>`
+      : "";
 
   /* Cartão: o título é o link da página (estendido ao cartão inteiro por CSS) e o botão
      de compra é um link separado, para não aninhar links. */
@@ -250,6 +256,7 @@
     cartao,
     linkCompra,
     rotuloCompra,
+    parcelamento,
     iniciarCabecalho
   };
 })(window);
