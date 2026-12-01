@@ -464,9 +464,7 @@
       const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const limpezas = [];
       document.body.classList.add("tema-pl");
-      metaViewport.setAttribute("content", "width=1280");           // mesmo layout do desktop no celular, como na landing
       metaTema.setAttribute("content", "#050505");
-      document.documentElement.classList.toggle("pl-pequena", Math.min(screen.width, screen.height) < 820);
 
       const topo = document.getElementById("plTopo");
       const aoRolar = () => topo && topo.classList.toggle("rolado", window.scrollY > 40);
