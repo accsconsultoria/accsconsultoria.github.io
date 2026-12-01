@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="carregando">
 <head>
   <meta charset="UTF-8">
   <base href="../../catalogo/">
@@ -21,7 +21,13 @@
   <script>if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#/produto/especialista-ses-medico-veterinario-questoes");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='#']");if(!a)return;var h=a.getAttribute("href");if(h.charAt(1)==="/")return;var el=document.getElementById(h.slice(1));if(el){e.preventDefault();el.scrollIntoView();}},true);</script>
   <meta name="viewport" id="metaViewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" id="metaTema" content="#FAF8F3">
+  <meta name="theme-color" id="metaTema" content="#050505">
+  <style>
+    /* Antes do JavaScript montar a página: fundo escuro do site, sem o visual antigo (claro) piscando na tela. */
+    html.carregando,html.carregando body{background:#050505}
+    html.carregando body > .cabecalho,html.carregando body > .rodape{display:none}
+    html.carregando #app .vazio{background:transparent;border:0;color:#8B8B94;text-align:center;font-family:system-ui,sans-serif}
+  </style>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +69,7 @@
   </header>
 
   <main id="app" tabindex="-1">
-    <div class="container"><p class="vazio" style="margin:64px 0">Carregando catálogo…</p></div>
+    <div class="container"><p class="vazio" style="margin:64px 0">Carregando…</p></div>
   </main>
 
   <footer class="rodape" id="contato">
@@ -148,7 +154,7 @@
       for (const g of grupos.values()) {
         g.itens.sort((a, b) => (numeroCargo(a) ?? 9999) - (numeroCargo(b) ?? 9999) || a.nome.localeCompare(b.nome, "pt-BR"));
         g.bancas = [...new Set(g.itens.map((p) => p.banca).filter(Boolean))];
-        g.cargos = g.itens.map(numeroCargo).filter((n) => n !== null);
+        g.cargos = [...new Set(g.itens.map(numeroCargo).filter((n) => n !== null))].sort((a, b) => a - b); // sem repetir (teoria e questões do mesmo cargo)
       }
       return [...grupos.values()].sort((a, b) => (a.chave === "outras") - (b.chave === "outras") || a.sigla.localeCompare(b.sigla, "pt-BR"));
     };
@@ -246,19 +252,6 @@
               <p class="pl-cat-apoio">Livros digitais organizados por concurso e cargo. Escolha o certame, folheie a prévia e conheça a publicação do seu cargo.</p>
               ${recorte}
             </section>
-
-            ${itens.length ? `
-            <section class="pl-todos pl-moldura" data-estado="3" aria-labelledby="todosTitulo">
-              <p class="pl-indice mono" id="todosTitulo"><b>00</b> Índice · ${plural(itens.length, "título", "títulos")}</p>
-              <ol class="pl-todos-lista">${itens.map((p, i) => `
-                <li><a href="${urlProduto(p.slug)}">
-                  <span class="n">${numero(i + 1)}</span>
-                  <span class="t">${E.esc(p.nome)}</span>
-                  <span class="m">${E.esc([p.cargo, p.banca].filter(Boolean).join(" · "))}</span>
-                  <span class="pr">${p.preco ? E.esc(p.preco) : "Consulte"}</span>
-                </a></li>`).join("")}
-              </ol>
-            </section>` : ""}
 
             <div class="pl-cat-concursos pl-moldura" id="concursos" data-estado="3">
               ${grupos.length ? grupos.map((g) => `
@@ -782,6 +775,7 @@
 
     const renderizarRota = () => {
       if (!pronto) return;
+      document.documentElement.classList.remove("carregando"); // a página nova é montada nesta mesma tarefa, sem piscar
       const { caminho, parametros } = obterRota();
 
       // Âncora simples (#concursos, #sobre, #contato, #concurso-…): rola até a seção. Se ela não estiver
