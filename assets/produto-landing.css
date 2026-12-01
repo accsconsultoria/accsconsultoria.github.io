@@ -127,7 +127,7 @@ body.tema-pl .pular{background:var(--papel);color:#0B0B0F}
 .pl .campo:focus{outline:2px solid var(--aqua);outline-offset:2px;box-shadow:none}
 .pl .painel-compra .compra .campo{max-width:none;background:#07080C;border-color:var(--linha-forte);color:var(--texto)}
 .pl .painel-compra .compra .campo:focus{outline:2px solid var(--aqua);outline-offset:2px;box-shadow:none}
-.pl .botao-comprar{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:0 28px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:linear-gradient(135deg,#6366F1,#8B5CF6);color:#fff;font:600 1rem/1 var(--corpo);text-decoration:none;cursor:pointer;box-shadow:0 18px 40px -18px rgba(99,102,241,.95);transition:filter .25s}
+.pl .botao-comprar{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:0 28px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:linear-gradient(135deg,#10B981,#059669);color:#fff;font:600 1rem/1 var(--corpo);text-decoration:none;cursor:pointer;box-shadow:0 18px 40px -18px rgba(16,185,129,.9);transition:filter .25s}
 .pl .botao-comprar:hover{filter:brightness(1.12);color:#fff}
 .pl .botao-comprar[disabled]{opacity:.6;cursor:wait}
 .pl .compra-nota{margin:14px 0 0;font-size:.86rem;color:var(--suave)}
@@ -250,3 +250,13 @@ html.pl-pequena .pl-cat-titulo{font-size:9vw}
 html.pl-pequena .pl-cat-grade{grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
 html.pl-pequena .pl-cat-hero{min-height:min(62svh,40vw)}
 @media (prefers-reduced-motion:reduce){.pl-obra,.pl-obra-capa img{transition:none}}
+
+.pl .barra-botao{background:linear-gradient(135deg,#10B981,#059669);color:#fff;border-radius:999px}
+
+/* Celular: títulos grandes cabem na largura real da tela (sem empurrar a página para os lados) */
+@media (max-width:767px){
+  .pl-h2,.pl-cat-titulo,.pl-cat-sigla,.pl-prev-titulo,.pl-prev-fecho h2{font-size:clamp(1.8rem,9.4vw,2.9rem)!important;overflow-wrap:break-word}
+  .pl-titulo .pl-esp{font-size:clamp(1.7rem,9vw,2.6rem)!important;overflow-wrap:break-word}
+  .pl .pl-preco{font-size:clamp(2.2rem,11vw,3rem)!important}
+  .pl-palco{max-width:100%;overflow:hidden}
+}
