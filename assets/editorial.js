@@ -122,7 +122,7 @@
     [
       // Na apresentação comercial a unidade é sempre o capítulo.
       p.capitulos || p.volumes ? `${p.capitulos || p.volumes} capítulos` : "",
-      p.questoes ? `${p.questoes} itens comentados` : "",
+      p.questoes ? `${p.questoes} questões` : "",
       formatoCurto(p)
     ].filter(Boolean);
 

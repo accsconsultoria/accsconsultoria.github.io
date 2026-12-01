@@ -269,6 +269,27 @@
     .dif h3{font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.02}
     .dif p{color:var(--muted);margin-top:10px;max-width:42ch;font-size:.95rem}
     .dif .mono{color:var(--suave)}
+    /* Diferenciais gerais: só texto, quatro blocos iguais. */
+    .difs .dif.dif-geral{grid-column:span 6;min-height:240px;justify-content:space-between}
+    .titulo-dif{max-width:16ch}
+    .titulo-dif em{font-style:normal;display:block;-webkit-text-stroke:1.5px var(--papel);color:transparent}
+    .lead-dif{max-width:46ch;font-size:clamp(1.25rem,1.9vw,1.75rem);line-height:1.45;font-weight:500;letter-spacing:-.01em;color:#E4E4E7;margin-top:clamp(26px,4vh,40px)}
+    .lead-dif strong,.dif-geral p strong{font-weight:700;color:#fff;background:linear-gradient(transparent 58%,rgba(99,102,241,.7) 58% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em;margin:0 -.12em}
+    .dif-geral p strong{font-weight:600;background:linear-gradient(transparent 62%,rgba(99,102,241,.55) 62% 94%,transparent 94%)}
+    .dif-grad{display:block;background:linear-gradient(100deg,#A5F3FC 0%,#C7D2FE 45%,#C084FC 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .dif-num{background:linear-gradient(160deg,#C7D2FE,#6366F1 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:.9}
+    .dif.dif-geral{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) calc(var(--i,0) * .12s),transform .8s var(--ease) calc(var(--i,0) * .12s),background-color .4s}
+    .dif.dif-geral.visivel{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){.dif.dif-geral{opacity:1;transform:none;transition:none}}
+    .dif-topo{display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--linha);padding-bottom:18px}
+    .dif-rotulo{color:var(--aqua)!important;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem}
+    .difs .dif.dif-geral h3{font-size:clamp(1.4rem,2.1vw,1.9rem);line-height:1.1;max-width:22ch}
+    .difs .dif.dif-geral p{max-width:54ch;font-size:1rem;line-height:1.65;margin-top:14px}
+    .dif.dif-geral:hover{background:#0B0B12}
+    .dif.dif-geral:hover .dif-num{color:var(--lavanda)!important}
+    .dif-numero{margin-top:18px!important;color:var(--muted)}
+    .dif-numero b{display:block;font-family:var(--display);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800;letter-spacing:-.04em;color:var(--papel);line-height:1;margin-bottom:6px}
+    .dif-num{font-size:clamp(2.6rem,4.6vw,4rem)!important;font-family:var(--display)!important;font-weight:800;letter-spacing:-.04em;color:var(--linha-forte)!important;line-height:1}
     .barras{display:grid;gap:10px}
     .barras-livro{display:grid;gap:5px}
     .barras-livro>span{font-size:.78rem;color:var(--muted)}
@@ -483,7 +504,8 @@
     <!-- 04 — DIFERENCIAIS -->
     <section class="secao moldura" id="diferenciais" data-estado="3" aria-labelledby="titulo-dif">
       <p class="indice-secao mono"><b>03</b> Diferenciais</p>
-      <h2 class="titulo-secao revela" id="titulo-dif">Feito para estudar.</h2>
+      <h2 class="titulo-secao titulo-dif revela" id="titulo-dif">Feito para estudar. <em>Preparado para a prova.</em></h2>
+      <p class="lead lead-dif revela">Estudar exige mais do que acumular informações. Exige <strong>organização, compreensão, prática e direcionamento</strong>. Por isso, cada material é desenvolvido a partir de quatro pilares que orientam a construção do conteúdo e a experiência de aprendizagem.</p>
       <div class="difs" id="difs"></div>
     </section>
 
@@ -646,7 +668,7 @@
     }
 
     /* ---------- 03: livros ---------- */
-    const metricas = (p) => [[p.paginas, "páginas"], [p.questoes, "itens comentados"], [p.capitulos || p.volumes, "capítulos"], [p.figuras, "figuras"]].filter(([v]) => v);
+    const metricas = (p) => [[p.paginas, "páginas"], [p.capitulos || p.volumes, "capítulos"], [p.questoes, "questões"], [p.figuras, "figuras"]].filter(([v]) => v);
     const obraHTML = (p, i = 0, total = 1, inicio = 0) => {
       const { sigla, orgao } = partesConcurso(p);
       const capa = E.esc(p.capa);
@@ -840,60 +862,21 @@
     /* ---------- 04: diferenciais (só com dados existentes) ---------- */
     const desenharDiferenciais = () => {
       if (!PUBS.length) { $("diferenciais").hidden = true; return; }
-      const comSumario = PUBS.filter((p) => p.sumario.some((s) => s.itens));
-      const totalItens = PUBS.reduce((s, p) => s + (p.questoes || 0), 0);
-      const modalidades = [...new Set(PUBS.map((p) => p.modalidade).filter(Boolean))];
-      const comFiguras = PUBS.filter((p) => p.figuras);
-      const cargos = PUBS.map((p) => p.cargo).filter(Boolean);
-      const bancas = [...new Set(PUBS.map((p) => p.banca).filter(Boolean))];
-      const blocos = [];
-      const siglas = [...new Set(PUBS.map((p) => partesConcurso(p).sigla).filter(Boolean))];
-      const numeros = [...new Set(PUBS.map(numeroCargo).filter((n) => n !== null))].sort((a, b) => a - b);
-      blocos.push(`
-        <article class="dif">
-          <div><span class="mono">Estrutura</span><h3>Organizado por capítulos.</h3>
-          <p>Conteúdo organizado por disciplinas e capítulos temáticos. A distribuição acompanha a quantidade real de itens de cada capítulo.</p></div>
-          <div class="barras">${comSumario.map((p) => `
-            <div class="barras-livro"><span>${E.esc(especialidade(p))}</span>
-              <div class="barras-faixa" role="img" aria-label="${E.esc(`${especialidade(p)}: ` + p.sumario.map((s) => `${s.titulo}, ${s.itens || "sem contagem"} itens`).join("; "))}">
-                ${p.sumario.map((s, k) => `<i style="--n:${s.itens || 1};--k:${k}" title="${E.esc(`${s.titulo} — ${s.itens || "—"} itens`)}">${s.itens ? `<b>${s.itens}</b>` : ""}</i>`).join("")}
-              </div>
-              <p class="mono barras-total"><b>${p.sumario.length}</b> capítulos${p.paginas ? ` · <b>${p.paginas}</b> páginas` : ""}</p></div>`).join("")}</div>
-        </article>`);
-      if (totalItens) blocos.push(`
-        <article class="dif">
-          <div><span class="mono">Prática</span><h3>Questões comentadas.</h3>
-          <p>Questões com gabarito e comentários explicativos, desenvolvidas para exercitar e consolidar o conhecimento.</p></div>
-          <div><p class="numero-gigante"><span data-contar="${totalItens}">${totalItens.toLocaleString("pt-BR")}</span><small>itens comentados somando ${plural(PUBS.length, "livro", "livros")}</small></p>
-          <div class="item-mock" aria-hidden="true">
-            <span class="linha l1"></span><span class="linha l2"></span>
-            ${modalidades.includes("Certo ou Errado") ? `<div class="ce"><span>C</span><span>E</span><em class="mono">Gabarito</em></div>` : ""}
-            <div class="comentario"><span class="mono">Comentário</span><span class="linha l3"></span><span class="linha l4"></span></div>
-          </div></div>
-        </article>`);
-      if (comFiguras.length) {
-        const nFig = comFiguras.reduce((s, p) => s + p.figuras, 0);
-        const total = Math.max(nFig, 112);
-        blocos.push(`
-        <article class="dif">
-          <div><span class="mono">Visual</span><h3>Ilustrações didáticas.</h3>
-          <p>Ilustrações, esquemas e recursos gráficos que facilitam a compreensão de conteúdos e conceitos.</p></div>
-          <div><div class="figuras" role="img" aria-label="${nFig} figuras">${Array.from({ length: total }, (_, k) => `<i class="${k < nFig ? "f" : ""}" style="--k:${k}"></i>`).join("")}</div>
-          <p class="mono legenda-fig"><b>${nFig} figuras</b> em ${E.esc(listaHumana(comFiguras.map((p) => especialidade(p))))}</p></div>
-        </article>`);
-      }
-      if (cargos.length || bancas.length) blocos.push(`
-        <article class="dif">
-          <div><span class="mono">Foco</span><h3>Direcionado ao cargo.</h3>
-          <p>Preparação direcionada ao cargo, com conteúdo alinhado ao edital e abordagem compatível com o perfil de cobrança da banca examinadora.</p></div>
-          <div>
-            <div class="fluxo">
-              <div class="fluxo-no"><span class="mono">Cargo</span><b>${numeros.length ? E.esc(`${numeros.length > 1 ? "Cargos" : "Cargo"} ${listaHumana(numeros.map(String))}`) : E.esc(plural(cargos.length, "cargo", "cargos"))}</b></div>
-              <div class="fluxo-no"><span class="mono">Edital</span><b>${E.esc(listaHumana(siglas) || "—")}</b></div>
-              <div class="fluxo-no"><span class="mono">Banca</span><b>${E.esc(listaHumana(bancas) || "—")}</b></div>
-            </div>
-            <div class="alvos" style="margin-top:1.6rem">${cargos.map((c) => `<span>${E.esc(c)}</span>`).join("")}</div>
-          </div>
+      // Diferenciais: metodologia de produção dos livros, sem vínculo com cargo ou disciplina específica.
+      const itens = [
+        ["Organização do conhecimento", "Cada assunto no seu lugar.", "Cada capítulo com um propósito.",
+          "O conteúdo é distribuído em disciplinas e <strong>capítulos temáticos</strong>, com uma estrutura que acompanha a extensão e a relevância dos assuntos. Uma organização pensada para facilitar a consulta, orientar o estudo e permitir uma evolução mais consistente."],
+        ["Prática e fixação", "Conhecimento se constrói", "também na resolução.",
+          "Questões comentadas integram o material para transformar leitura em exercício ativo. Cada item apresenta <strong>gabarito e explicação fundamentada</strong>, ajudando a compreender o conteúdo, reconhecer erros e consolidar o aprendizado."],
+        ["Aprendizagem visual", "Entender fica mais fácil", "quando o conteúdo ganha forma.",
+          "<strong>Ilustrações, esquemas e diagramas</strong> complementam a exposição teórica, tornando processos, estruturas e relações mais claros. Recursos visuais aplicados para explicar, conectar informações e facilitar a compreensão."],
+        ["Direcionamento para a prova", "Estudo orientado", "pelo que realmente importa.",
+          "A seleção e a abordagem dos conteúdos consideram as exigências do <strong>edital, as atribuições do cargo e as características da banca examinadora</strong>. O objetivo é oferecer uma preparação direcionada, evitando que o estudo perca de vista aquilo que será cobrado."]
+      ];
+      const blocos = itens.map(([rotulo, titulo, destaque, texto], k) => `
+        <article class="dif dif-geral" style="--i:${k}">
+          <div class="dif-topo"><span class="dif-num" aria-hidden="true">${String(k + 1).padStart(2, "0")}</span><span class="mono dif-rotulo">${rotulo}</span></div>
+          <div><h3>${titulo} <span class="dif-grad">${destaque}</span></h3><p>${texto}</p></div>
         </article>`);
       $("difs").innerHTML = blocos.join("");
       observarRevelacao($("difs"));
