@@ -211,7 +211,7 @@
       "slug": "raciocinio-logico-matematico",
       "nome": "Concursos - Raciocínio Lógico e Matemático",
       "descricaoCurta": "Raciocínio Lógico e Matemático: teoria passo a passo e questões comentadas para concursos públicos.",
-      "capa": "assets/capas/raciocinio-logico-matematico.jpg",
+      "capa": "assets/capas/raciocinio-logico-matematico-v2.jpg",
       "area": "outras",
       "tipo": "Livro",
       "paginas": 189,
@@ -233,7 +233,7 @@
       "slug": "sus-para-concursos",
       "nome": "Saúde Pública - Sistema Único de Saúde",
       "descricaoCurta": "Sistema Único de Saúde: livro didático para concursos públicos.",
-      "capa": "assets/capas/sus-para-concursos.jpg",
+      "capa": "assets/capas/sus-para-concursos-v2.jpg",
       "area": "saude",
       "tipo": "Livro",
       "paginas": 248,
@@ -257,6 +257,7 @@
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Cargo 110 – Fonoaudiólogo",
       "banca": "CEBRASPE",
+      "previa": "previews/especialista-ses-fonoaudiologia-questoes-previa.pdf",
       "preco": "R$ 199,00"
     },
     {
@@ -276,6 +277,7 @@
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Cargo 106 – Farmacêutico-Bioquímico",
       "banca": "CEBRASPE",
+      "previa": "previews/especialista-ses-farmaceutico-bioquimico-questoes-previa.pdf",
       "preco": "R$ 199,00"
     },
     {
@@ -370,6 +372,7 @@
         "Gabarito e comentário em cada item",
         "Treinamento intensivo"
       ],
+      "previa": "previews/raciocinio-logico-matematico-questoes-previa.pdf",
       "preco": "R$ 99,00"
     },
     {
@@ -386,6 +389,7 @@
         "Gabarito e comentário em cada item",
         "Treinamento intensivo"
       ],
+      "previa": "previews/lodf-lc-840-2011-questoes-previa.pdf",
       "preco": "R$ 199,00"
     },
     {
