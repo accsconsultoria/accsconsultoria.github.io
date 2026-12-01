@@ -27,7 +27,7 @@ const novoLivro = (extra = {}) => ({
   capa: CAPA,
   ativo: true,
   precoCentavos: 7990,
-  arquivos: [{ chave: "biologo-teste/volume-01.pdf", nome: "Volume 01", bytes: 1234, sha256: "a".repeat(64) }],
+  arquivos: [{ chave: "biologo-teste-vol-01.pdf", nome: "Volume 01", bytes: 1234, sha256: "a".repeat(64) }],
   ...extra
 });
 const fonteCom = (...itens) => ({ ...copia(lerFonte()), publicacoes: [...copia(lerFonte()).publicacoes, ...itens] });
@@ -46,19 +46,25 @@ describe("Catálogo único — fonte e derivados", () => {
     assert.equal(ler(WORKER), textoWorker(fonte));
   });
 
-  test("nenhum preço ou PDF foi inventado: preço e PDF vêm do proprietário e só o que tem PDF vende online", () => {
+  test("nenhum preço ou PDF foi inventado: preços informados pelo proprietário e PDFs na raiz do bucket", () => {
     const fonte = lerFonte().publicacoes;
-    for (const p of fonte) assert.equal(p.precoCentavos, 29900, `${p.slug}: preço informado pelo proprietário (R$ 299,00)`);
+    // Informado pelo proprietário: livros de profissão R$ 299,00; LODF (e SUS) R$ 99,00; Língua Portuguesa ainda sem preço.
+    const PRECOS = {
+      "especialista-ses-fonoaudiologia": 29900, "especialista-ses-farmaceutico-bioquimico": 29900,
+      "especialista-ses-medico-veterinario": 29900, "especialista-ses-nutricionista": 29900,
+      "especialista-ses-psicologia": 29900, "lodf-lc-840-2011": 9900, "lingua-portuguesa-cebraspe": null
+    };
+    assert.deepEqual(Object.fromEntries(fonte.map((p) => [p.slug, p.precoCentavos])), PRECOS);
     const fono = fonte.find((p) => p.slug === "especialista-ses-fonoaudiologia");
     assert.deepEqual(fono.arquivos, [{
-      chave: "especialista-ses-fonoaudiologia/especialista-ses-fonoaudiologia.pdf", nome: "Coleção completa",
+      chave: "especialista-ses-fonoaudiologia.pdf", nome: "Coleção completa",
       bytes: 2187687, sha256: "34f485ab4b42502243311b2d0e95e2f38e4134a5004a456547655bbe9aab0310"
     }], "PDF de venda recebido do proprietário (tamanho e SHA-256 conferidos no arquivo enviado)");
-    assert.equal(vendavel(fono), true);
-    const farm = fonte.find((p) => p.slug === "farmaceutico-bioquimico");
-    assert.deepEqual(farm.arquivos, [], "sem PDF recebido, nada é inventado");
-    assert.equal(vendavel(farm), false);
-    assert.deepEqual(catalogoGerado.map((p) => p.slug), ["especialista-ses-fonoaudiologia"], "o catálogo do Worker lista só o que tem preço e PDF");
+    // Os PDFs estão soltos na raiz do bucket com o nome do slug (lista de objetos do R2 informada pelo proprietário).
+    for (const p of fonte) assert.deepEqual(p.arquivos.map((a) => a.chave), [`${p.slug}.pdf`], p.slug);
+    const farm = fonte.find((p) => p.slug === "especialista-ses-farmaceutico-bioquimico");
+    assert.deepEqual(farm.slugsAnteriores, ["farmaceutico-bioquimico"], "links antigos do Farmacêutico continuam valendo");
+    assert.deepEqual(catalogoGerado.map((p) => p.slug), Object.keys(PRECOS).filter((s) => PRECOS[s]), "o Worker vende só o que tem preço e PDF");
   });
 
   test("vitrine: só ativos, na ordem da fonte, sem campos privados e com preço formatado dos centavos", () => {
@@ -69,14 +75,14 @@ describe("Catálogo único — fonte e derivados", () => {
       for (const privado of ["ativo", "precoCentavos", "arquivos"]) assert.ok(!(privado in p), `${p.slug}: ${privado} não pode ir à vitrine`);
     }
     assert.equal(vitrine.publicacoes.find((p) => p.slug === "biologo-teste").preco, "R$ 79,90");
-    assert.ok(!JSON.stringify(vitrine).includes("volume-01.pdf"), "a vitrine pública não revela chaves do R2");
+    assert.ok(!JSON.stringify(vitrine).includes("vol-01.pdf"), "a vitrine pública não revela chaves do R2");
     assert.match(vitrine._gerado, /GERADO/);
   });
 
   test("Worker: só ativos com preço e PDF, no formato que o checkout existente já aceita", () => {
-    const fonte = fonteCom(novoLivro(), novoLivro({ slug: "sem-pdf-teste", arquivos: [] }), novoLivro({ slug: "sem-preco-teste", precoCentavos: null, arquivos: [{ chave: "sem-preco-teste/a.pdf", nome: "A" }] }));
+    const fonte = fonteCom(novoLivro(), novoLivro({ slug: "sem-pdf-teste", arquivos: [] }), novoLivro({ slug: "sem-preco-teste", precoCentavos: null, arquivos: [{ chave: "sem-preco-teste.pdf", nome: "A" }] }));
     const gerado = gerarWorker(fonte);
-    assert.deepEqual(gerado, [...REAIS, { slug: "biologo-teste", title: "Livro de Biólogo (teste)", priceCents: 7990, files: [{ key: "biologo-teste/volume-01.pdf", name: "Volume 01" }] }]);
+    assert.deepEqual(gerado, [...REAIS, { slug: "biologo-teste", title: "Livro de Biólogo (teste)", priceCents: 7990, files: [{ key: "biologo-teste-vol-01.pdf", name: "Volume 01" }] }]);
     const mapa = carregarCatalogo({ CATALOG_JSON: JSON.stringify(gerado) });
     assert.deepEqual([...mapa.keys()], [...slugsReais, "biologo-teste"], "o catalog.js aceita o derivado sem descartar nada");
   });
@@ -178,13 +184,15 @@ describe("Validações do catálogo", () => {
     ["categoria inválida", { area: "medicina" }, /area/],
     ["ativo sem descrição", { descricaoCurta: "" }, /descri/],
     ["arquivos não é lista", { arquivos: "volume-01.pdf" }, /lista/],
-    ["PDF de outro produto", { arquivos: [{ chave: "outro-livro/volume-01.pdf", nome: "V1" }] }, /chave/],
-    ["PDF sem pasta do produto", { arquivos: [{ chave: "volume-01.pdf", nome: "V1" }] }, /chave/],
-    ["arquivo que não é PDF", { arquivos: [{ chave: "biologo-teste/volume-01.docx", nome: "V1" }] }, /chave/],
-    ["PDF sem nome", { arquivos: [{ chave: "biologo-teste/v1.pdf", nome: "" }] }, /nome/],
-    ["SHA-256 inválido", { arquivos: [{ chave: "biologo-teste/v1.pdf", nome: "V1", bytes: 10, sha256: "XYZ" }] }, /sha256/],
-    ["tamanho inválido", { arquivos: [{ chave: "biologo-teste/v1.pdf", nome: "V1", bytes: -1, sha256: "b".repeat(64) }] }, /bytes/],
-    ["mesma chave duas vezes", { arquivos: [{ chave: "biologo-teste/v1.pdf", nome: "V1" }, { chave: "biologo-teste/v1.pdf", nome: "V2" }] }, /já é usada/],
+    ["PDF de outro produto", { arquivos: [{ chave: "outro-livro.pdf", nome: "V1" }] }, /chave/],
+    ["PDF em pasta (formato antigo)", { arquivos: [{ chave: "biologo-teste/biologo-teste.pdf", nome: "V1" }] }, /raiz/],
+    ["PDF solto com outro nome", { arquivos: [{ chave: "volume-01.pdf", nome: "V1" }] }, /chave/],
+    ["volume sem dois dígitos", { arquivos: [{ chave: "biologo-teste-vol-1.pdf", nome: "V1" }] }, /vol-NN/],
+    ["arquivo que não é PDF", { arquivos: [{ chave: "biologo-teste.docx", nome: "V1" }] }, /chave/],
+    ["PDF sem nome", { arquivos: [{ chave: "biologo-teste.pdf", nome: "" }] }, /nome/],
+    ["SHA-256 inválido", { arquivos: [{ chave: "biologo-teste.pdf", nome: "V1", bytes: 10, sha256: "XYZ" }] }, /sha256/],
+    ["tamanho inválido", { arquivos: [{ chave: "biologo-teste.pdf", nome: "V1", bytes: -1, sha256: "b".repeat(64) }] }, /bytes/],
+    ["mesma chave duas vezes", { arquivos: [{ chave: "biologo-teste.pdf", nome: "V1" }, { chave: "biologo-teste.pdf", nome: "V2" }] }, /já é usada/],
     ["capa fora de assets/capas", { capa: "capa.jpg" }, /capa/],
     ["prévia fora de previews", { previa: "volume-01.pdf" }, /prévia/]
   ];
@@ -205,7 +213,7 @@ describe("Validações do catálogo", () => {
   test("avisos: preço sem PDF, PDF sem preço, PDF sem integridade registrada, produto sem capa", () => {
     assert.ok(avisos(fonteCom(novoLivro({ arquivos: [] }))).some((a) => /nenhum PDF/.test(a)));
     assert.ok(avisos(fonteCom(novoLivro({ precoCentavos: null }))).some((a) => /não tem preço/.test(a)));
-    assert.ok(avisos(fonteCom(novoLivro({ arquivos: [{ chave: "biologo-teste/v1.pdf", nome: "V1" }] }))).some((a) => /SHA-256/.test(a)));
+    assert.ok(avisos(fonteCom(novoLivro({ arquivos: [{ chave: "biologo-teste.pdf", nome: "V1" }] }))).some((a) => /SHA-256/.test(a)));
     assert.ok(avisos(fonteCom(novoLivro({ capa: "" }))).some((a) => /sem capa/.test(a)));
   });
 

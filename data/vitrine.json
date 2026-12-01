@@ -69,7 +69,10 @@
       "preco": "R$ 299,00"
     },
     {
-      "slug": "farmaceutico-bioquimico",
+      "slug": "especialista-ses-farmaceutico-bioquimico",
+      "slugsAnteriores": [
+        "farmaceutico-bioquimico"
+      ],
       "nome": "Especialista SES - Farmacêutico-Bioquímico",
       "categoria": "livros-digitais",
       "autor": "",
@@ -86,7 +89,7 @@
         "Conteúdo organizado para estudo, revisão e consolidação dos conhecimentos"
       ],
       "capa": "assets/capas/farmaceutico-bioquimico-v2.jpg",
-      "previa": "previews/farmaceutico-bioquimico-previa.pdf",
+      "previa": "previews/especialista-ses-farmaceutico-bioquimico-previa.pdf",
       "destaque": false,
       "lancamento": false,
       "area": "saude",
@@ -136,6 +139,93 @@
         }
       ],
       "preco": "R$ 299,00"
+    },
+    {
+      "slug": "especialista-ses-medico-veterinario",
+      "nome": "Especialista SES - Médico-Veterinário",
+      "descricaoCurta": "Medicina Veterinária — questões comentadas para Especialista em Saúde (SES-DF · CEBRASPE). Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-medico-veterinario.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "banca": "CEBRASPE",
+      "modalidade": "Certo ou Errado",
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Médico-Veterinário",
+      "previa": "previews/especialista-ses-medico-veterinario-previa.pdf",
+      "preco": "R$ 299,00"
+    },
+    {
+      "slug": "especialista-ses-nutricionista",
+      "nome": "Especialista SES - Nutricionista",
+      "descricaoCurta": "Nutrição — questões comentadas para Especialista em Saúde (SES-DF · CEBRASPE). Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-nutricionista.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "banca": "CEBRASPE",
+      "modalidade": "Certo ou Errado",
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Nutricionista",
+      "preco": "R$ 299,00"
+    },
+    {
+      "slug": "especialista-ses-psicologia",
+      "nome": "Especialista SES - Psicologia",
+      "descricaoCurta": "Psicologia — questões comentadas para Especialista em Saúde, Cargo 111 (SES-DF · CEBRASPE). Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-psicologia.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "banca": "CEBRASPE",
+      "modalidade": "Certo ou Errado",
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Cargo 111 – Psicologia",
+      "previa": "previews/especialista-ses-psicologia-previa.pdf",
+      "preco": "R$ 299,00"
+    },
+    {
+      "slug": "lingua-portuguesa-cebraspe",
+      "nome": "Língua Portuguesa - CEBRASPE",
+      "descricaoCurta": "Língua Portuguesa — questões comentadas para concursos públicos (CEBRASPE). Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/lingua-portuguesa-cebraspe.jpg",
+      "area": "outras",
+      "tipo": "Questões comentadas",
+      "banca": "CEBRASPE",
+      "modalidade": "Certo ou Errado",
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "preco": ""
+    },
+    {
+      "slug": "lodf-lc-840-2011",
+      "nome": "LODF e LC 840/2011",
+      "descricaoCurta": "Legislação do Distrito Federal: LODF e LC 840/2011 — questões comentadas para concursos. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/lodf-lc-840-2011.jpg",
+      "area": "direito",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "preco": "R$ 99,00"
     }
   ]
 }

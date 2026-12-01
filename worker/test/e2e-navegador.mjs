@@ -53,7 +53,7 @@ const mf = new Miniflare({
     MP_ACCESS_TOKEN: "TEST-e2e", MP_WEBHOOK_SECRET: SEGREDO, RESEND_API_KEY: "re_e2e",
     SITE_ORIGIN: SITE, WORKER_ORIGIN: API, DOWNLOAD_ORIGIN: API, ENABLE_PIX: "true", MP_ENV: "prod", RATE_IP_MAX: "1000", RATE_EMAIL_MAX: "1000",
     LINK_TTL_HOURS: "168", MAX_DOWNLOADS: "5", EMAIL_FROM: "Publicações <p@site.test>", SUPPORT_EMAIL: "suporte@site.test",
-    CATALOG_JSON: JSON.stringify([{ slug: SLUG, title: "Especialista SES - Fonoaudiologia", priceCents: 4990, files: [{ key: "fono/vol1.pdf", name: "Volume 1" }, { key: "fono/vol2.pdf", name: "Volume 2" }] }])
+    CATALOG_JSON: JSON.stringify([{ slug: SLUG, title: "Especialista SES - Fonoaudiologia", priceCents: 4990, files: [{ key: `${SLUG}-vol-01.pdf`, name: "Volume 1" }, { key: `${SLUG}-vol-02.pdf`, name: "Volume 2" }] }])
   },
   outboundService: async (request) => {
     const url = new URL(request.url);
@@ -73,7 +73,7 @@ await mf.ready;
 const db = await mf.getD1Database("DB");
 for (const s of SCHEMA.replace(/^--.*$/gm, "").split(";").map((x) => x.trim()).filter(Boolean)) await db.prepare(s).run();
 const r2 = await mf.getR2Bucket("BUCKET");
-await r2.put("fono/vol1.pdf", PDF); await r2.put("fono/vol2.pdf", PDF);
+await r2.put(`${SLUG}-vol-01.pdf`, PDF); await r2.put(`${SLUG}-vol-02.pdf`, PDF);
 
 const assinar = (id) => {
   const ts = String(Date.now()); const rid = "e2e-req";
@@ -149,7 +149,7 @@ try {
   ok("E. webhook repetido não envia segundo e-mail", repetido.status === 200 && mock.emails.length === 1);
   const forjado = await fetch(`${API}/webhook/mercadopago?data.id=123456789&type=payment`, { method: "POST", headers: { "x-signature": "ts=1,v1=00", "x-request-id": "x" }, body: "{}" });
   ok("E. webhook com assinatura forjada é recusado", forjado.status === 401);
-  ok("E. arquivo privado não existe em URL pública do site", (await fetch(`${SITE}/fono/vol1.pdf`)).status === 404 && (await fetch(`${API}/fono/vol1.pdf`)).status === 404);
+  ok("E. arquivo privado não existe em URL pública do site", (await fetch(`${SITE}/${SLUG}-vol-01.pdf`)).status === 404 && (await fetch(`${API}/${SLUG}-vol-01.pdf`)).status === 404);
 
   /* ===== E2. Entrega pela página do pedido (retorno do Mercado Pago com external_reference) ===== */
   {

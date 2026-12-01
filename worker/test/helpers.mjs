@@ -11,7 +11,7 @@ export const SITE = "https://site.test";
 export const DOWNLOAD = "https://arquivos.exemplo.test";
 
 export const CATALOGO = [
-  { slug: "livro-teste", title: "Livro de Teste", priceCents: 4990, files: [{ key: "livro-teste/vol1.pdf", name: "Volume 1" }, { key: "livro-teste/vol2.pdf", name: "Volume 2" }] },
+  { slug: "livro-teste", title: "Livro de Teste", priceCents: 4990, files: [{ key: "livro-teste-vol-01.pdf", name: "Volume 1" }, { key: "livro-teste-vol-02.pdf", name: "Volume 2" }] },
   { slug: "sem-arquivo", title: "Sem arquivo", priceCents: 1000, files: [] },
   { slug: "sem-preco", title: "Sem preço", priceCents: 0, files: [{ key: "x.pdf", name: "x" }] }
 ];
@@ -84,8 +84,8 @@ export const iniciar = async (extra = {}, mock = novoMock(), opcoesMf = {}) => {
   const db = await mf.getD1Database("DB");
   for (const stmt of SCHEMA.replace(/^--.*$/gm, "").split(";").map((s) => s.trim()).filter(Boolean)) await db.prepare(stmt).run();
   const r2 = await mf.getR2Bucket("BUCKET");
-  await r2.put("livro-teste/vol1.pdf", PDF);
-  await r2.put("livro-teste/vol2.pdf", PDF);
+  await r2.put("livro-teste-vol-01.pdf", PDF);
+  await r2.put("livro-teste-vol-02.pdf", PDF);
   return { mf, db, r2, mock };
 };
 

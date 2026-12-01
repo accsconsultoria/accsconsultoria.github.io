@@ -7,8 +7,63 @@ export default [
     "priceCents": 29900,
     "files": [
       {
-        "key": "especialista-ses-fonoaudiologia/especialista-ses-fonoaudiologia.pdf",
+        "key": "especialista-ses-fonoaudiologia.pdf",
         "name": "Coleção completa"
+      }
+    ]
+  },
+  {
+    "slug": "especialista-ses-farmaceutico-bioquimico",
+    "title": "Especialista SES - Farmacêutico-Bioquímico",
+    "priceCents": 29900,
+    "files": [
+      {
+        "key": "especialista-ses-farmaceutico-bioquimico.pdf",
+        "name": "Livro completo"
+      }
+    ]
+  },
+  {
+    "slug": "especialista-ses-medico-veterinario",
+    "title": "Especialista SES - Médico-Veterinário",
+    "priceCents": 29900,
+    "files": [
+      {
+        "key": "especialista-ses-medico-veterinario.pdf",
+        "name": "Livro completo"
+      }
+    ]
+  },
+  {
+    "slug": "especialista-ses-nutricionista",
+    "title": "Especialista SES - Nutricionista",
+    "priceCents": 29900,
+    "files": [
+      {
+        "key": "especialista-ses-nutricionista.pdf",
+        "name": "Livro completo"
+      }
+    ]
+  },
+  {
+    "slug": "especialista-ses-psicologia",
+    "title": "Especialista SES - Psicologia",
+    "priceCents": 29900,
+    "files": [
+      {
+        "key": "especialista-ses-psicologia.pdf",
+        "name": "Livro completo"
+      }
+    ]
+  },
+  {
+    "slug": "lodf-lc-840-2011",
+    "title": "LODF e LC 840/2011",
+    "priceCents": 9900,
+    "files": [
+      {
+        "key": "lodf-lc-840-2011.pdf",
+        "name": "Livro completo"
       }
     ]
   }

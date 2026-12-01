@@ -274,8 +274,10 @@
         </div>
       </section>`;
 
+    /* Slug atual ou anterior (campo "slugsAnteriores"): links antigos já compartilhados continuam funcionando. */
+    const acharPublicacao = (slug) => PUBLICACOES.find((x) => x.slug === slug) || PUBLICACOES.find((x) => (x.slugsAnteriores || []).includes(slug));
     const paginaProduto = (slug) => {
-      const p = PUBLICACOES.find((x) => x.slug === slug);
+      const p = acharPublicacao(slug);
       if (!p) return paginaNaoEncontrada("Publicação não encontrada", "A publicação solicitada não está cadastrada ou o endereço foi alterado.");
 
       const nCapitulos = p.capitulos || p.volumes;
@@ -596,7 +598,7 @@
     };
 
     const paginaPrevia = (slug) => {
-      const produto = PUBLICACOES.find((x) => x.slug === slug);
+      const produto = acharPublicacao(slug);
       if (!produto) return paginaNaoEncontrada("Publicação não encontrada", "A publicação solicitada não está cadastrada ou o endereço foi alterado.");
       const esp = especialidade(produto);
       const { sigla } = partesConcurso(produto);
@@ -778,6 +780,16 @@
         const alvo = document.getElementById(caminho);
         if (alvo) alvo.scrollIntoView({ block: "start" }); else window.scrollTo({ top: 0 });
         return;
+      }
+
+      // Endereço com slug anterior (campo "slugsAnteriores"): troca pelo atual, sem criar entrada no histórico.
+      const antigo = caminho.match(/^\/(produto|previa)\/(.+)$/);
+      if (antigo) {
+        const atual = acharPublicacao(decodificar(antigo[2]));
+        if (atual && atual.slug !== decodificar(antigo[2])) {
+          location.replace(`#/${antigo[1]}/${encodeURIComponent(atual.slug)}${location.hash.includes("?") ? location.hash.slice(location.hash.indexOf("?")) : ""}`);
+          return;
+        }
       }
 
       sairDoTema();

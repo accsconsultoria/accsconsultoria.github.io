@@ -29,7 +29,8 @@ export const PRECO_MIN = 100; // R$ 1,00 — o mesmo mínimo que o Worker aceita
 export const PRECO_MAX = 1_000_000; // R$ 10.000,00 — trava contra erro de digitação
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const NOME_PDF = /^[a-z0-9][a-z0-9._-]*\.pdf$/;
+/* Chave do PDF de venda no R2: arquivo solto na raiz, "<slug>.pdf" ou "<slug>-vol-NN.pdf". */
+export const chaveValida = (slug, chave) => chave === `${slug}.pdf` || new RegExp(`^${slug}-vol-\\d{2}\\.pdf$`).test(chave);
 const HEX64 = /^[a-f0-9]{64}$/;
 /* Campos comerciais/privados: existem só na fonte e nunca vão para a vitrine pública. */
 const SOMENTE_FONTE = ["ativo", "precoCentavos", "arquivos"];
@@ -78,6 +79,11 @@ export const validar = (fonte, { existe = (caminho) => existsSync(join(RAIZ, cam
     else if (slugs.has(p.slug)) erro("código (slug) repetido");
     else slugs.add(p.slug);
 
+    if (p.slugsAnteriores !== undefined) {
+      if (!Array.isArray(p.slugsAnteriores) || p.slugsAnteriores.some((s) => typeof s !== "string" || !SLUG.test(s) || s === p.slug)) {
+        erro('"slugsAnteriores" deve ser uma lista de códigos antigos (minúsculas, números e hífens)');
+      } else for (const s of p.slugsAnteriores) { if (slugs.has(s)) erro(`código anterior "${s}" repetido`); else slugs.add(s); }
+    }
     if (typeof p.nome !== "string" || !p.nome.trim()) erro("nome comercial (nome) ausente");
     if (!AREAS.includes(p.area)) erro(`categoria (area) inválida: use ${AREAS.join(", ")}`);
     if (typeof p.ativo !== "boolean") erro('situação ausente: "ativo" deve ser true ou false');
@@ -93,9 +99,9 @@ export const validar = (fonte, { existe = (caminho) => existsSync(join(RAIZ, cam
       arquivos.forEach((a, j) => {
         const rotulo = `PDF ${j + 1}`;
         if (!a || typeof a !== "object" || Array.isArray(a)) return erro(`${rotulo} inválido`);
-        const prefixo = `${p.slug}/`;
-        if (typeof a.chave !== "string" || !a.chave.startsWith(prefixo) || !NOME_PDF.test(a.chave.slice(prefixo.length))) {
-          erro(`${rotulo}: "chave" no R2 deve ser "${prefixo}<nome>.pdf" (minúsculas, números, ponto, hífen ou sublinhado)`);
+        // PDFs ficam soltos na RAIZ do bucket: "<slug>.pdf" ou, em volumes, "<slug>-vol-NN.pdf" (sem pasta).
+        if (typeof a.chave !== "string" || !chaveValida(p.slug, a.chave)) {
+          erro(`${rotulo}: "chave" no R2 deve ser "${p.slug}.pdf" ou "${p.slug}-vol-NN.pdf" (na raiz do bucket, sem pasta)`);
         } else if (chaves.has(a.chave)) erro(`${rotulo}: a chave "${a.chave}" já é usada por outro PDF`);
         else chaves.add(a.chave);
         if (typeof a.nome !== "string" || !a.nome.trim()) erro(`${rotulo}: "nome" (exibido no e-mail de entrega) ausente`);

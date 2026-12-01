@@ -186,7 +186,14 @@ const rotaDownload = async (env, token, indice) => {
   ).bind(linha.id, now()).run();
   if (reservado.meta.changes !== 1) return gone();
 
-  const objeto = await env.BUCKET.get(arquivo.key);
+  let objeto = await env.BUCKET.get(arquivo.key);
+  // FALLBACK TEMPORÁRIO (remover depois da migração do bucket de produção): se o PDF ainda não estiver
+  // na raiz ("<slug>.pdf"), tenta o caminho antigo com pasta ("<slug>/<slug>.pdf").
+  if (!objeto && !arquivo.key.includes("/")) {
+    objeto = await env.BUCKET.get(`${linha.slug}/${arquivo.key}`);
+    if (objeto) log("arquivo_caminho_antigo", { chave: arquivo.key });
+  }
+  // FIM DO FALLBACK TEMPORÁRIO
   if (!objeto) {
     await env.DB.prepare("UPDATE download_links SET downloads = downloads - 1 WHERE id = ?").bind(linha.id).run();
     log("arquivo_ausente", { chave: arquivo.key });

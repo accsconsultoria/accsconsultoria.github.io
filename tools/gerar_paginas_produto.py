@@ -24,7 +24,7 @@ SAIDA = RAIZ / "produtos"
 if SAIDA.exists():
     shutil.rmtree(SAIDA)
 
-for p in DADOS:
+for p, endereco in [(p, s) for p in DADOS for s in [p["slug"], *p.get("slugsAnteriores", [])]]:
     slug = p["slug"]
     nome = html.escape(p["nome"])
     desc = html.escape(p.get("descricaoCurta") or "Publicação digital para concursos públicos.")
@@ -61,7 +61,7 @@ for p in DADOS:
 </body>
 </html>
 """
-    pasta = SAIDA / slug
+    pasta = SAIDA / endereco  # slug atual ou anterior; o anterior redireciona para o atual
     pasta.mkdir(parents=True)
     (pasta / "index.html").write_text(pagina, encoding="utf-8")
-    print("gerada:", f"produtos/{slug}/index.html")
+    print("gerada:", f"produtos/{endereco}/index.html")
