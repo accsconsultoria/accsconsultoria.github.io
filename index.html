@@ -368,6 +368,7 @@
     .compra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start;margin-top:clamp(40px,7vh,80px)}
     .compra-espaco{min-height:100%}
     .painel{background:#0C0D12;border:1px solid var(--linha-forte);border-radius:28px;padding:clamp(24px,3vw,40px);box-shadow:0 60px 120px -60px rgba(0,0,0,1)}
+    .escolha[hidden]{display:none!important}
     .escolha{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
     .escolha button{flex:1 1 180px;min-height:48px;padding:10px 16px;border-radius:14px;border:1px solid var(--linha);background:transparent;cursor:pointer;text-align:left;font-size:.92rem;color:var(--muted);transition:border-color .25s,background .25s,color .25s}
     .escolha button[aria-checked="true"]{border-color:var(--papel);background:rgba(244,241,234,.06);color:var(--texto)}
@@ -548,7 +549,7 @@
       <div class="compra">
         <div class="compra-espaco" aria-hidden="true"></div>
         <div class="painel" id="painel">
-          <div class="escolha" id="escolha" role="radiogroup" aria-label="Escolha a publicação"></div>
+          <div class="escolha" id="escolha" role="radiogroup" aria-label="Escolha a publicação" hidden></div>
           <div id="resumo"></div>
           <div id="acaoCompra" class="acao-compra"></div>
         </div>
@@ -821,6 +822,9 @@
       $("carrosselContador").innerHTML = n ? `<b>${String(i + 1).padStart(2, "0")}</b> / ${String(n).padStart(2, "0")}` : "";
       $("carrosselPontos").querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
       $("carrosselAnterior").hidden = $("carrosselProximo").hidden = n < 2;
+      // Sem a lista de títulos na seção Comprar: o painel de compra acompanha o livro em destaque no carrossel.
+      const slugAtivo = trilho.children[i]?.dataset.slug;
+      if (slugAtivo && typeof produto !== "undefined" && produto && produto.slug !== slugAtivo) escolherProduto(slugAtivo, false);
       sincronizar3D();
     }
     let quadroCarrossel = 0;
