@@ -25,7 +25,7 @@ export default [
   },
   {
     "slug": "especialista-ses-medico-veterinario",
-    "title": "Especialista SES - Questões de Medicina Veterinária",
+    "title": "Especialista SES - Médico-Veterinário",
     "priceCents": 29900,
     "files": [
       {
@@ -36,7 +36,7 @@ export default [
   },
   {
     "slug": "especialista-ses-nutricionista",
-    "title": "Especialista SES - Questões de Nutrição",
+    "title": "Especialista SES - Nutricionista",
     "priceCents": 29900,
     "files": [
       {
@@ -47,7 +47,7 @@ export default [
   },
   {
     "slug": "especialista-ses-psicologia",
-    "title": "Especialista SES - Questões de Psicologia",
+    "title": "Especialista SES - Psicologia",
     "priceCents": 29900,
     "files": [
       {
@@ -57,13 +57,156 @@ export default [
     ]
   },
   {
+    "slug": "especialista-ses-assistente-social",
+    "title": "Especialista SES - Assistente Social",
+    "priceCents": 29900,
+    "files": [
+      {
+        "key": "especialista-ses-assistente-social.pdf",
+        "name": "Livro completo"
+      }
+    ]
+  },
+  {
+    "slug": "lingua-portuguesa-cebraspe",
+    "title": "CEBRASPE - Língua Portuguesa",
+    "priceCents": 9900,
+    "files": [
+      {
+        "key": "lingua-portuguesa-cebraspe.pdf",
+        "name": "Livro completo"
+      }
+    ]
+  },
+  {
+    "slug": "raciocinio-logico-matematico",
+    "title": "Concursos - Raciocínio Lógico e Matemático",
+    "priceCents": 9900,
+    "files": [
+      {
+        "key": "raciocinio-logico-matematico.pdf",
+        "name": "Livro completo"
+      }
+    ]
+  },
+  {
     "slug": "lodf-lc-840-2011",
-    "title": "Legislação do DF - Questões de LODF e LC 840/2011",
+    "title": "Legislação do DF - LODF e LC 840/2011",
     "priceCents": 9900,
     "files": [
       {
         "key": "lodf-lc-840-2011.pdf",
         "name": "Livro completo"
+      }
+    ]
+  },
+  {
+    "slug": "sus-para-concursos",
+    "title": "Saúde Pública - Sistema Único de Saúde",
+    "priceCents": 9900,
+    "files": [
+      {
+        "key": "sus-para-concursos.pdf",
+        "name": "Livro completo"
+      }
+    ]
+  },
+  {
+    "slug": "especialista-ses-fonoaudiologia-questoes",
+    "title": "Especialista SES - Questões de Fonoaudiologia",
+    "priceCents": 19900,
+    "files": [
+      {
+        "key": "especialista-ses-fonoaudiologia-questoes.pdf",
+        "name": "Livro de questões"
+      }
+    ]
+  },
+  {
+    "slug": "especialista-ses-farmaceutico-bioquimico-questoes",
+    "title": "Especialista SES - Questões de Farmacêutico-Bioquímico",
+    "priceCents": 19900,
+    "files": [
+      {
+        "key": "especialista-ses-farmaceutico-bioquimico-questoes.pdf",
+        "name": "Livro de questões"
+      }
+    ]
+  },
+  {
+    "slug": "especialista-ses-medico-veterinario-questoes",
+    "title": "Especialista SES - Questões de Medicina Veterinária",
+    "priceCents": 19900,
+    "files": [
+      {
+        "key": "especialista-ses-medico-veterinario-questoes.pdf",
+        "name": "Livro de questões"
+      }
+    ]
+  },
+  {
+    "slug": "especialista-ses-nutricionista-questoes",
+    "title": "Especialista SES - Questões de Nutrição",
+    "priceCents": 19900,
+    "files": [
+      {
+        "key": "especialista-ses-nutricionista-questoes.pdf",
+        "name": "Livro de questões"
+      }
+    ]
+  },
+  {
+    "slug": "especialista-ses-psicologia-questoes",
+    "title": "Especialista SES - Questões de Psicologia",
+    "priceCents": 19900,
+    "files": [
+      {
+        "key": "especialista-ses-psicologia-questoes.pdf",
+        "name": "Livro de questões"
+      }
+    ]
+  },
+  {
+    "slug": "lingua-portuguesa-cebraspe-questoes",
+    "title": "CEBRASPE - Questões de Língua Portuguesa",
+    "priceCents": 9900,
+    "files": [
+      {
+        "key": "lingua-portuguesa-cebraspe-questoes.pdf",
+        "name": "Livro de questões"
+      }
+    ]
+  },
+  {
+    "slug": "raciocinio-logico-matematico-questoes",
+    "title": "Concursos - Questões de Raciocínio Lógico e Matemático",
+    "priceCents": 9900,
+    "files": [
+      {
+        "key": "raciocinio-logico-matematico-questoes.pdf",
+        "name": "Livro de questões"
+      }
+    ]
+  },
+  {
+    "slug": "lodf-lc-840-2011-questoes",
+    "title": "Legislação do DF - Questões de LODF e LC 840/2011",
+    "priceCents": 19900,
+    "files": [
+      {
+        "key": "lodf-lc-840-2011-questoes.pdf",
+        "name": "Livro de questões"
+      }
+    ]
+  },
+  {
+    "slug": "sus-para-concursos-questoes",
+    "title": "Saúde Pública - Questões do Sistema Único de Saúde",
+    "priceCents": 19900,
+    "files": [
+      {
+        "key": "sus-para-concursos-questoes.pdf",
+        "name": "Livro de questões"
       }
     ]
   }

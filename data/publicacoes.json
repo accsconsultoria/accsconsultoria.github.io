@@ -160,7 +160,7 @@
     },
     {
       "slug": "especialista-ses-medico-veterinario",
-      "nome": "Especialista SES - Questões de Medicina Veterinária",
+      "nome": "Especialista SES - Médico-Veterinário",
       "ativo": true,
       "precoCentavos": 29900,
       "arquivos": [
@@ -171,24 +171,19 @@
           "sha256": "30ce172696b8e9834a6fc0fe20500bf1aae1b177cb128501f5c3351fc74288c2"
         }
       ],
-      "descricaoCurta": "Medicina Veterinária — questões comentadas para Especialista em Saúde (SES-DF · CEBRASPE). Só questões, com gabarito e comentário em cada item.",
+      "descricaoCurta": "Medicina Veterinária em Saúde Pública: conteúdo teórico e questões comentadas para o cargo de Médico-Veterinário (SES-DF · CEBRASPE).",
       "capa": "assets/capas/especialista-ses-medico-veterinario.jpg",
       "area": "saude",
-      "tipo": "Questões comentadas",
       "banca": "CEBRASPE",
-      "modalidade": "Certo ou Errado",
-      "conteudo": [
-        "Só questões",
-        "Gabarito e comentário em cada item",
-        "Treinamento intensivo"
-      ],
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Médico-Veterinário",
+      "tipo": "Livro",
+      "paginas": 453,
       "previa": "previews/especialista-ses-medico-veterinario-previa.pdf"
     },
     {
       "slug": "especialista-ses-nutricionista",
-      "nome": "Especialista SES - Questões de Nutrição",
+      "nome": "Especialista SES - Nutricionista",
       "ativo": true,
       "precoCentavos": 29900,
       "arquivos": [
@@ -199,24 +194,19 @@
           "sha256": "789c6259e6282ddaf84d40cb014ee79615fa626bf9b629e3168263cfac8f0571"
         }
       ],
-      "descricaoCurta": "Nutrição — questões comentadas para Especialista em Saúde (SES-DF · CEBRASPE). Só questões, com gabarito e comentário em cada item.",
+      "descricaoCurta": "Nutrição para Concursos: livro didático para o cargo de Nutricionista (SES-DF · CEBRASPE).",
       "capa": "assets/capas/especialista-ses-nutricionista.jpg",
       "area": "saude",
-      "tipo": "Questões comentadas",
       "banca": "CEBRASPE",
-      "modalidade": "Certo ou Errado",
-      "conteudo": [
-        "Só questões",
-        "Gabarito e comentário em cada item",
-        "Treinamento intensivo"
-      ],
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Nutricionista",
+      "tipo": "Livro",
+      "paginas": 218,
       "previa": "previews/especialista-ses-nutricionista-previa.pdf"
     },
     {
       "slug": "especialista-ses-psicologia",
-      "nome": "Especialista SES - Questões de Psicologia",
+      "nome": "Especialista SES - Psicologia",
       "ativo": true,
       "precoCentavos": 29900,
       "arquivos": [
@@ -227,26 +217,43 @@
           "sha256": "58dfa274604f0f4c565ad43ea90c3683f1b54682325c6b089f3b4bea1ebdfad9"
         }
       ],
-      "descricaoCurta": "Psicologia — questões comentadas para Especialista em Saúde, Cargo 111 (SES-DF · CEBRASPE). Só questões, com gabarito e comentário em cada item.",
+      "descricaoCurta": "Psicologia: clínica, hospital e saúde mental no SUS, para o Cargo 111 (SES-DF · CEBRASPE).",
       "capa": "assets/capas/especialista-ses-psicologia.jpg",
       "area": "saude",
-      "tipo": "Questões comentadas",
       "banca": "CEBRASPE",
-      "modalidade": "Certo ou Errado",
-      "conteudo": [
-        "Só questões",
-        "Gabarito e comentário em cada item",
-        "Treinamento intensivo"
-      ],
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Cargo 111 – Psicologia",
+      "tipo": "Livro",
+      "paginas": 373,
       "previa": "previews/especialista-ses-psicologia-previa.pdf"
     },
     {
-      "slug": "lingua-portuguesa-cebraspe",
-      "nome": "CEBRASPE - Questões de Língua Portuguesa",
+      "slug": "especialista-ses-assistente-social",
+      "nome": "Especialista SES - Assistente Social",
       "ativo": true,
-      "precoCentavos": null,
+      "precoCentavos": 29900,
+      "arquivos": [
+        {
+          "chave": "especialista-ses-assistente-social.pdf",
+          "nome": "Livro completo",
+          "bytes": 363854,
+          "sha256": "fb1c0fddfa7e6cf319d86c483a4ac53f32b9b73ae2ed9d84ad5fdd90c4d72f88"
+        }
+      ],
+      "descricaoCurta": "Serviço Social: fundamentos, políticas sociais e prática, para o Cargo 102 (SES-DF · CEBRASPE).",
+      "capa": "assets/capas/especialista-ses-assistente-social.jpg",
+      "area": "saude",
+      "tipo": "Livro",
+      "paginas": 54,
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Cargo 102 – Assistente Social",
+      "banca": "CEBRASPE"
+    },
+    {
+      "slug": "lingua-portuguesa-cebraspe",
+      "nome": "CEBRASPE - Língua Portuguesa",
+      "ativo": true,
+      "precoCentavos": 9900,
       "arquivos": [
         {
           "chave": "lingua-portuguesa-cebraspe.pdf",
@@ -255,22 +262,37 @@
           "sha256": "a1670af8f43ea734ef01211ff1806b851fcd2640b6d4549d053ccb9b2aa89187"
         }
       ],
-      "descricaoCurta": "Língua Portuguesa — questões comentadas para concursos públicos (CEBRASPE). Só questões, com gabarito e comentário em cada item.",
+      "descricaoCurta": "Língua Portuguesa: teoria aplicada e itens comentados — texto, gramática e reescrita (CEBRASPE).",
       "capa": "assets/capas/lingua-portuguesa-cebraspe.jpg",
       "area": "outras",
-      "tipo": "Questões comentadas",
       "banca": "CEBRASPE",
-      "modalidade": "Certo ou Errado",
-      "conteudo": [
-        "Só questões",
-        "Gabarito e comentário em cada item",
-        "Treinamento intensivo"
-      ],
+      "tipo": "Livro",
+      "paginas": 185,
       "previa": "previews/lingua-portuguesa-cebraspe-previa.pdf"
     },
     {
+      "slug": "raciocinio-logico-matematico",
+      "nome": "Concursos - Raciocínio Lógico e Matemático",
+      "ativo": true,
+      "precoCentavos": 9900,
+      "arquivos": [
+        {
+          "chave": "raciocinio-logico-matematico.pdf",
+          "nome": "Livro completo",
+          "bytes": 1018075,
+          "sha256": "0f7364fe78630a2367c6186ab7b0ba8e0a71ca49c3b7cdfc288bf1ef6b40cf60"
+        }
+      ],
+      "descricaoCurta": "Raciocínio Lógico e Matemático: teoria passo a passo e questões comentadas para concursos públicos.",
+      "capa": "assets/capas/raciocinio-logico-matematico.jpg",
+      "area": "outras",
+      "tipo": "Livro",
+      "paginas": 189,
+      "previa": "previews/raciocinio-logico-matematico-previa.pdf"
+    },
+    {
       "slug": "lodf-lc-840-2011",
-      "nome": "Legislação do DF - Questões de LODF e LC 840/2011",
+      "nome": "Legislação do DF - LODF e LC 840/2011",
       "ativo": true,
       "precoCentavos": 9900,
       "arquivos": [
@@ -281,17 +303,278 @@
           "sha256": "010faf96a7a19021a7f58d3654196211e455d04b66126767306c9a7b30dbbefe"
         }
       ],
-      "descricaoCurta": "Legislação do Distrito Federal: LODF e LC 840/2011 — questões comentadas para concursos. Só questões, com gabarito e comentário em cada item.",
+      "descricaoCurta": "Lei Orgânica do DF e LC 840/2011: teoria comentada e questões reais de concursos.",
       "capa": "assets/capas/lodf-lc-840-2011.jpg",
       "area": "direito",
+      "tipo": "Livro",
+      "paginas": 398,
+      "previa": "previews/lodf-lc-840-2011-previa.pdf"
+    },
+    {
+      "slug": "sus-para-concursos",
+      "nome": "Saúde Pública - Sistema Único de Saúde",
+      "ativo": true,
+      "precoCentavos": 9900,
+      "arquivos": [
+        {
+          "chave": "sus-para-concursos.pdf",
+          "nome": "Livro completo",
+          "bytes": 1649905,
+          "sha256": "c93c6e07bf5cc445dd70ccb89ec86b4fd750cef671355a8e41f35c8877122a6b"
+        }
+      ],
+      "descricaoCurta": "Sistema Único de Saúde: livro didático para concursos públicos.",
+      "capa": "assets/capas/sus-para-concursos.jpg",
+      "area": "saude",
+      "tipo": "Livro",
+      "paginas": 248,
+      "previa": "previews/sus-para-concursos-previa.pdf"
+    },
+    {
+      "slug": "especialista-ses-fonoaudiologia-questoes",
+      "nome": "Especialista SES - Questões de Fonoaudiologia",
+      "ativo": true,
+      "precoCentavos": 19900,
+      "arquivos": [
+        {
+          "chave": "especialista-ses-fonoaudiologia-questoes.pdf",
+          "nome": "Livro de questões",
+          "bytes": 1130262,
+          "sha256": "22f261c8779af6747fc6eaa43a974524fd1e5428fbe53bc79ba5b87539460edd"
+        }
+      ],
+      "descricaoCurta": "Fonoaudiologia, Cargo 110 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-fonoaudiologia-questoes.jpg",
+      "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
+      "paginas": 159,
       "conteudo": [
         "Só questões",
         "Gabarito e comentário em cada item",
         "Treinamento intensivo"
       ],
-      "previa": "previews/lodf-lc-840-2011-previa.pdf"
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Cargo 110 – Fonoaudiólogo",
+      "banca": "CEBRASPE"
+    },
+    {
+      "slug": "especialista-ses-farmaceutico-bioquimico-questoes",
+      "nome": "Especialista SES - Questões de Farmacêutico-Bioquímico",
+      "ativo": true,
+      "precoCentavos": 19900,
+      "arquivos": [
+        {
+          "chave": "especialista-ses-farmaceutico-bioquimico-questoes.pdf",
+          "nome": "Livro de questões",
+          "bytes": 1357691,
+          "sha256": "8937c56b62327ede9b59a320ba196cf0d7ad4a36d4437b93cd9de2dc3c40c22f"
+        }
+      ],
+      "descricaoCurta": "Farmacêutico-Bioquímico, Cargo 106 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-farmaceutico-bioquimico-questoes.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 206,
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Cargo 106 – Farmacêutico-Bioquímico",
+      "banca": "CEBRASPE"
+    },
+    {
+      "slug": "especialista-ses-medico-veterinario-questoes",
+      "nome": "Especialista SES - Questões de Medicina Veterinária",
+      "ativo": true,
+      "precoCentavos": 19900,
+      "arquivos": [
+        {
+          "chave": "especialista-ses-medico-veterinario-questoes.pdf",
+          "nome": "Livro de questões",
+          "bytes": 1175958,
+          "sha256": "e26b649620c8fc67a94a92493356392f9ba359ba63358cff61b60e77b4d235a8"
+        }
+      ],
+      "descricaoCurta": "Medicina Veterinária para Médico-Veterinário (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-medico-veterinario-questoes.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 173,
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Médico-Veterinário",
+      "banca": "CEBRASPE",
+      "previa": "previews/especialista-ses-medico-veterinario-questoes-previa.pdf"
+    },
+    {
+      "slug": "especialista-ses-nutricionista-questoes",
+      "nome": "Especialista SES - Questões de Nutrição",
+      "ativo": true,
+      "precoCentavos": 19900,
+      "arquivos": [
+        {
+          "chave": "especialista-ses-nutricionista-questoes.pdf",
+          "nome": "Livro de questões",
+          "bytes": 732117,
+          "sha256": "346598cc9acaf776a3082fe32d248c3318457fafd4c4cb80d171ae22fad3abc7"
+        }
+      ],
+      "descricaoCurta": "Nutrição para Nutricionista (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-nutricionista-questoes.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 86,
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Nutricionista",
+      "banca": "CEBRASPE",
+      "previa": "previews/especialista-ses-nutricionista-questoes-previa.pdf"
+    },
+    {
+      "slug": "especialista-ses-psicologia-questoes",
+      "nome": "Especialista SES - Questões de Psicologia",
+      "ativo": true,
+      "precoCentavos": 19900,
+      "arquivos": [
+        {
+          "chave": "especialista-ses-psicologia-questoes.pdf",
+          "nome": "Livro de questões",
+          "bytes": 902724,
+          "sha256": "cf773d4df7877583a392f8bced21f7894406752b6758d2d55235d55c6bb28567"
+        }
+      ],
+      "descricaoCurta": "Psicologia, Cargo 111 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-psicologia-questoes.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 116,
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Cargo 111 – Psicologia",
+      "banca": "CEBRASPE",
+      "previa": "previews/especialista-ses-psicologia-questoes-previa.pdf"
+    },
+    {
+      "slug": "lingua-portuguesa-cebraspe-questoes",
+      "nome": "CEBRASPE - Questões de Língua Portuguesa",
+      "ativo": true,
+      "precoCentavos": 9900,
+      "arquivos": [
+        {
+          "chave": "lingua-portuguesa-cebraspe-questoes.pdf",
+          "nome": "Livro de questões",
+          "bytes": 737964,
+          "sha256": "c5fddad7fa087b884ee497afb74ee0d30e6ff57d8d749d8d429a3844a6b76c58"
+        }
+      ],
+      "descricaoCurta": "Língua Portuguesa para concursos (CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/lingua-portuguesa-cebraspe-questoes.jpg",
+      "area": "outras",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 79,
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "banca": "CEBRASPE",
+      "previa": "previews/lingua-portuguesa-cebraspe-questoes-previa.pdf"
+    },
+    {
+      "slug": "raciocinio-logico-matematico-questoes",
+      "nome": "Concursos - Questões de Raciocínio Lógico e Matemático",
+      "ativo": true,
+      "precoCentavos": 9900,
+      "arquivos": [
+        {
+          "chave": "raciocinio-logico-matematico-questoes.pdf",
+          "nome": "Livro de questões",
+          "bytes": 800812,
+          "sha256": "3feedeab76936aca648bc417138999f6b2de70cbe84f52393bdd1634470369b9"
+        }
+      ],
+      "descricaoCurta": "Raciocínio Lógico e Matemático para concursos públicos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/raciocinio-logico-matematico-questoes.jpg",
+      "area": "outras",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 99,
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ]
+    },
+    {
+      "slug": "lodf-lc-840-2011-questoes",
+      "nome": "Legislação do DF - Questões de LODF e LC 840/2011",
+      "ativo": true,
+      "precoCentavos": 19900,
+      "arquivos": [
+        {
+          "chave": "lodf-lc-840-2011-questoes.pdf",
+          "nome": "Livro de questões",
+          "bytes": 1794256,
+          "sha256": "2b96d835fa2d11f7341368ca92718c67630afe67dc364dfc70a6caa29f7eea1e"
+        }
+      ],
+      "descricaoCurta": "LODF e LC 840/2011 para concursos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/lodf-lc-840-2011-questoes.jpg",
+      "area": "direito",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 270,
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ]
+    },
+    {
+      "slug": "sus-para-concursos-questoes",
+      "nome": "Saúde Pública - Questões do Sistema Único de Saúde",
+      "ativo": true,
+      "precoCentavos": 19900,
+      "arquivos": [
+        {
+          "chave": "sus-para-concursos-questoes.pdf",
+          "nome": "Livro de questões",
+          "bytes": 1027040,
+          "sha256": "e70d639c41b29ba7a6896781c6ea1e1827dfba4706a9553d09154550c111d010"
+        }
+      ],
+      "descricaoCurta": "Sistema Único de Saúde para concursos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/sus-para-concursos-questoes.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 136,
+      "conteudo": [
+        "Só questões",
+        "Gabarito e comentário em cada item",
+        "Treinamento intensivo"
+      ],
+      "previa": "previews/sus-para-concursos-questoes-previa.pdf"
     }
   ]
 }
