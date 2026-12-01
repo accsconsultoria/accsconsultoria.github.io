@@ -171,7 +171,6 @@
           <nav aria-label="Navegação">
             <a href="../">Início</a>
             <a href="#/catalogo">Catálogo</a>
-            <a href="../biblioteca/">Livros</a>
             ${comprar === true ? '<button type="button" class="pl-botao btn-lilas" id="plTopoComprar">Comprar</button>' : comprar ? `<a class="pl-botao btn-lilas" href="${E.esc(comprar)}">Comprar</a>` : ""}
           </nav>
         </div>
@@ -183,7 +182,6 @@
           <nav aria-label="Rodapé">
             <a href="../">Início</a>
             <a href="#/catalogo">Catálogo</a>
-            <a href="../biblioteca/">Biblioteca 3D</a>
             <a href="${E.esc(E.linkWhatsapp())}" target="_blank" rel="noopener">WhatsApp</a>
             <a href="mailto:${E.esc(E.CONFIG.email)}">E-mail</a>
           </nav>
