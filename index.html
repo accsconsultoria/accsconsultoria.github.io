@@ -185,14 +185,11 @@
     .carrossel-lado svg{transition:transform .3s var(--ease)}
     .carrossel-lado:focus-visible{outline:3px solid #A5F3FC;outline-offset:4px}
     .carrossel-lado[hidden]{display:none}
-    /* Celular: setas na barra de baixo, sem cobrir capa nem título */
-    @media (max-width:767px){
-      .carrossel-lado{top:auto;bottom:-.3rem;width:3.4rem;height:3.4rem}
-      .carrossel-lado.anterior{left:0}
-      .carrossel-lado.proximo{right:0}
-      .carrossel-barra{padding-inline:4.4rem;justify-content:center}
-      .carrossel-pontos{display:none}
-    }
+    /* Celular (layout do desktop reduzido): setas na barra de baixo, sem cobrir capa nem título */
+    .tela-pequena .carrossel-lado{top:auto;bottom:-.55rem;width:4.4rem;height:4.4rem}
+    .tela-pequena .carrossel-lado.anterior{left:0}
+    .tela-pequena .carrossel-lado.proximo{right:0}
+    .tela-pequena .carrossel-barra{padding-inline:5.6rem}
     /* Celular: as setas descem para a barra do carrossel, sem cobrir capa nem texto. */
     .obra-palco{display:flex;justify-content:center;perspective:1800px;padding:20px 0 50px}
     .livro{--w:min(360px,64vw);--h:calc(var(--w) * 4 / 3);--e:calc(var(--w) * .085);position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;
