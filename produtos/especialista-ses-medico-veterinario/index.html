@@ -12,12 +12,12 @@
   <meta property="og:title" content="Especialista SES - Médico-Veterinário">
   <meta property="og:description" content="Medicina Veterinária em Saúde Pública: conteúdo teórico e questões comentadas para o cargo de Médico-Veterinário (SES-DF · CEBRASPE). R$ 299,00 · livro digital em PDF.">
   <meta property="og:url" content="https://accsconsultoria.github.io/produtos/especialista-ses-medico-veterinario/">
-  <meta property="og:image" content="https://accsconsultoria.github.io/assets/capas/especialista-ses-medico-veterinario-v2.jpg">
+  <meta property="og:image" content="https://accsconsultoria.github.io/assets/capas/especialista-ses-medico-veterinario-v3.jpg">
   <meta property="og:image:alt" content="Capa do livro Especialista SES - Médico-Veterinário">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Especialista SES - Médico-Veterinário">
   <meta name="twitter:description" content="Medicina Veterinária em Saúde Pública: conteúdo teórico e questões comentadas para o cargo de Médico-Veterinário (SES-DF · CEBRASPE). R$ 299,00 · livro digital em PDF.">
-  <meta name="twitter:image" content="https://accsconsultoria.github.io/assets/capas/especialista-ses-medico-veterinario-v2.jpg">
+  <meta name="twitter:image" content="https://accsconsultoria.github.io/assets/capas/especialista-ses-medico-veterinario-v3.jpg">
   <script>if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#/produto/especialista-ses-medico-veterinario");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='#']");if(!a)return;var h=a.getAttribute("href");if(h.charAt(1)==="/")return;var el=document.getElementById(h.slice(1));if(el){e.preventDefault();el.scrollIntoView();}},true);</script>
   <meta name="viewport" id="metaViewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow">
@@ -195,7 +195,7 @@
       const { sigla } = partesConcurso(p);
       const cargo = numeroCargo(p);
       const esp = especialidade(p), pre = prefixoNome(p);
-      const dados = [[p.capitulos || p.volumes, "capítulos"], [p.paginas, "páginas"], [p.questoes, "itens comentados"], [p.figuras, "figuras"]].filter(([v]) => v);
+      const dados = [[p.paginas, "páginas"], [p.capitulos || p.volumes, "capítulos"], [p.questoes, "questões"], [p.figuras, "figuras"]].filter(([v]) => v);
       return `
         <article class="pl-obra" data-area="${E.esc(p.area)}" data-slug="${E.esc(p.slug)}">
           <div class="pl-obra-capa">${E.capaHTML(p)}</div>
@@ -297,7 +297,7 @@
       const nCapitulos = p.capitulos || p.volumes;
       // Quatro métricas, só com números do cadastro, nesta ordem de prioridade.
       const metricas = [
-        [nCapitulos, "capítulos"], [p.paginas, "páginas"], [p.questoes, "itens comentados"],
+        [p.paginas, "páginas"], [nCapitulos, "capítulos"], [p.questoes, "questões"],
         [p.figuras, "figuras"], [p.areasConhecimento, "áreas de conhecimento"]
       ].filter(([v]) => v).slice(0, 4);
 
@@ -311,8 +311,8 @@
 
       // O que o preço inclui (dados do cadastro), para o valor nunca aparecer isolado.
       const inclui = [
-        nCapitulos ? `${nCapitulos} capítulos` : "", p.paginas ? `${p.paginas} páginas` : "",
-        p.questoes ? `${p.questoes} itens comentados${p.modalidade ? ` no formato ${p.modalidade}` : ""}` : "",
+        p.paginas ? `${p.paginas} páginas` : "", nCapitulos ? `${nCapitulos} capítulos` : "",
+        p.questoes ? `${p.questoes} questões comentadas${p.modalidade ? ` no formato ${p.modalidade}` : ""}` : "",
         p.figuras ? `${p.figuras} figuras` : ""
       ].filter(Boolean);
       const frase = inclui.length > 1 ? `${inclui.slice(0, -1).join(", ")} e ${inclui.at(-1)}` : inclui.join("");
@@ -620,7 +620,7 @@
       const preco = produto.preco ? E.esc(produto.preco) : "Consulte o valor";
       const whatsapp = E.esc(E.linkWhatsapp(E.mensagemPublicacao(produto)));
       const nCap = produto.capitulos || produto.volumes;
-      const inclui = [nCap ? `${nCap} capítulos` : "", produto.paginas ? `${produto.paginas} páginas` : "", produto.questoes ? `${produto.questoes} itens comentados` : "", produto.figuras ? `${produto.figuras} figuras` : ""].filter(Boolean);
+      const inclui = [produto.paginas ? `${produto.paginas} páginas` : "", nCap ? `${nCap} capítulos` : "", produto.questoes ? `${produto.questoes} questões` : "", produto.figuras ? `${produto.figuras} figuras` : ""].filter(Boolean);
       const trilha = `
         <nav class="pl-trilha mono" aria-label="Você está em">
           <a href="#/catalogo">Catálogo</a><span aria-hidden="true">/</span>

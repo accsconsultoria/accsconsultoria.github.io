@@ -238,7 +238,7 @@
     };
 
     const metricas = (p) => [
-      [p.capitulos || p.volumes, "capítulos"], [p.paginas, "páginas"], [p.questoes, "itens comentados"], [p.figuras, "figuras"]
+      [p.paginas, "páginas"], [p.capitulos || p.volumes, "capítulos"], [p.questoes, "questões"], [p.figuras, "figuras"]
     ].filter(([v]) => Number(v) > 0);
 
     const linkProduto = (p) => `${RAIZ}produtos/${encodeURIComponent(p.slug)}/`;
@@ -312,7 +312,7 @@
         b.querySelector("span").textContent = cargo !== null ? `CARGO ${cargo}` : (grupoAtual.sigla || "").toUpperCase();
         b.querySelector("strong").textContent = especialidade(p);
         // Métricas do livro já na tela principal (capítulos, itens comentados, páginas, figuras).
-        b.querySelector("small").textContent = [[p.capitulos || p.volumes, "capítulos"], [p.questoes, "itens comentados"], [p.paginas, "páginas"], [p.figuras, "figuras"]]
+        b.querySelector("small").textContent = [[p.paginas, "páginas"], [p.capitulos || p.volumes, "capítulos"], [p.questoes, "questões"], [p.figuras, "figuras"]]
           .filter(([v]) => Number(v) > 0).map(([v, r]) => `${v} ${r}`).join(" · ");
         b.setAttribute("aria-label", `${especialidade(p)}${cargo !== null ? `, cargo ${cargo}` : ""}. Abrir informações`);
         b.addEventListener("mouseenter", () => definirFoco(i));
