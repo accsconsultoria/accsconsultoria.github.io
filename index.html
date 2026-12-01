@@ -2,7 +2,12 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=1280">
+  <script>
+    /* Mesmo layout do desktop em qualquer aparelho. Em telas pequenas, que exibem a página reduzida,
+       textos e botões são ampliados para continuarem legíveis e fáceis de tocar. */
+    if (Math.min(screen.width, screen.height) < 820) document.documentElement.classList.add("tela-pequena");
+  </script>
   <title>Publicações para concursos públicos — Livros digitais por concurso, cargo e banca</title>
   <meta name="description" content="Livros digitais especializados para concursos públicos, organizados por concurso, cargo e banca, com teoria organizada e questões comentadas.">
   <meta name="author" content="Publicações para concursos públicos">
