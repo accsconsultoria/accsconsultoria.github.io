@@ -58,8 +58,8 @@ describe("Catálogo único — fonte e derivados", () => {
     const fono = fonte.find((p) => p.slug === "especialista-ses-fonoaudiologia");
     assert.deepEqual(fono.arquivos, [{
       chave: "especialista-ses-fonoaudiologia.pdf", nome: "Coleção completa",
-      bytes: 2187687, sha256: "34f485ab4b42502243311b2d0e95e2f38e4134a5004a456547655bbe9aab0310"
-    }], "PDF de venda recebido do proprietário (tamanho e SHA-256 conferidos no arquivo enviado)");
+      bytes: 2208884, sha256: "1736bd0bec0cba8c881385772215d7e3e5becfeef521f0d1a6030d3a331eb413"
+    }], "PDF de venda recebido do proprietário (tamanho e SHA-256 conferidos no arquivo do R2 de produção)");
     // Os PDFs estão soltos na raiz do bucket com o nome do slug (lista de objetos do R2 informada pelo proprietário).
     for (const p of fonte) assert.deepEqual(p.arquivos.map((a) => a.chave), [`${p.slug}.pdf`], p.slug);
     const farm = fonte.find((p) => p.slug === "especialista-ses-farmaceutico-bioquimico");
