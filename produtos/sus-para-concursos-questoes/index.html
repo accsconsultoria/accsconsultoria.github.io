@@ -205,7 +205,7 @@
             ${dados.length ? `<ul class="pl-obra-dados">${dados.map(([v, r]) => `<li><strong>${v}</strong> ${r}</li>`).join("")}</ul>` : ""}
             <div class="pl-obra-rodape">
               <span class="pl-obra-preco">${p.preco ? E.esc(p.preco) : "Consulte o valor"}</span>
-              <a class="btn-lilas pl-obra-comprar" href="${E.esc(urlCompra(p))}" aria-label="${E.esc(`${E.rotuloCompra(p)}: ${p.nome}`)}">${E.rotuloCompra(p)}</a>
+              <a class="btn-lilas pl-obra-comprar${p.preco ? " com-parcelas" : ""}" href="${E.esc(urlCompra(p))}" aria-label="${E.esc(`${E.rotuloCompra(p)}: ${p.nome}${p.preco ? " — em até 12x sem juros" : ""}`)}"><span class="btn-linha">${E.rotuloCompra(p)}</span>${E.parcelamento(p, "../")}</a>
             </div>
             ${p.previa ? `<div class="pl-obra-acoes">${botaoPrevia(p, "compacto")}</div>` : ""}
           </div>
@@ -370,7 +370,7 @@
                   <p class="pl-preco compra-valor" id="precoDestaque">${preco}</p>
                   ${temPreco && frase ? `<p class="pl-inclui">Investimento único pela publicação completa: ${E.esc(frase)}, em PDF.</p>` : ""}
                   <div class="pl-acoes">
-                    <button type="button" class="pl-botao btn-lilas" id="botaoAdquirir">Adquirir esta publicação <span aria-hidden="true">→</span></button>
+                    <button type="button" class="pl-botao btn-lilas${p.preco ? " com-parcelas" : ""}" id="botaoAdquirir"><span class="btn-linha">Adquirir esta publicação <span aria-hidden="true">→</span></span>${E.parcelamento(p, "../")}</button>
                   </div>
                 </div>
                 <div class="pl-livro-col">
@@ -412,7 +412,7 @@
 
             <div class="barra-compra pl-barra-oculta" id="barraCompra">
               <span class="barra-preco">${preco}</span>
-              <button type="button" class="barra-botao" id="barraBotao">Adquirir</button>
+              <button type="button" class="barra-botao${p.preco ? " com-parcelas" : ""}" id="barraBotao"><span class="btn-linha">Adquirir</span>${E.parcelamento(p, "../")}</button>
             </div>
 
             <div data-estado="3">
@@ -551,7 +551,7 @@
           <input class="campo" id="emailCompra" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com">
           <label for="emailConfirmacao">Confirme o e-mail</label>
           <input class="campo" id="emailConfirmacao" type="email" name="emailConfirmacao" autocomplete="off" inputmode="email" required placeholder="repita o e-mail">
-          <button class="botao-comprar" type="submit">Comprar agora</button>
+          <button class="botao-comprar${p.preco ? " com-parcelas" : ""}" type="submit"><span class="btn-linha">Comprar agora</span>${E.parcelamento(p, "../")}</button>
           <p class="compra-nota">Pagamento seguro pelo Mercado Pago. Ao concluir, você volta para a página do pedido, onde o download é liberado.</p>
           <p class="compra-erro" id="erroCompra" role="alert" hidden></p>
         </form>`;
@@ -589,6 +589,7 @@
           form.emailConfirmacao.focus();
           return;
         }
+        const rotuloBotao = botao.innerHTML; // guarda o selo de parcelamento para restaurar
         botao.disabled = true;
         botao.textContent = "Abrindo o pagamento…";
         try {
@@ -604,7 +605,7 @@
             || "Não foi possível iniciar o pagamento agora. Tente novamente ou consulte pelo WhatsApp.";
           erro.hidden = false;
           botao.disabled = false;
-          botao.textContent = "Comprar agora";
+          botao.innerHTML = rotuloBotao;
         }
       });
     };
@@ -660,7 +661,7 @@
                   <p class="preco">${preco}</p>
                   ${inclui.length ? `<p>${E.esc(inclui.join(" · "))}</p>` : ""}
                   <div class="acoes">
-                    <a class="btn-lilas" href="${E.esc(compra)}">${produto.preco ? "Comprar" : "Adquirir"}</a>
+                    <a class="btn-lilas${produto.preco ? " com-parcelas" : ""}" href="${E.esc(compra)}"><span class="btn-linha">${produto.preco ? "Comprar" : "Adquirir"}</span>${E.parcelamento(produto, "../")}</a>
                     <a class="pl-botao" href="${whatsapp}" target="_blank" rel="noopener">WhatsApp</a>
                   </div>
                 </aside>
@@ -701,7 +702,7 @@
                 <div class="lado">
                   <p class="preco">${preco}</p>
                   <div class="acoes">
-                    <a class="btn-lilas" href="${E.esc(compra)}">${produto.preco ? "Comprar o livro completo" : "Adquirir"}</a>
+                    <a class="btn-lilas${produto.preco ? " com-parcelas" : ""}" href="${E.esc(compra)}"><span class="btn-linha">${produto.preco ? "Comprar o livro completo" : "Adquirir"}</span>${E.parcelamento(produto, "../")}</a>
                     <a class="pl-botao" href="${urlProduto(produto.slug)}">Ver detalhes</a>
                   </div>
                 </div>

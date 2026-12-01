@@ -49,3 +49,10 @@
   .btn-previa,.btn-previa::after{animation:none!important}
   .btn-previa:hover{transform:none}
 }
+
+/* Selo de parcelamento (Mercado Pago) dentro dos botões de compra */
+.com-parcelas{flex-direction:column!important;gap:5px!important;padding-top:10px!important;padding-bottom:10px!important;min-height:62px;line-height:1.1}
+.com-parcelas .btn-linha{display:inline-flex;align-items:center;gap:10px}
+.mp-parcelas{display:inline-flex;align-items:center;gap:6px;font:600 .72rem/1 'Inter',system-ui,sans-serif;letter-spacing:.01em;opacity:.95;white-space:nowrap}
+.mp-logo{width:20px;height:auto;flex:none;display:block}
+.btn-claro.com-parcelas:not(.btn-lilas) .mp-logo{filter:invert(1)}

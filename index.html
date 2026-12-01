@@ -755,7 +755,7 @@
           <dl class="obra-dados">${metricas(p).map(([v, r]) => `<div><dt>${r}</dt><dd>${E.esc(String(v))}</dd></div>`).join("")}</dl>
           <div class="obra-compra">
             <p class="obra-preco">${p.preco ? E.esc(p.preco) : "Consulte o valor"}<small>${E.esc(E.formatoCurto(p))}</small></p>
-            <a class="btn btn-claro btn-lilas" href="#comprar" data-comprar="${E.esc(p.slug)}">Comprar <span class="seta" aria-hidden="true">→</span></a>
+            <a class="btn btn-claro btn-lilas${p.preco ? " com-parcelas" : ""}" href="#comprar" data-comprar="${E.esc(p.slug)}"><span class="btn-linha">Comprar <span class="seta" aria-hidden="true">→</span></span>${E.parcelamento(p)}</a>
             <a class="obra-link" href="${linkProduto(p)}">Ver sumário e detalhes</a>
           </div>
         </div>
@@ -982,7 +982,7 @@
         <form class="form-compra" id="formCompra" novalidate>
           <label for="emailCompra">Seu e-mail para o pedido</label>
           <input class="campo" id="emailCompra" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com">
-          <button class="btn btn-claro" type="submit">Comprar agora · ${E.esc(p.preco)}</button>
+          <button class="btn btn-claro com-parcelas" type="submit"><span class="btn-linha">Comprar agora · ${E.esc(p.preco)}</span>${E.parcelamento(p)}</button>
           <p class="erro" id="erroCompra" role="alert" hidden></p>
         </form>
         <p class="nota">Ao concluir o pagamento, você volta para a página do pedido, onde o download é liberado.</p>
@@ -995,6 +995,7 @@
         erro.hidden = true;
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { erro.textContent = "Informe um e-mail válido para receber o pedido."; erro.hidden = false; campo.focus(); return; }
         const botao = form.querySelector("button");
+        const rotuloBotao = botao.innerHTML; // guarda o selo de parcelamento para restaurar
         botao.disabled = true; botao.textContent = "Abrindo o pagamento…";
         try { location.assign(await E.iniciarCompra(p.slug, email)); }
         catch (falha) {
@@ -1004,7 +1005,7 @@
             limite: "Muitas tentativas. Aguarde alguns minutos."
           };
           erro.textContent = mensagens[falha.codigo] || "Não foi possível abrir o pagamento agora. Tente novamente ou fale pelo WhatsApp.";
-          erro.hidden = false; botao.disabled = false; botao.textContent = `Comprar agora · ${p.preco}`;
+          erro.hidden = false; botao.disabled = false; botao.innerHTML = rotuloBotao;
         }
       });
     };
