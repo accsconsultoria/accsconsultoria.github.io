@@ -25,7 +25,7 @@ export default [
   },
   {
     "slug": "especialista-ses-medico-veterinario",
-    "title": "Especialista SES - Médico-Veterinário",
+    "title": "Especialista SES - Questões de Medicina Veterinária",
     "priceCents": 29900,
     "files": [
       {
@@ -36,7 +36,7 @@ export default [
   },
   {
     "slug": "especialista-ses-nutricionista",
-    "title": "Especialista SES - Nutricionista",
+    "title": "Especialista SES - Questões de Nutrição",
     "priceCents": 29900,
     "files": [
       {
@@ -47,7 +47,7 @@ export default [
   },
   {
     "slug": "especialista-ses-psicologia",
-    "title": "Especialista SES - Psicologia",
+    "title": "Especialista SES - Questões de Psicologia",
     "priceCents": 29900,
     "files": [
       {
@@ -58,7 +58,7 @@ export default [
   },
   {
     "slug": "lodf-lc-840-2011",
-    "title": "LODF e LC 840/2011",
+    "title": "Legislação do DF - Questões de LODF e LC 840/2011",
     "priceCents": 9900,
     "files": [
       {

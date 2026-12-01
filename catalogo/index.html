@@ -144,11 +144,16 @@
 
     /* Peças do padrão da landing, compartilhadas pelas páginas escuras (catálogo, livro e prévia). */
     const prefixoNome = (p) => p.nome.slice(0, p.nome.length - especialidade(p).length).replace(/\s*-\s*$/, "").trim();
-    const classeTituloLongo = (esp) => { const m = Math.max(...esp.split(/[\s-]+/).map((w) => w.length)); return m > 11 ? " longo mlongo" : m > 7 ? " longo" : ""; };
+    const classeTituloLongo = (esp) => { const m = Math.max(...esp.split(/[\s-]+/).map((w) => w.length)); return m > 9 ? " longo mlongo" : m > 7 ? " longo" : ""; };
+    /* Endereço próprio de cada livro e prévia (produtos/<slug>/ e produtos/<slug>/previa/): é o que fica na barra
+       do navegador, então o link compartilhado mostra o nome e a capa do livro (veja tools/gerar_paginas_produto.py). */
+    const urlProduto = (slug) => `../produtos/${encodeURIComponent(slug)}/`;
+    const urlPrevia = (slug) => `../produtos/${encodeURIComponent(slug)}/previa/`;
+    const urlCompra = (p) => `${urlProduto(p.slug)}#/produto/${encodeURIComponent(p.slug)}?comprar=1`;
     const iconeJogar = '<span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg></span>';
     /* Botão chamativo da prévia, sempre junto do livro. */
     const botaoPrevia = (p, variante = "") => p.previa
-      ? `<a class="btn-previa${variante ? ` ${variante}` : ""}" href="#/previa/${encodeURIComponent(p.slug)}" aria-label="Ver a prévia de ${E.esc(p.nome)}">${iconeJogar}<span><strong>Ver prévia</strong><small>Folheie o livro</small></span></a>`
+      ? `<a class="btn-previa${variante ? ` ${variante}` : ""}" href="${urlPrevia(p.slug)}" aria-label="Ver a prévia de ${E.esc(p.nome)}">${iconeJogar}<span><strong>Ver prévia</strong><small>Folheie o livro</small></span></a>`
       : "";
     const plTopo = ({ comprar = false } = {}) => `
       <header class="pl-topo" id="plTopo">
@@ -187,13 +192,13 @@
           <div class="pl-obra-capa">${E.capaHTML(p)}</div>
           <div class="pl-obra-corpo">
             ${pre ? `<p class="pl-obra-pre mono">${E.esc(pre)}</p>` : ""}
-            <h3 class="pl-obra-titulo${classeTituloLongo(esp)}"><a class="pl-obra-alvo" href="#/produto/${encodeURIComponent(p.slug)}">${E.esc(esp)}</a></h3>
+            <h3 class="pl-obra-titulo${classeTituloLongo(esp)}"><a class="pl-obra-alvo" href="${urlProduto(p.slug)}">${E.esc(esp)}</a></h3>
             ${p.cargo ? `<p class="pl-obra-cargo">${E.esc(p.cargo)}</p>` : ""}
             ${sigla || p.banca ? `<p class="pl-obra-certame">${E.esc([sigla, p.banca ? `banca ${p.banca}` : ""].filter(Boolean).join(", "))}</p>` : ""}
             ${dados.length ? `<ul class="pl-obra-dados">${dados.map(([v, r]) => `<li><strong>${v}</strong> ${r}</li>`).join("")}</ul>` : ""}
             <div class="pl-obra-rodape">
               <span class="pl-obra-preco">${p.preco ? E.esc(p.preco) : "Consulte o valor"}</span>
-              <a class="btn-lilas pl-obra-comprar" href="${E.esc(E.linkCompra(p, "#/produto/"))}" aria-label="${E.esc(`${E.rotuloCompra(p)}: ${p.nome}`)}">${E.rotuloCompra(p)}</a>
+              <a class="btn-lilas pl-obra-comprar" href="${E.esc(urlCompra(p))}" aria-label="${E.esc(`${E.rotuloCompra(p)}: ${p.nome}`)}">${E.rotuloCompra(p)}</a>
             </div>
             ${p.previa ? `<div class="pl-obra-acoes">${botaoPrevia(p, "compacto")}</div>` : ""}
           </div>
@@ -235,7 +240,7 @@
             <section class="pl-todos pl-moldura" data-estado="3" aria-labelledby="todosTitulo">
               <p class="pl-indice mono" id="todosTitulo"><b>00</b> Índice · ${plural(itens.length, "título", "títulos")}</p>
               <ol class="pl-todos-lista">${itens.map((p, i) => `
-                <li><a href="#/produto/${encodeURIComponent(p.slug)}">
+                <li><a href="${urlProduto(p.slug)}">
                   <span class="n">${numero(i + 1)}</span>
                   <span class="t">${E.esc(p.nome)}</span>
                   <span class="m">${E.esc([p.cargo, p.banca].filter(Boolean).join(" · "))}</span>
@@ -392,7 +397,7 @@
                     <div id="compraOnline" class="compra" hidden></div>
                     <a class="botao-comprar" id="botaoWhatsapp" href="${E.esc(whatsapp)}" target="_blank" rel="noopener">Adquirir pelo WhatsApp</a>
                     <p class="painel-nota" id="notaPainel">A mensagem já identifica esta publicação.</p>
-                    ${p.previa ? `<a class="painel-previa" href="#/previa/${encodeURIComponent(p.slug)}">Ver prévia do conteúdo</a>` : ""}
+                    ${p.previa ? `<a class="painel-previa" href="${urlPrevia(p.slug)}">Ver prévia do conteúdo</a>` : ""}
                   </section>
                 </div>
               </section>
@@ -409,7 +414,7 @@
               <p class="pl-indice mono"><b>${numero(secoes.length + 2)}</b> Catálogo</p>
               <h2 class="pl-h2" id="titulo-outras">Outras publicações.</h2>
               <div class="pl-outras-grade">${outras.map((x) => `
-                <a class="pl-cartao" href="#/produto/${encodeURIComponent(x.slug)}">
+                <a class="pl-cartao" href="${urlProduto(x.slug)}">
                   ${x.capa ? `<img src="${E.esc(x.capa)}" alt="Capa da publicação ${E.esc(x.nome)}" loading="lazy" width="96" height="128">` : "<span></span>"}
                   <div><strong>${E.esc(especialidade(x))}</strong><span>${E.esc([x.cargo, x.banca].filter(Boolean).join(" · "))}</span><em>${x.preco ? E.esc(x.preco) : "Consulte o valor"}</em></div>
                 </a>`).join("")}</div>
@@ -602,7 +607,7 @@
       if (!produto) return paginaNaoEncontrada("Publicação não encontrada", "A publicação solicitada não está cadastrada ou o endereço foi alterado.");
       const esp = especialidade(produto);
       const { sigla } = partesConcurso(produto);
-      const compra = E.linkCompra(produto, "#/produto/");
+      const compra = urlCompra(produto);
       const preco = produto.preco ? E.esc(produto.preco) : "Consulte o valor";
       const whatsapp = E.esc(E.linkWhatsapp(E.mensagemPublicacao(produto)));
       const nCap = produto.capitulos || produto.volumes;
@@ -610,7 +615,7 @@
       const trilha = `
         <nav class="pl-trilha mono" aria-label="Você está em">
           <a href="#/catalogo">Catálogo</a><span aria-hidden="true">/</span>
-          <a href="#/produto/${encodeURIComponent(produto.slug)}">${E.esc(produto.nome)}</a><span aria-hidden="true">/</span>
+          <a href="${urlProduto(produto.slug)}">${E.esc(produto.nome)}</a><span aria-hidden="true">/</span>
           <span aria-current="page">Prévia</span>
         </nav>`;
       if (!produto.previa) {
@@ -623,7 +628,7 @@
                 ${trilha}
                 <h1 class="pl-prev-titulo">Prévia <em>indisponível.</em></h1>
                 <p class="pl-prev-livro">Esta publicação ainda não possui prévia autorizada.</p>
-                <p style="margin-top:26px"><a class="pl-botao btn-lilas" href="#/produto/${encodeURIComponent(produto.slug)}">Ver a publicação</a></p>
+                <p style="margin-top:26px"><a class="pl-botao btn-lilas" href="${urlProduto(produto.slug)}">Ver a publicação</a></p>
               </section>
               ${plRodape()}
             </div>
@@ -690,7 +695,7 @@
                   <p class="preco">${preco}</p>
                   <div class="acoes">
                     <a class="btn-lilas" href="${E.esc(compra)}">${produto.preco ? "Comprar o livro completo" : "Adquirir"}</a>
-                    <a class="pl-botao" href="#/produto/${encodeURIComponent(produto.slug)}">Ver detalhes</a>
+                    <a class="pl-botao" href="${urlProduto(produto.slug)}">Ver detalhes</a>
                   </div>
                 </div>
               </div>
@@ -782,13 +787,20 @@
         return;
       }
 
-      // Endereço com slug anterior (campo "slugsAnteriores"): troca pelo atual, sem criar entrada no histórico.
-      const antigo = caminho.match(/^\/(produto|previa)\/(.+)$/);
-      if (antigo) {
-        const atual = acharPublicacao(decodificar(antigo[2]));
-        if (atual && atual.slug !== decodificar(antigo[2])) {
-          location.replace(`#/${antigo[1]}/${encodeURIComponent(atual.slug)}${location.hash.includes("?") ? location.hash.slice(location.hash.indexOf("?")) : ""}`);
-          return;
+      // Livro e prévia têm endereço próprio (produtos/<slug>/ e produtos/<slug>/previa/), que é o que aparece ao
+      // compartilhar o link. Links antigos (catalogo/#/produto/…, slug anterior) vão para esse endereço, sem criar
+      // entrada no histórico.
+      const rotaLivro = caminho.match(/^\/(produto|previa)\/(.+)$/);
+      if (rotaLivro) {
+        const atual = acharPublicacao(decodificar(rotaLivro[2]));
+        if (atual) {
+          const tipo = rotaLivro[1] === "previa" && atual.previa ? "previa" : "produto";
+          const destino = new URL(`../produtos/${encodeURIComponent(atual.slug)}/${tipo === "previa" ? "previa/" : ""}`, document.baseURI);
+          if (location.pathname !== destino.pathname || atual.slug !== decodificar(rotaLivro[2])) {
+            const consulta = location.hash.includes("?") ? location.hash.slice(location.hash.indexOf("?")) : "";
+            location.replace(`${destino.href}${location.search}#/${tipo}/${encodeURIComponent(atual.slug)}${consulta}`);
+            return;
+          }
         }
       }
 

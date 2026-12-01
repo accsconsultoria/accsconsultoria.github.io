@@ -207,7 +207,9 @@ html.pl-pequena .pl-titulo .pl-esp.mlongo{font-size:3vw}
 .pl-todos-lista .pr{font-family:var(--display);font-weight:700;font-size:1.2rem}
 .pl-cat-concursos{padding-bottom:clamp(60px,10vh,110px)}
 .pl-cat-concurso{padding-top:clamp(60px,10vh,120px);scroll-margin-top:96px}
-.pl-cat-concurso-cab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px clamp(24px,4vw,56px);align-items:end;margin-bottom:clamp(26px,4vh,44px)}
+.pl-cat-concurso-cab{display:flex;flex-wrap:wrap;gap:10px clamp(24px,4vw,56px);align-items:flex-end;margin-bottom:clamp(26px,4vh,44px)}
+.pl-cat-concurso-cab>*{flex:0 1 auto;min-width:0}
+.pl-cat-concurso-cab>:last-child{flex:1 1 300px}
 .pl-cat-sigla{font-size:clamp(2.6rem,7vw,6rem);font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.04em}
 .pl-cat-concurso-cab p{margin:0}
 .pl-cat-orgao{font-size:clamp(1.05rem,1.6vw,1.4rem);color:var(--texto);line-height:1.3}
@@ -222,6 +224,7 @@ html.pl-pequena .pl-titulo .pl-esp.mlongo{font-size:3vw}
 .pl-obra-pre{color:var(--aqua);margin-bottom:8px}
 .pl-obra-titulo{font-size:clamp(1.7rem,3vw,2.8rem);font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.92;overflow-wrap:break-word;hyphens:manual}
 .pl-obra-titulo.longo{font-size:clamp(1.4rem,2.3vw,2.2rem)}
+.pl-obra-titulo.longo.mlongo{font-size:clamp(1.15rem,1.75vw,1.7rem)}
 .pl-obra-alvo{color:inherit;text-decoration:none}
 .pl-obra-alvo::after{content:"";position:absolute;inset:0;z-index:1;border-radius:28px}
 .pl-obra-alvo:focus-visible{outline:none}

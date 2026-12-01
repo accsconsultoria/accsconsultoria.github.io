@@ -160,7 +160,7 @@
     },
     {
       "slug": "especialista-ses-medico-veterinario",
-      "nome": "Especialista SES - Médico-Veterinário",
+      "nome": "Especialista SES - Questões de Medicina Veterinária",
       "ativo": true,
       "precoCentavos": 29900,
       "arquivos": [
@@ -188,7 +188,7 @@
     },
     {
       "slug": "especialista-ses-nutricionista",
-      "nome": "Especialista SES - Nutricionista",
+      "nome": "Especialista SES - Questões de Nutrição",
       "ativo": true,
       "precoCentavos": 29900,
       "arquivos": [
@@ -211,11 +211,12 @@
         "Treinamento intensivo"
       ],
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Nutricionista"
+      "cargo": "Nutricionista",
+      "previa": "previews/especialista-ses-nutricionista-previa.pdf"
     },
     {
       "slug": "especialista-ses-psicologia",
-      "nome": "Especialista SES - Psicologia",
+      "nome": "Especialista SES - Questões de Psicologia",
       "ativo": true,
       "precoCentavos": 29900,
       "arquivos": [
@@ -243,7 +244,7 @@
     },
     {
       "slug": "lingua-portuguesa-cebraspe",
-      "nome": "Língua Portuguesa - CEBRASPE",
+      "nome": "CEBRASPE - Questões de Língua Portuguesa",
       "ativo": true,
       "precoCentavos": null,
       "arquivos": [
@@ -264,11 +265,12 @@
         "Só questões",
         "Gabarito e comentário em cada item",
         "Treinamento intensivo"
-      ]
+      ],
+      "previa": "previews/lingua-portuguesa-cebraspe-previa.pdf"
     },
     {
       "slug": "lodf-lc-840-2011",
-      "nome": "LODF e LC 840/2011",
+      "nome": "Legislação do DF - Questões de LODF e LC 840/2011",
       "ativo": true,
       "precoCentavos": 9900,
       "arquivos": [
@@ -288,7 +290,8 @@
         "Só questões",
         "Gabarito e comentário em cada item",
         "Treinamento intensivo"
-      ]
+      ],
+      "previa": "previews/lodf-lc-840-2011-previa.pdf"
     }
   ]
 }
