@@ -260,6 +260,24 @@
       "banca": "CEBRASPE"
     },
     {
+      "slug": "especialista-ses-administrador",
+      "nome": "Especialista SES - Administrador",
+      "ativo": true,
+      "precoCentavos": 29900,
+      "arquivos": [],
+      "descricaoCurta": "Administração: teoria e questões comentadas para o cargo de Administrador (SES-DF · CEBRASPE). Atualizado com a Lei 14.133/2021.",
+      "capa": "assets/capas/especialista-ses-administrador.jpg",
+      "area": "administracao-publica",
+      "banca": "CEBRASPE",
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Administrador",
+      "tipo": "Livro",
+      "paginas": 123,
+      "capitulos": 15,
+      "questoes": 120,
+      "figuras": 21
+    },
+    {
       "slug": "lingua-portuguesa-cebraspe",
       "nome": "CEBRASPE - Língua Portuguesa",
       "ativo": true,
