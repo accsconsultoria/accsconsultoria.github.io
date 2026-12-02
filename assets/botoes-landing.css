@@ -53,10 +53,13 @@
 /* Selo de parcelamento (Mercado Pago) dentro dos botões de compra */
 .com-parcelas{flex-direction:column!important;gap:5px!important;padding-top:10px!important;padding-bottom:10px!important;min-height:62px;line-height:1.1}
 .com-parcelas .btn-linha{display:inline-flex;align-items:center;gap:10px}
-.mp-parcelas{display:inline-flex;align-items:center;gap:7px;font:600 .8rem/1 'Inter',system-ui,sans-serif;letter-spacing:.005em;opacity:.95;white-space:nowrap}
-.mp-logo{width:24px;height:auto;flex:none;display:block}
+.mp-parcelas{display:inline-flex;align-items:center;gap:9px;font:600 .82rem/1 'Inter',system-ui,sans-serif;letter-spacing:.005em;opacity:1;white-space:nowrap}
+/* Emblema do Mercado Pago em branco, bem maior, com sombra leve para destacar sobre o verde */
+.mp-logo{width:64px;height:auto;flex:none;display:block;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45))}
+.mp-parcelas{font-size:.9rem;gap:12px}
+.com-parcelas{min-height:96px!important;gap:6px!important}
 .mp-nome{font-weight:700}
-.btn-claro.com-parcelas:not(.btn-lilas) .mp-logo{filter:none}
+.btn-claro.com-parcelas:not(.btn-lilas) .mp-logo{filter:invert(1)}
 
 /* Selos de confiança (fatos do checkout: Mercado Pago, Pix/cartão 12x, PDF por e-mail, WhatsApp) */
 .selos{list-style:none;margin:0;padding:0}
@@ -70,10 +73,10 @@
 .selos-painel strong{display:block;font:600 .9rem/1.25 'Inter',system-ui,sans-serif;color:#F4F4F5}
 .selos-painel small{display:block;margin-top:3px;font:400 .78rem/1.4 'Inter',system-ui,sans-serif;color:#A1A1AA}
 .selos-mp{display:flex;align-items:center;gap:12px;margin:18px 0 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font:400 .82rem/1.4 'Inter',system-ui,sans-serif;color:#C4C4CC}
-.selos-mp img{width:40px;height:auto;flex:none}
+.selos-mp img{width:120px;height:auto;flex:none}
 .selos-mp strong{color:#fff}
 .rodape-pagamento{display:flex;align-items:center;gap:14px;padding-top:18px;padding-bottom:22px;border-top:1px solid rgba(255,255,255,.08);color:#A1A1AA;font:400 .84rem/1.5 'Inter',system-ui,sans-serif}
-.rodape-pagamento img{width:42px;height:auto;flex:none;opacity:.9}
+.rodape-pagamento img{width:140px;height:auto;flex:none;opacity:1}
 .rodape-pagamento p{margin:0}
 .rodape-pagamento strong{color:#E4E4E7}
 html.tela-pequena .selos-linha,html.pl-pequena .selos-linha{font-size:1.2rem}
@@ -92,7 +95,7 @@ html.tela-pequena .selos-painel small,html.pl-pequena .selos-painel small{font-s
 .btn-lilas:hover,.pl .botao-comprar:hover,.obra-compra .btn.btn-lilas:hover,.form-compra .btn.com-parcelas:hover,.pl .barra-botao:hover{
   background:#00b36b!important;transform:translateY(-2px);box-shadow:0 16px 32px -14px rgba(0,200,120,1)!important}
 .btn-lilas:active,.pl .botao-comprar:active{transform:translateY(0)}
-.btn-lilas .mp-logo,.pl .botao-comprar .mp-logo,.form-compra .btn.com-parcelas .mp-logo,.pl .barra-botao .mp-logo{filter:brightness(0)!important;opacity:1}
+.btn-lilas .mp-logo,.pl .botao-comprar .mp-logo,.form-compra .btn.com-parcelas .mp-logo,.pl .barra-botao .mp-logo{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45))!important;opacity:1}
 /* Comprar agora ~30% maior que a prévia, largura generosa */
 .obra-compra .btn.btn-lilas,#botaoAdquirir,.pl-obra-comprar{min-height:76px!important;min-width:min(340px,100%);padding:12px 34px!important;font-size:1.14rem!important}
 .pl-obra-comprar{width:100%;min-width:0}
