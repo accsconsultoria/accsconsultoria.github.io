@@ -53,6 +53,7 @@ describe("Catálogo único — fonte e derivados", () => {
       "especialista-ses-fonoaudiologia": 29900, "especialista-ses-farmaceutico-bioquimico": 29900,
       "especialista-ses-medico-veterinario": 29900, "especialista-ses-nutricionista": 29900,
       "especialista-ses-psicologia": 29900, "especialista-ses-assistente-social": 29900,
+      "especialista-ses-administrador": 29900, // sem PDF por enquanto: aparece no site, não vende online
       "lingua-portuguesa-cebraspe": 9900, "raciocinio-logico-matematico": 9900,
       "lodf-lc-840-2011": 9900, "sus-para-concursos": 9900,
       // Livros de questões: R$ 199,00; Língua Portuguesa e Raciocínio Lógico: R$ 99,00 (informado pelo proprietário).
@@ -68,10 +69,11 @@ describe("Catálogo único — fonte e derivados", () => {
       bytes: 2208884, sha256: "1736bd0bec0cba8c881385772215d7e3e5becfeef521f0d1a6030d3a331eb413"
     }], "PDF de venda recebido do proprietário (tamanho e SHA-256 conferidos no arquivo do R2 de produção)");
     // Os PDFs estão soltos na raiz do bucket com o nome do slug (lista de objetos do R2 informada pelo proprietário).
-    for (const p of fonte) assert.deepEqual(p.arquivos.map((a) => a.chave), [`${p.slug}.pdf`], p.slug);
+    for (const p of fonte.filter((x) => x.arquivos.length)) assert.deepEqual(p.arquivos.map((a) => a.chave), [`${p.slug}.pdf`], p.slug);
+    assert.deepEqual(fonte.find((p) => p.slug === "especialista-ses-administrador").arquivos, [], "PDF do Administrador ainda não enviado ao R2");
     const farm = fonte.find((p) => p.slug === "especialista-ses-farmaceutico-bioquimico");
     assert.deepEqual(farm.slugsAnteriores, ["farmaceutico-bioquimico"], "links antigos do Farmacêutico continuam valendo");
-    assert.deepEqual(catalogoGerado.map((p) => p.slug), Object.keys(PRECOS).filter((s) => PRECOS[s]), "o Worker vende só o que tem preço e PDF");
+    assert.deepEqual(catalogoGerado.map((p) => p.slug), Object.keys(PRECOS).filter((s) => PRECOS[s] && fonte.find((p) => p.slug === s).arquivos.length), "o Worker vende só o que tem preço e PDF");
   });
 
   test("vitrine: só ativos, na ordem da fonte, sem campos privados e com preço formatado dos centavos", () => {
