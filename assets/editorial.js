@@ -154,7 +154,7 @@
      Condição confirmada pelo proprietário: até 12x sem juros na conta Mercado Pago de produção. */
   const parcelamento = (p, raiz = "") =>
     p && p.preco
-      ? `<span class="mp-parcelas"><img class="mp-logo" src="${raiz}assets/marcas/mercado-pago-emblema-escuro.png" alt="" width="24" height="16" aria-hidden="true"><span>em até 12x sem juros <span class="mp-nome">· Mercado Pago</span></span></span>`
+      ? `<span class="mp-parcelas"><img class="mp-logo" src="${raiz}assets/marcas/mercado-pago-emblema-claro.png" alt="" width="64" height="42" aria-hidden="true"><span>em até 12x sem juros <span class="mp-nome">· Mercado Pago</span></span></span>`
       : "";
 
   /* Selos de confiança perto da compra. Só fatos do checkout atual: pagamento no Mercado Pago (Checkout Pro),
