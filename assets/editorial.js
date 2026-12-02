@@ -154,8 +154,33 @@
      Condição confirmada pelo proprietário: até 12x sem juros na conta Mercado Pago de produção. */
   const parcelamento = (p, raiz = "") =>
     p && p.preco
-      ? `<span class="mp-parcelas"><img class="mp-logo" src="${raiz}assets/marcas/mercado-pago.png" alt="" width="20" height="18" aria-hidden="true">em até 12x sem juros</span>`
+      ? `<span class="mp-parcelas"><img class="mp-logo" src="${raiz}assets/marcas/mercado-pago-emblema-escuro.png" alt="" width="24" height="16" aria-hidden="true"><span>em até 12x sem juros <span class="mp-nome">· Mercado Pago</span></span></span>`
       : "";
+
+  /* Selos de confiança perto da compra. Só fatos do checkout atual: pagamento no Mercado Pago (Checkout Pro),
+     Pix ou cartão de crédito em até 12x sem juros, link do PDF por e-mail (vale 7 dias, até 5 downloads) e WhatsApp. */
+  const ICONES = {
+    cadeado: '<path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M12 15v2"/>',
+    cartao: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/>',
+    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+    conversa: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>'
+  };
+  const icone = (n) => `<svg class="selo-icone" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[n]}</svg>`;
+  const selosConfianca = (raiz = "", variante = "painel") => {
+    const itens = [
+      ["cadeado", "Pagamento seguro", "Processado pelo Mercado Pago. Os dados do cartão não passam pelo site."],
+      ["cartao", "Pix ou cartão", "Cartão de crédito em até 12x sem juros."],
+      ["email", "PDF no seu e-mail", "Link enviado após a confirmação. Vale 7 dias, até 5 downloads."],
+      ["conversa", "Atendimento", "Dúvidas antes ou depois da compra pelo WhatsApp."]
+    ];
+    if (variante === "linha") {
+      return `<ul class="selos selos-linha" aria-label="Garantias da compra">${itens.slice(0, 3).map(([i, t]) => `<li>${icone(i)}<span>${t}</span></li>`).join("")}</ul>`;
+    }
+    return `<div class="selos-bloco">
+      <ul class="selos selos-painel" aria-label="Garantias da compra">${itens.map(([i, t, d]) => `<li>${icone(i)}<span><strong>${t}</strong><small>${d}</small></span></li>`).join("")}</ul>
+      <p class="selos-mp"><img src="${raiz}assets/marcas/mercado-pago-claro.png" alt="Mercado Pago" width="46" height="40"><span>Pagamentos processados pelo <strong>Mercado Pago</strong> · Pix e cartão de crédito</span></p>
+    </div>`;
+  };
 
   /* Cartão: o título é o link da página (estendido ao cartão inteiro por CSS) e o botão
      de compra é um link separado, para não aninhar links. */
@@ -257,6 +282,7 @@
     linkCompra,
     rotuloCompra,
     parcelamento,
+    selosConfianca,
     iniciarCabecalho
   };
 })(window);

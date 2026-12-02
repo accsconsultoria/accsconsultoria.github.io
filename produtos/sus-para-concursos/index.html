@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/editorial.css?v=d5f37454c2">
   <link rel="stylesheet" href="../assets/produto-landing.css?v=db650ca1b0">
-  <link rel="stylesheet" href="../assets/botoes-landing.css?v=379e279167">
+  <link rel="stylesheet" href="../assets/botoes-landing.css?v=931534f5bf">
   <link rel="stylesheet" href="../assets/previa-leitor.css?v=abf2abf7b2">
   <script type="importmap">
   { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
@@ -92,11 +92,12 @@
     </div>
   </footer>
 
-  <script src="../assets/editorial.js?v=abe32fd61e"></script>
+  <script src="../assets/editorial.js?v=14093d4194"></script>
   <script>
     const E = window.Editorial;
     // Se o navegador ainda tiver um editorial.js antigo em cache, segue sem o selo de parcelamento.
     if (typeof E.parcelamento !== "function") E.parcelamento = () => "";
+    if (typeof E.selosConfianca !== "function") E.selosConfianca = () => "";
     const escaparHTML = E.esc;
     const app = document.getElementById("app");
     const TITULO_PADRAO = document.title;
@@ -193,6 +194,10 @@
             <a href="${E.esc(E.linkWhatsapp())}" target="_blank" rel="noopener">WhatsApp</a>
             <a href="mailto:${E.esc(E.CONFIG.email)}">E-mail</a>
           </nav>
+        </div>
+        <div class="pl-moldura rodape-pagamento">
+          <img src="../assets/marcas/mercado-pago-claro.png" alt="Mercado Pago" width="46" height="40">
+          <p>Pagamentos processados pelo <strong>Mercado Pago</strong>: Pix ou cartão de crédito em até 12x sem juros. O PDF chega no seu e-mail após a confirmação.</p>
         </div>
       </footer>`;
 
@@ -369,6 +374,7 @@
                   <div class="pl-acoes">
                     <button type="button" class="pl-botao btn-lilas${p.preco ? " com-parcelas" : ""}" id="botaoAdquirir"><span class="btn-linha">Comprar agora <span aria-hidden="true">→</span></span>${E.parcelamento(p, "../")}</button>
                   </div>
+                  ${p.preco ? E.selosConfianca("../", "linha") : ""}
                 </div>
                 <div class="pl-livro-col">
                   <div class="pl-palco" id="plPalco"><span class="sombra" aria-hidden="true"></span><div class="pl-capa-plana">${E.capaHTML(p)}</div></div>
@@ -551,7 +557,8 @@
           <button class="botao-comprar${p.preco ? " com-parcelas" : ""}" type="submit"><span class="btn-linha">Comprar agora</span>${E.parcelamento(p, "../")}</button>
           <p class="compra-nota">Pagamento seguro pelo Mercado Pago. Ao concluir, você volta para a página do pedido, onde o download é liberado.</p>
           <p class="compra-erro" id="erroCompra" role="alert" hidden></p>
-        </form>`;
+        </form>
+        ${E.selosConfianca("../", "painel")}`;
       // Venda online disponível: o preço exibido passa a ser o do servidor e o WhatsApp vira opção secundária.
       const precoOficial = item ? item.price : p.preco;
       for (const id of ["precoPainel", "precoDestaque"]) {
@@ -661,6 +668,7 @@
                     <a class="btn-lilas${produto.preco ? " com-parcelas" : ""}" href="${E.esc(compra)}"><span class="btn-linha">${produto.preco ? "Comprar" : "Adquirir"}</span>${E.parcelamento(produto, "../")}</a>
                     <a class="pl-botao" href="${whatsapp}" target="_blank" rel="noopener">WhatsApp</a>
                   </div>
+                  ${produto.preco ? E.selosConfianca("../", "linha") : ""}
                 </aside>
               </div>
             </section>
