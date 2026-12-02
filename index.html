@@ -21,7 +21,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="assets/botoes-landing.css?v=379e279167">
+  <link rel="stylesheet" href="assets/botoes-landing.css?v=931534f5bf">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" href="data/vitrine.json" as="fetch" crossorigin>
 
@@ -39,7 +39,7 @@
   <script type="importmap">
   { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
   </script>
-  <script src="assets/editorial.js?v=abe32fd61e" defer></script>
+  <script src="assets/editorial.js?v=14093d4194" defer></script>
 
   <style>
     :root{
@@ -569,6 +569,10 @@
         <a id="rodapeEmail" href="mailto:consultoria.accs@gmail.com">E-mail</a>
       </nav>
     </div>
+    <div class="moldura rodape-pagamento">
+      <img src="assets/marcas/mercado-pago-claro.png" alt="Mercado Pago" width="46" height="40">
+      <p>Pagamentos processados pelo <strong>Mercado Pago</strong>: Pix ou cartão de crédito em até 12x sem juros. O PDF chega no seu e-mail após a confirmação.</p>
+    </div>
   </footer>
 
   <script type="module">
@@ -620,6 +624,7 @@
     const { publicacoes: PUBS, erro: erroCatalogo } = await E.carregar("");
     // Se o navegador ainda tiver um editorial.js antigo em cache, segue sem o selo de parcelamento.
     if (typeof E.parcelamento !== "function") E.parcelamento = () => "";
+    if (typeof E.selosConfianca !== "function") E.selosConfianca = () => "";
     const partesConcurso = (p) => {
       const [sigla = "", ...resto] = String(p.concurso || "").split(/\s+[—–]\s+/);
       return { sigla: sigla.trim(), orgao: resto.join(" — ").trim() };
@@ -995,6 +1000,7 @@
           <p class="erro" id="erroCompra" role="alert" hidden></p>
         </form>
         <p class="nota">Ao concluir o pagamento, você volta para a página do pedido, onde o download é liberado.</p>
+        ${E.selosConfianca("", "painel")}
         <p class="nota">Prefere atendimento? <a href="${E.esc(E.linkWhatsapp(E.mensagemPublicacao(p)))}" target="_blank" rel="noopener">Fale pelo WhatsApp</a>.</p>`;
       const form = $("formCompra"), erro = $("erroCompra");
       form.addEventListener("submit", async (e) => {
