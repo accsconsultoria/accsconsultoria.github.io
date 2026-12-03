@@ -15,8 +15,8 @@
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação indicada em cada comentário"
       ],
-      "capa": "assets/capas/especialista-ses-fonoaudiologia-v3.jpg",
-      "previa": "previews/especialista-ses-fonoaudiologia-previa-v2.pdf",
+      "capa": "assets/capas/especialista-ses-fonoaudiologia-v4.jpg",
+      "previa": "previews/especialista-ses-fonoaudiologia-previa-v3.pdf",
       "destaque": false,
       "lancamento": false,
       "area": "saude",
@@ -27,8 +27,8 @@
       "capitulos": 7,
       "areasConhecimento": 7,
       "modalidade": "Certo ou Errado",
-      "questoes": 404,
-      "paginas": 332,
+      "questoes": 410,
+      "paginas": 378,
       "apresentacao": [
         "Livro didático para Fonoaudiólogo (SES-DF, cargo 110), banca CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 7 capítulos e 40 unidades."
       ],
@@ -85,8 +85,8 @@
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação indicada em cada comentário"
       ],
-      "capa": "assets/capas/especialista-ses-farmaceutico-bioquimico-v3.jpg",
-      "previa": "previews/especialista-ses-farmaceutico-bioquimico-previa-v2.pdf",
+      "capa": "assets/capas/especialista-ses-farmaceutico-bioquimico-v4.jpg",
+      "previa": "previews/especialista-ses-farmaceutico-bioquimico-previa-v3.pdf",
       "destaque": false,
       "lancamento": false,
       "area": "saude",
@@ -95,8 +95,8 @@
       "cargo": "Cargo 106 – Farmacêutico-Bioquímico",
       "banca": "CEBRASPE",
       "capitulos": 7,
-      "questoes": 622,
-      "paginas": 458,
+      "questoes": 591,
+      "paginas": 476,
       "figuras": 96,
       "modalidade": "Certo ou Errado",
       "apresentacao": [
@@ -139,16 +139,16 @@
       "slug": "especialista-ses-medico-veterinario",
       "nome": "Especialista SES - Médico-Veterinário",
       "descricaoCurta": "Medicina Veterinária em Saúde Pública: conteúdo teórico e questões comentadas para o cargo de Médico-Veterinário (SES-DF · CEBRASPE).",
-      "capa": "assets/capas/especialista-ses-medico-veterinario-v3.jpg",
+      "capa": "assets/capas/especialista-ses-medico-veterinario-v4.jpg",
       "area": "saude",
       "banca": "CEBRASPE",
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Médico-Veterinário",
       "tipo": "Livro",
-      "paginas": 453,
-      "previa": "previews/especialista-ses-medico-veterinario-previa-v2.pdf",
+      "paginas": 519,
+      "previa": "previews/especialista-ses-medico-veterinario-previa-v3.pdf",
       "capitulos": 14,
-      "questoes": 585,
+      "questoes": 816,
       "figuras": 51,
       "apresentacao": [
         "Livro didático para Médico-Veterinário (SES-DF), sem edital definido; banca de referência CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 14 capítulos e 125 unidades."
@@ -226,16 +226,16 @@
       "slug": "especialista-ses-nutricionista",
       "nome": "Especialista SES - Nutricionista",
       "descricaoCurta": "Nutrição para Concursos: livro didático para o cargo de Nutricionista (SES-DF · CEBRASPE).",
-      "capa": "assets/capas/especialista-ses-nutricionista-v3.jpg",
+      "capa": "assets/capas/especialista-ses-nutricionista-v4.jpg",
       "area": "saude",
       "banca": "CEBRASPE",
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Nutricionista",
       "tipo": "Livro",
-      "paginas": 218,
-      "previa": "previews/especialista-ses-nutricionista-previa-v2.pdf",
+      "paginas": 259,
+      "previa": "previews/especialista-ses-nutricionista-previa-v3.pdf",
       "capitulos": 22,
-      "questoes": 203,
+      "questoes": 288,
       "figuras": 54,
       "apresentacao": [
         "Livro didático para Nutricionista (SES-DF). Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 22 capítulos e 46 unidades."
@@ -356,10 +356,10 @@
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Cargo 111 – Psicologia",
       "tipo": "Livro",
-      "paginas": 373,
-      "previa": "previews/especialista-ses-psicologia-previa-v2.pdf",
+      "paginas": 429,
+      "previa": "previews/especialista-ses-psicologia-previa-v3.pdf",
       "capitulos": 17,
-      "questoes": 317,
+      "questoes": 492,
       "figuras": 131,
       "apresentacao": [
         "Livro didático para Psicólogo (SES-DF, cargo 111), concursos da saúde. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 17 capítulos e 57 unidades."
@@ -454,12 +454,12 @@
       "capa": "assets/capas/especialista-ses-assistente-social-v4.jpg",
       "area": "saude",
       "tipo": "Livro",
-      "paginas": 54,
+      "paginas": 247,
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Cargo 102 – Assistente Social",
       "banca": "CEBRASPE",
       "capitulos": 9,
-      "questoes": 206,
+      "questoes": 348,
       "figuras": 17,
       "apresentacao": [
         "Livro didático para Assistente Social (SES-DF, cargo 102), itens reais do CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 9 capítulos e 34 unidades."
@@ -516,20 +516,20 @@
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
       "modalidade": "Certo ou Errado",
-      "previa": "previews/especialista-ses-assistente-social-previa-v2.pdf",
+      "previa": "previews/especialista-ses-assistente-social-previa-v3.pdf",
       "preco": "R$ 299,00"
     },
     {
       "slug": "especialista-ses-administrador",
       "nome": "Especialista SES - Administrador",
       "descricaoCurta": "Administração: teoria e questões comentadas para o cargo de Administrador (SES-DF · CEBRASPE). Atualizado com a Lei 14.133/2021.",
-      "capa": "assets/capas/especialista-ses-administrador.jpg",
+      "capa": "assets/capas/especialista-ses-administrador-v4.jpg",
       "area": "administracao-publica",
       "banca": "CEBRASPE",
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Administrador",
       "tipo": "Livro",
-      "paginas": 123,
+      "paginas": 199,
       "capitulos": 15,
       "questoes": 225,
       "figuras": 23,
@@ -612,6 +612,7 @@
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
       "modalidade": "Certo ou Errado",
+      "previa": "previews/especialista-ses-administrador-previa.pdf",
       "preco": "R$ 299,00"
     },
     {
@@ -622,8 +623,8 @@
       "area": "outras",
       "banca": "CEBRASPE",
       "tipo": "Livro",
-      "paginas": 185,
-      "previa": "previews/lingua-portuguesa-cebraspe-previa-v2.pdf",
+      "paginas": 220,
+      "previa": "previews/lingua-portuguesa-cebraspe-previa-v3.pdf",
       "capitulos": 14,
       "questoes": 243,
       "figuras": 23,
@@ -708,8 +709,8 @@
       "capa": "assets/capas/raciocinio-logico-matematico-v3.jpg",
       "area": "outras",
       "tipo": "Livro",
-      "paginas": 189,
-      "previa": "previews/raciocinio-logico-matematico-previa-v2.pdf",
+      "paginas": 223,
+      "previa": "previews/raciocinio-logico-matematico-previa-v3.pdf",
       "capitulos": 13,
       "questoes": 197,
       "figuras": 27,
@@ -790,8 +791,8 @@
       "capa": "assets/capas/lodf-lc-840-2011-v3.jpg",
       "area": "direito",
       "tipo": "Livro",
-      "paginas": 398,
-      "previa": "previews/lodf-lc-840-2011-previa-v2.pdf",
+      "paginas": 520,
+      "previa": "previews/lodf-lc-840-2011-previa-v3.pdf",
       "capitulos": 16,
       "questoes": 494,
       "figuras": 11,
@@ -886,8 +887,8 @@
       "capa": "assets/capas/sus-para-concursos-v3.jpg",
       "area": "saude",
       "tipo": "Livro",
-      "paginas": 248,
-      "previa": "previews/sus-para-concursos-previa-v2.pdf",
+      "paginas": 345,
+      "previa": "previews/sus-para-concursos-previa-v3.pdf",
       "capitulos": 9,
       "questoes": 411,
       "figuras": 41,
@@ -952,11 +953,11 @@
       "slug": "especialista-ses-fonoaudiologia-questoes",
       "nome": "Especialista SES - Questões de Fonoaudiologia",
       "descricaoCurta": "Fonoaudiologia, Cargo 110 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/especialista-ses-fonoaudiologia-questoes-v2.jpg",
+      "capa": "assets/capas/especialista-ses-fonoaudiologia-questoes-v3.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 159,
+      "paginas": 186,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação indicada em cada comentário"
@@ -966,7 +967,7 @@
       "banca": "CEBRASPE",
       "previa": "previews/especialista-ses-fonoaudiologia-questoes-previa-v2.pdf",
       "capitulos": 7,
-      "questoes": 404,
+      "questoes": 410,
       "apresentacao": [
         "Caderno de treinamento por questões para Fonoaudiólogo (SES-DF, cargo 110), banca CEBRASPE. São 404 questões Certo ou Errado com gabarito e comentário explicativo, em 7 capítulos."
       ],
@@ -1008,11 +1009,11 @@
       "slug": "especialista-ses-farmaceutico-bioquimico-questoes",
       "nome": "Especialista SES - Questões de Farmacêutico-Bioquímico",
       "descricaoCurta": "Farmacêutico-Bioquímico, Cargo 106 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/especialista-ses-farmaceutico-bioquimico-questoes-v2.jpg",
+      "capa": "assets/capas/especialista-ses-farmaceutico-bioquimico-questoes-v3.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 206,
+      "paginas": 205,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação indicada em cada comentário"
@@ -1068,7 +1069,7 @@
       "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 173,
+      "paginas": 317,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito"
       ],
@@ -1077,7 +1078,7 @@
       "banca": "CEBRASPE",
       "previa": "previews/especialista-ses-medico-veterinario-questoes-previa-v2.pdf",
       "capitulos": 14,
-      "questoes": 580,
+      "questoes": 816,
       "apresentacao": [
         "Caderno de treinamento por questões para Médico-Veterinário (SES-DF), sem edital definido; banca de referência CEBRASPE. São 580 questões Certo ou Errado com gabarito e comentário explicativo, em 14 capítulos."
       ],
@@ -1151,7 +1152,7 @@
       "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 86,
+      "paginas": 107,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação indicada em cada comentário",
@@ -1162,7 +1163,7 @@
       "banca": "CEBRASPE",
       "previa": "previews/especialista-ses-nutricionista-questoes-previa-v2.pdf",
       "capitulos": 5,
-      "questoes": 203,
+      "questoes": 288,
       "apresentacao": [
         "Caderno de treinamento por questões para Nutricionista (SES-DF). São 203 questões Certo ou Errado com gabarito e comentário explicativo, em 5 capítulos."
       ],
@@ -1200,7 +1201,7 @@
       "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 116,
+      "paginas": 185,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Origem das questões: 176 reais; 141 autorais"
@@ -1210,7 +1211,7 @@
       "banca": "CEBRASPE",
       "previa": "previews/especialista-ses-psicologia-questoes-previa.pdf",
       "capitulos": 11,
-      "questoes": 317,
+      "questoes": 492,
       "apresentacao": [
         "Caderno de treinamento por questões para Psicólogo (SES-DF, cargo 111), concursos da saúde. São 317 questões Certo ou Errado com gabarito e comentário explicativo, em 11 capítulos."
       ],
@@ -1272,7 +1273,7 @@
       "area": "outras",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 79,
+      "paginas": 80,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Origem das questões: 127 autorais; 116 reais"
@@ -1330,7 +1331,7 @@
       "area": "outras",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 99,
+      "paginas": 103,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Origem das questões: 115 inéditas; 82 reais"
@@ -1383,7 +1384,7 @@
       "area": "direito",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 270,
+      "paginas": 347,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Origem das questões: 476 reais; 18 autorais"
@@ -1444,7 +1445,7 @@
       "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 136,
+      "paginas": 294,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação (obra e página, ou norma) em parte das questões",

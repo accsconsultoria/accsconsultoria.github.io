@@ -118,3 +118,6 @@ html.tela-pequena .selos-painel small,html.pl-pequena .selos-painel small{font-s
 /* Celular (layout reduzido): Comprar agora ocupa a largura da coluna; prévia menor */
 html.pl-pequena #botaoAdquirir{width:100%;min-height:118px!important;font-size:1.6rem!important}
 html.pl-pequena .pl-livro-col .btn-previa{min-height:70px;font-size:1rem}
+/* Selo de parcelamento: quebra linha em vez de estourar a largura do botão (celular, textos ampliados) */
+.mp-parcelas{white-space:normal;flex-wrap:wrap;justify-content:center;text-align:center;max-width:100%}
+.com-parcelas{max-width:100%;min-width:0}
