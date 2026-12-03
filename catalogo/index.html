@@ -2,7 +2,12 @@
 <html lang="pt-BR" class="carregando">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" id="metaViewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" id="metaViewport" content="width=1280">
+  <script>
+    /* Mesmo layout do desktop em qualquer aparelho, já no primeiro carregamento (como a página inicial).
+       Em telas pequenas, textos e botões são ampliados para continuarem legíveis. */
+    if (Math.min(screen.width, screen.height) < 820) document.documentElement.classList.add("pl-pequena");
+  </script>
   <title>Catálogo de publicações — Concursos públicos</title>
   <meta name="description" content="Catálogo de publicações digitais para concursos públicos, organizado por área profissional, com busca por nome, tema ou concurso.">
   <meta name="robots" content="index, follow">
@@ -26,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/editorial.css?v=d5f37454c2">
   <link rel="stylesheet" href="../assets/produto-landing.css?v=db650ca1b0">
-  <link rel="stylesheet" href="../assets/botoes-landing.css?v=fc434d40c2">
+  <link rel="stylesheet" href="../assets/botoes-landing.css?v=149eb8f433">
   <link rel="stylesheet" href="../assets/previa-leitor.css?v=abf2abf7b2">
   <script type="importmap">
   { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
