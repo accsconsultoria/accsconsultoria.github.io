@@ -1970,6 +1970,28 @@
       ],
       "sumarioTitulo": "Os 9 capítulos",
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
+    },
+    {
+      "slug": "direitos-humanos",
+      "nome": "Direitos Humanos",
+      "categoria": "apostilas",
+      "autor": "Ravan Leão",
+      "ativo": true,
+      "precoCentavos": 29900,
+      "arquivos": [],
+      "descricaoCurta": "Direitos Humanos para concursos públicos de nível médio e superior: teoria, sistemas de proteção e legislação especial, com questões no estilo Cebraspe.",
+      "conteudo": [
+        "Teoria, sistemas de proteção e legislação especial",
+        "Teoria + Questões",
+        "Questões no estilo Cebraspe",
+        "Atualizado com as leis atuais",
+        "Para concursos públicos de nível médio e superior"
+      ],
+      "capa": "assets/capas/direitos-humanos.jpg",
+      "destaque": false,
+      "lancamento": false,
+      "area": "direito",
+      "tipo": "Teoria + Questões"
     }
   ]
 }

@@ -26,6 +26,7 @@ import json
 import pathlib
 import re
 import shutil
+import unicodedata
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://accsconsultoria.github.io"  # endereço técnico do GitHub Pages (não exibido ao visitante)
@@ -137,3 +138,61 @@ for p in DADOS:
         gravar(antigo, redirecionamento(f"../{slug}/", p["nome"]))
         if p.get("previa"):
             gravar(f"{antigo}/previa", redirecionamento(f"../../{slug}/previa/", f"Prévia — {p['nome']}"))
+
+
+# Série do autor: endereço próprio serie/<pasta>/ (carrossel dos livros + catálogo do autor), agrupada pelo campo "autor".
+SERIES_SAIDA = RAIZ / "serie"
+
+
+def pasta_serie(autor):
+    sem_acento = unicodedata.normalize("NFD", autor).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", sem_acento).strip("-")
+
+
+def pagina_serie(autor, itens):
+    pasta = pasta_serie(autor)
+    titulo = f"Série {autor}"
+    descricao = f"Livros do professor {autor} para concursos públicos: " + ", ".join(p["nome"] for p in itens) + "."
+    url = f"{BASE}/serie/{pasta}/"
+    capa = next((p["capa"] for p in itens if p.get("capa")), "")
+    linhas = [
+        '<base href="../../catalogo/">',
+        f"<title>{esc(titulo)} — Publicações para concursos públicos</title>",
+        f'<meta name="description" content="{esc(descricao)}">',
+        f'<link rel="canonical" href="{esc(url)}">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Publicações para concursos públicos">',
+        '<meta property="og:locale" content="pt_BR">',
+        f'<meta property="og:title" content="{esc(titulo)}">',
+        f'<meta property="og:description" content="{esc(descricao)}">',
+        f'<meta property="og:url" content="{esc(url)}">',
+    ]
+    if capa:
+        imagem = f"{BASE}/{capa}"
+        linhas += [
+            f'<meta property="og:image" content="{esc(imagem)}">',
+            f'<meta property="og:image:alt" content="{esc("Capa de " + itens[0]["nome"])}">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:image" content="{esc(imagem)}">',
+        ]
+    rota = f"#/serie/{pasta}"
+    linhas.append(
+        "<script>"
+        f'if(!location.hash)history.replaceState(null,"",location.pathname+location.search+{json.dumps(rota)});'
+        "</script>"
+    )
+    corpo = REMOVER.sub("", MODELO)
+    return corpo.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  ' + "\n  ".join(linhas), 1)
+
+
+if SERIES_SAIDA.exists():
+    shutil.rmtree(SERIES_SAIDA)
+series = {}
+for p in DADOS:
+    if p["slug"] in PRECOS and (p.get("autor") or "").strip():  # só o que está na vitrine
+        series.setdefault(p["autor"].strip(), []).append(p)
+for autor, itens in series.items():
+    pasta = SERIES_SAIDA / pasta_serie(autor)
+    pasta.mkdir(parents=True, exist_ok=True)
+    (pasta / "index.html").write_text(pagina_serie(autor, itens), encoding="utf-8")
+    print("gerada:", f"serie/{pasta_serie(autor)}/index.html")
