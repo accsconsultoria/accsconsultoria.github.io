@@ -68,6 +68,28 @@ export default [
     ]
   },
   {
+    "slug": "especialista-ses-fisioterapeuta",
+    "title": "Especialista SES - Fisioterapeuta",
+    "priceCents": 29900,
+    "files": [
+      {
+        "key": "especialista-ses-fisioterapeuta.pdf",
+        "name": "Livro completo"
+      }
+    ]
+  },
+  {
+    "slug": "especialista-ses-administrador",
+    "title": "Especialista SES - Administrador",
+    "priceCents": 29900,
+    "files": [
+      {
+        "key": "especialista-ses-administrador.pdf",
+        "name": "Livro completo"
+      }
+    ]
+  },
+  {
     "slug": "lingua-portuguesa-cebraspe",
     "title": "CEBRASPE - Língua Portuguesa",
     "priceCents": 9900,
@@ -162,6 +184,28 @@ export default [
     "files": [
       {
         "key": "especialista-ses-psicologia-questoes.pdf",
+        "name": "Livro de questões"
+      }
+    ]
+  },
+  {
+    "slug": "especialista-ses-fisioterapeuta-questoes",
+    "title": "Especialista SES - Questões de Fisioterapia",
+    "priceCents": 19900,
+    "files": [
+      {
+        "key": "especialista-ses-fisioterapeuta-questoes.pdf",
+        "name": "Livro de questões"
+      }
+    ]
+  },
+  {
+    "slug": "especialista-ses-assistente-social-questoes",
+    "title": "Especialista SES - Questões de Serviço Social",
+    "priceCents": 19900,
+    "files": [
+      {
+        "key": "especialista-ses-assistente-social-questoes.pdf",
         "name": "Livro de questões"
       }
     ]

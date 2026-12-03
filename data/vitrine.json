@@ -520,6 +520,109 @@
       "preco": "R$ 299,00"
     },
     {
+      "slug": "especialista-ses-fisioterapeuta",
+      "nome": "Especialista SES - Fisioterapeuta",
+      "descricaoCurta": "Fisioterapia: teoria e questões comentadas para o cargo de Fisioterapeuta (SES-DF · CEBRASPE).",
+      "capa": "assets/capas/especialista-ses-fisioterapeuta.jpg",
+      "area": "saude",
+      "tipo": "Livro",
+      "paginas": 437,
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Fisioterapeuta",
+      "banca": "CEBRASPE",
+      "capitulos": 17,
+      "questoes": 703,
+      "apresentacao": [
+        "Livro didático para Fisioterapeuta (SES-DF). Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 17 capítulos e 69 unidades."
+      ],
+      "sumario": [
+        {
+          "titulo": "Fundamentos, tratamento e procedimentos em Fisioterapia",
+          "itens": 30
+        },
+        {
+          "titulo": "Anatomia, fisiologia e fisiopatologia aplicadas",
+          "itens": 33
+        },
+        {
+          "titulo": "Cinesiologia e biomecânica",
+          "itens": 73
+        },
+        {
+          "titulo": "Testes e provas de função muscular e avaliação postural",
+          "itens": 24
+        },
+        {
+          "titulo": "Recursos terapêuticos: termoterapia, crioterapia, eletroterapia, fototerapia, hidroterapia e mecanoterapia",
+          "itens": 46
+        },
+        {
+          "titulo": "Cinesioterapia motora e respiratória",
+          "itens": 79
+        },
+        {
+          "titulo": "Marcha, dispositivos auxiliares, órteses, próteses e reabilitação de amputados",
+          "itens": 36
+        },
+        {
+          "titulo": "Traumatologia, ortopedia, fisioterapia desportiva e reumatologia",
+          "itens": 65
+        },
+        {
+          "titulo": "Neurologia adulta e pediátrica",
+          "itens": 41
+        },
+        {
+          "titulo": "Fisioterapia em ginecologia e obstetrícia",
+          "itens": 34
+        },
+        {
+          "titulo": "Pediatria, neonatologia e geriatria",
+          "itens": 34
+        },
+        {
+          "titulo": "Fisioterapia em cardiologia",
+          "itens": 29
+        },
+        {
+          "titulo": "Pneumologia, espirometria, gasometria e oxigenoterapia",
+          "itens": 57
+        },
+        {
+          "titulo": "Paciente crítico, ventilação mecânica e exames de imagem",
+          "itens": 30
+        },
+        {
+          "titulo": "Fisioterapia em queimados e em oncologia",
+          "itens": 29
+        },
+        {
+          "titulo": "Suporte básico de vida, atenção domiciliar e cuidados paliativos",
+          "itens": 16
+        },
+        {
+          "titulo": "Humanização, ética e legislação profissional",
+          "itens": 15
+        }
+      ],
+      "sumarioTitulo": "Os 17 capítulos",
+      "conteudo": [
+        "Teoria organizada em 69 unidades, com texto didático por unidade",
+        "Quadros-resumo (9)",
+        "Conceitos-chave por unidade",
+        "Pontos de atenção (armadilhas de prova)",
+        "Síntese ao fim das unidades",
+        "Blocos de aprofundamento com citação autor-data",
+        "Questões no formato Certo ou Errado com comentário e gabarito",
+        "Fundamentação indicada em cada comentário",
+        "Remissão \"Para revisar\" à unidade de teoria"
+      ],
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
+      "modalidade": "Certo ou Errado",
+      "previa": "previews/especialista-ses-fisioterapeuta-previa.pdf",
+      "preco": "R$ 299,00"
+    },
+    {
       "slug": "especialista-ses-administrador",
       "nome": "Especialista SES - Administrador",
       "descricaoCurta": "Administração: teoria e questões comentadas para o cargo de Administrador (SES-DF · CEBRASPE). Atualizado com a Lei 14.133/2021.",
@@ -1262,6 +1365,165 @@
         }
       ],
       "sumarioTitulo": "Os 11 capítulos",
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
+      "preco": "R$ 199,00"
+    },
+    {
+      "slug": "especialista-ses-fisioterapeuta-questoes",
+      "nome": "Especialista SES - Questões de Fisioterapia",
+      "descricaoCurta": "Fisioterapia (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-fisioterapeuta-questoes.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 341,
+      "conteudo": [
+        "Questões no formato Certo ou Errado com comentário e gabarito",
+        "Fundamentação indicada em cada comentário",
+        "Remissão \"Para revisar\" à unidade de teoria"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Fisioterapeuta",
+      "banca": "CEBRASPE",
+      "capitulos": 17,
+      "questoes": 703,
+      "apresentacao": [
+        "Caderno de treinamento por questões para Fisioterapeuta (SES-DF). São 703 questões Certo ou Errado com gabarito e comentário explicativo, em 17 capítulos."
+      ],
+      "sumario": [
+        {
+          "titulo": "Fundamentos, tratamento e procedimentos em Fisioterapia",
+          "itens": 30
+        },
+        {
+          "titulo": "Anatomia, fisiologia e fisiopatologia aplicadas",
+          "itens": 33
+        },
+        {
+          "titulo": "Cinesiologia e biomecânica",
+          "itens": 73
+        },
+        {
+          "titulo": "Testes e provas de função muscular e avaliação postural",
+          "itens": 24
+        },
+        {
+          "titulo": "Recursos terapêuticos: termoterapia, crioterapia, eletroterapia, fototerapia, hidroterapia e mecanoterapia",
+          "itens": 46
+        },
+        {
+          "titulo": "Cinesioterapia motora e respiratória",
+          "itens": 79
+        },
+        {
+          "titulo": "Marcha, dispositivos auxiliares, órteses, próteses e reabilitação de amputados",
+          "itens": 36
+        },
+        {
+          "titulo": "Traumatologia, ortopedia, fisioterapia desportiva e reumatologia",
+          "itens": 65
+        },
+        {
+          "titulo": "Neurologia adulta e pediátrica",
+          "itens": 41
+        },
+        {
+          "titulo": "Fisioterapia em ginecologia e obstetrícia",
+          "itens": 34
+        },
+        {
+          "titulo": "Pediatria, neonatologia e geriatria",
+          "itens": 34
+        },
+        {
+          "titulo": "Fisioterapia em cardiologia",
+          "itens": 29
+        },
+        {
+          "titulo": "Pneumologia, espirometria, gasometria e oxigenoterapia",
+          "itens": 57
+        },
+        {
+          "titulo": "Paciente crítico, ventilação mecânica e exames de imagem",
+          "itens": 30
+        },
+        {
+          "titulo": "Fisioterapia em queimados e em oncologia",
+          "itens": 29
+        },
+        {
+          "titulo": "Suporte básico de vida, atenção domiciliar e cuidados paliativos",
+          "itens": 16
+        },
+        {
+          "titulo": "Humanização, ética e legislação profissional",
+          "itens": 15
+        }
+      ],
+      "sumarioTitulo": "Os 17 capítulos",
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
+      "preco": "R$ 199,00"
+    },
+    {
+      "slug": "especialista-ses-assistente-social-questoes",
+      "nome": "Especialista SES - Questões de Serviço Social",
+      "descricaoCurta": "Serviço Social, Cargo 102 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-assistente-social-questoes.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 156,
+      "conteudo": [
+        "Questões no formato Certo ou Errado com comentário e gabarito",
+        "Fundamentação (obra e página, ou norma) em parte das questões"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Cargo 102 – Assistente Social",
+      "banca": "CEBRASPE",
+      "capitulos": 9,
+      "questoes": 348,
+      "apresentacao": [
+        "Caderno de treinamento por questões para Assistente Social (SES-DF, cargo 102). São 348 questões Certo ou Errado com gabarito e comentário explicativo, em 9 capítulos."
+      ],
+      "sumario": [
+        {
+          "titulo": "Trajetória e fundamentos do Serviço Social",
+          "itens": 9
+        },
+        {
+          "titulo": "Ética profissional e legislação da profissão",
+          "itens": 5
+        },
+        {
+          "titulo": "Pesquisa em Serviço Social",
+          "itens": 11
+        },
+        {
+          "titulo": "Questão social, Estado e políticas sociais",
+          "itens": 19
+        },
+        {
+          "titulo": "Seguridade Social e Política de Assistência Social",
+          "itens": 21
+        },
+        {
+          "titulo": "Política de saúde e Serviço Social na saúde",
+          "itens": 44
+        },
+        {
+          "titulo": "Saúde mental, Reforma Psiquiátrica, álcool e outras drogas",
+          "itens": 7
+        },
+        {
+          "titulo": "Processo de trabalho, instrumentalidade, planejamento e avaliação",
+          "itens": 71
+        },
+        {
+          "titulo": "Família, segmentos e direitos: mulheres, idosos, pessoas com deficiência, crianças e diversidade",
+          "itens": 19
+        }
+      ],
+      "sumarioTitulo": "Os 9 capítulos",
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
       "preco": "R$ 199,00"
     },
