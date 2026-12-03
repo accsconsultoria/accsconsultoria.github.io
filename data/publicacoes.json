@@ -26,7 +26,7 @@
         "Fundamentação indicada em cada comentário"
       ],
       "capa": "assets/capas/especialista-ses-fonoaudiologia-v4.jpg",
-      "previa": "previews/especialista-ses-fonoaudiologia-previa-v3.pdf",
+      "previa": "previews/especialista-ses-fonoaudiologia-previa-v5.pdf",
       "destaque": false,
       "lancamento": false,
       "area": "saude",
@@ -105,7 +105,7 @@
         "Fundamentação indicada em cada comentário"
       ],
       "capa": "assets/capas/especialista-ses-farmaceutico-bioquimico-v4.jpg",
-      "previa": "previews/especialista-ses-farmaceutico-bioquimico-previa-v3.pdf",
+      "previa": "previews/especialista-ses-farmaceutico-bioquimico-previa-v5.pdf",
       "destaque": false,
       "lancamento": false,
       "area": "saude",
@@ -174,7 +174,7 @@
       "cargo": "Médico-Veterinário",
       "tipo": "Livro",
       "paginas": 519,
-      "previa": "previews/especialista-ses-medico-veterinario-previa-v3.pdf",
+      "previa": "previews/especialista-ses-medico-veterinario-previa-v5.pdf",
       "capitulos": 14,
       "questoes": 816,
       "figuras": 51,
@@ -270,7 +270,7 @@
       "cargo": "Nutricionista",
       "tipo": "Livro",
       "paginas": 259,
-      "previa": "previews/especialista-ses-nutricionista-previa-v3.pdf",
+      "previa": "previews/especialista-ses-nutricionista-previa-v5.pdf",
       "capitulos": 22,
       "questoes": 288,
       "figuras": 54,
@@ -403,7 +403,7 @@
       "cargo": "Cargo 111 – Psicologia",
       "tipo": "Livro",
       "paginas": 429,
-      "previa": "previews/especialista-ses-psicologia-previa-v3.pdf",
+      "previa": "previews/especialista-ses-psicologia-previa-v5.pdf",
       "capitulos": 17,
       "questoes": 492,
       "figuras": 131,
@@ -571,7 +571,7 @@
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
       "modalidade": "Certo ou Errado",
-      "previa": "previews/especialista-ses-assistente-social-previa-v3.pdf"
+      "previa": "previews/especialista-ses-assistente-social-previa-v5.pdf"
     },
     {
       "slug": "especialista-ses-fisioterapeuta",
@@ -683,7 +683,7 @@
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
       "modalidade": "Certo ou Errado",
-      "previa": "previews/especialista-ses-fisioterapeuta-previa.pdf"
+      "previa": "previews/especialista-ses-fisioterapeuta-previa-v5.pdf"
     },
     {
       "slug": "especialista-ses-administrador",
@@ -788,7 +788,7 @@
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
       "modalidade": "Certo ou Errado",
-      "previa": "previews/especialista-ses-administrador-previa.pdf"
+      "previa": "previews/especialista-ses-administrador-previa-v5.pdf"
     },
     {
       "slug": "lingua-portuguesa-cebraspe",
@@ -995,7 +995,7 @@
       "area": "direito",
       "tipo": "Livro",
       "paginas": 520,
-      "previa": "previews/lodf-lc-840-2011-previa-v3.pdf",
+      "previa": "previews/lodf-lc-840-2011-previa-v4.pdf",
       "capitulos": 16,
       "questoes": 494,
       "figuras": 11,
@@ -1100,7 +1100,7 @@
       "area": "saude",
       "tipo": "Livro",
       "paginas": 345,
-      "previa": "previews/sus-para-concursos-previa-v3.pdf",
+      "previa": "previews/sus-para-concursos-previa-v4.pdf",
       "capitulos": 9,
       "questoes": 411,
       "figuras": 41,
@@ -1625,7 +1625,7 @@
       ],
       "sumarioTitulo": "Os 17 capítulos",
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
-      "previa": "previews/especialista-ses-fisioterapeuta-questoes-previa.pdf"
+      "previa": "previews/especialista-ses-fisioterapeuta-questoes-previa-v5.pdf"
     },
     {
       "slug": "especialista-ses-assistente-social-questoes",
@@ -1698,7 +1698,7 @@
       ],
       "sumarioTitulo": "Os 9 capítulos",
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
-      "previa": "previews/especialista-ses-assistente-social-questoes-previa.pdf"
+      "previa": "previews/especialista-ses-assistente-social-questoes-previa-v5.pdf"
     },
     {
       "slug": "lingua-portuguesa-cebraspe-questoes",
@@ -1781,7 +1781,7 @@
         }
       ],
       "descricaoCurta": "Raciocínio Lógico e Matemático para concursos públicos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/raciocinio-logico-matematico-questoes.jpg",
+      "capa": "assets/capas/raciocinio-logico-matematico-questoes-v3.jpg",
       "area": "outras",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
@@ -1843,7 +1843,7 @@
         }
       ],
       "descricaoCurta": "LODF e LC 840/2011 para concursos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/lodf-lc-840-2011-questoes.jpg",
+      "capa": "assets/capas/lodf-lc-840-2011-questoes-v3.jpg",
       "area": "direito",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
@@ -1913,7 +1913,7 @@
         }
       ],
       "descricaoCurta": "Sistema Único de Saúde para concursos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/sus-para-concursos-questoes-v2.jpg",
+      "capa": "assets/capas/sus-para-concursos-questoes-v3.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
