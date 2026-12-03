@@ -62,7 +62,8 @@ describe("Catálogo único — fonte e derivados", () => {
       "especialista-ses-psicologia-questoes": 19900,
       "especialista-ses-fisioterapeuta-questoes": 19900, "especialista-ses-assistente-social-questoes": 19900, // informado pelo proprietário: 299 / 199 / 199
       "lingua-portuguesa-cebraspe-questoes": 9900,
-      "raciocinio-logico-matematico-questoes": 9900, "lodf-lc-840-2011-questoes": 19900, "sus-para-concursos-questoes": 19900
+      "raciocinio-logico-matematico-questoes": 9900, "lodf-lc-840-2011-questoes": 19900, "sus-para-concursos-questoes": 19900,
+      "direitos-humanos": 29900 // Série Ravan Leão: R$ 299,00 informado pelo proprietário; só vende online quando o PDF estiver no R2
     };
     assert.deepEqual(Object.fromEntries(fonte.map((p) => [p.slug, p.precoCentavos])), PRECOS);
     const fono = fonte.find((p) => p.slug === "especialista-ses-fonoaudiologia");

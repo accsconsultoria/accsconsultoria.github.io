@@ -30,7 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/editorial.css?v=d5f37454c2">
-  <link rel="stylesheet" href="../assets/produto-landing.css?v=db650ca1b0">
+  <link rel="stylesheet" href="../assets/produto-landing.css?v=f4e3807593">
   <link rel="stylesheet" href="../assets/botoes-landing.css?v=149eb8f433">
   <link rel="stylesheet" href="../assets/previa-leitor.css?v=abf2abf7b2">
   <script type="importmap">
@@ -176,6 +176,7 @@
           <nav aria-label="Navegação">
             <a href="../">Início</a>
             <a href="#/catalogo">Catálogo</a>
+            <a href="../serie/ravan-leao/">Série Ravan Leão</a>
             ${comprar === true ? '<button type="button" class="pl-botao btn-lilas" id="plTopoComprar">Comprar</button>' : comprar ? `<a class="pl-botao btn-lilas" href="${E.esc(comprar)}">Comprar</a>` : ""}
           </nav>
         </div>
@@ -187,6 +188,7 @@
           <nav aria-label="Rodapé">
             <a href="../">Início</a>
             <a href="#/catalogo">Catálogo</a>
+            <a href="../serie/ravan-leao/">Série Ravan Leão</a>
             <a href="${E.esc(E.linkWhatsapp())}" target="_blank" rel="noopener">WhatsApp</a>
             <a href="mailto:${E.esc(E.CONFIG.email)}">E-mail</a>
           </nav>
@@ -270,6 +272,78 @@
             ${plRodape()}
           </div>
         </div>`;
+    };
+
+    /* =========================================================
+       SÉRIE DO AUTOR (#/serie/<chave>, endereço próprio serie/<chave>/)
+       Os livros entram na série pelo campo "autor" do catálogo único: carrossel no alto e catálogo do autor embaixo.
+       ========================================================= */
+    const chaveSerie = (autor) => E.semAcento(autor).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    const acharSerie = (chave) => {
+      const itens = PUBLICACOES.filter((p) => p.autor && chaveSerie(p.autor) === chave);
+      return itens.length ? { chave, autor: itens[0].autor, itens } : null;
+    };
+    const slideSerie = (p, i, total) => {
+      const esp = especialidade(p);
+      const dados = [[p.paginas, "páginas"], [p.capitulos || p.volumes, "capítulos"], [p.questoes, "questões"], [p.figuras, "figuras"]].filter(([v]) => v);
+      return `
+        <article class="pl-serie-slide" aria-roledescription="slide" aria-label="${i + 1} de ${total}: ${E.esc(p.nome)}">
+          <div class="pl-serie-livro">
+            <a class="pl-serie-capa" href="${urlProduto(p.slug)}" aria-label="Abrir a página de ${E.esc(p.nome)}">${E.capaHTML(p)}</a>
+            ${botaoPrevia(p, "grande")}
+          </div>
+          <div class="pl-serie-texto">
+            <p class="pl-kicker mono">${E.esc(p.autor)}${p.tipo ? ` · ${E.esc(p.tipo)}` : ""}</p>
+            <h2 class="pl-serie-titulo${classeTituloLongo(esp)}"><a href="${urlProduto(p.slug)}">${E.esc(esp)}</a></h2>
+            ${p.descricaoCurta ? `<p class="pl-serie-desc">${E.esc(p.descricaoCurta)}</p>` : ""}
+            ${dados.length ? `<ul class="pl-obra-dados">${dados.map(([v, r]) => `<li><strong>${v}</strong> ${r}</li>`).join("")}</ul>` : ""}
+            <div class="pl-serie-compra">
+              <span class="pl-obra-preco">${p.preco ? E.esc(p.preco) : "Consulte o valor"}</span>
+              <a class="btn-lilas pl-obra-comprar${p.preco ? " com-parcelas" : ""}" href="${E.esc(urlCompra(p))}"><span class="btn-linha">${p.preco ? "Comprar agora" : E.rotuloCompra(p)}</span>${E.parcelamento(p, "../")}</a>
+              <a class="pl-serie-detalhes" href="${urlProduto(p.slug)}">Ver sumário e detalhes</a>
+            </div>
+          </div>
+        </article>`;
+    };
+    const paginaSerie = (serie) => `
+        <div class="pl pl-cat pl-serie">
+          <canvas class="pl-campo" id="plCampo" aria-hidden="true"></canvas>
+          ${plTopo()}
+          <div class="pl-conteudo">
+            <section class="pl-cat-hero pl-moldura" data-estado="0" aria-labelledby="serieTitulo">
+              <p class="pl-kicker mono">Série · ${plural(serie.itens.length, "livro", "livros")}</p>
+              <h1 class="pub-titulo pl-cat-titulo" id="serieTitulo">Série <em>${E.esc(serie.autor)}.</em></h1>
+            </section>
+            <section class="pl-serie-carrossel pl-moldura" data-estado="3" aria-roledescription="carrossel" aria-label="Livros da série ${E.esc(serie.autor)}">
+              <div class="pl-serie-trilho" id="serieTrilho" tabindex="0">${serie.itens.map((p, i) => slideSerie(p, i, serie.itens.length)).join("")}</div>
+              ${serie.itens.length > 1 ? `
+              <div class="pl-serie-controles">
+                <button type="button" class="pl-serie-seta" id="serieAnterior" aria-label="Livro anterior">‹</button>
+                <span class="mono" id="serieContador">01 / ${String(serie.itens.length).padStart(2, "0")}</span>
+                <button type="button" class="pl-serie-seta" id="serieProximo" aria-label="Próximo livro">›</button>
+              </div>` : ""}
+            </section>
+            <section class="pl-cat-concurso pl-moldura" id="catalogo-autor" aria-labelledby="catalogoAutorTitulo">
+              <header class="pl-cat-concurso-cab">
+                <h2 class="pl-cat-sigla" id="catalogoAutorTitulo">Catálogo do autor</h2>
+                <div><p class="pl-cat-meta">${plural(serie.itens.length, "publicação", "publicações")} de ${E.esc(serie.autor)}.</p></div>
+              </header>
+              <div class="pl-cat-grade">${serie.itens.map(cartaoObra).join("")}</div>
+            </section>
+            ${plRodape()}
+          </div>
+        </div>`;
+    const iniciarCarrosselSerie = () => {
+      const trilho = document.getElementById("serieTrilho");
+      const ant = document.getElementById("serieAnterior"), prox = document.getElementById("serieProximo"), cont = document.getElementById("serieContador");
+      if (!trilho || !ant) return;
+      const total = trilho.children.length;
+      const atual = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
+      const ir = (i) => trilho.scrollTo({ left: ((i + total) % total) * trilho.clientWidth, behavior: "smooth" });
+      ant.addEventListener("click", () => ir(atual() - 1));
+      prox.addEventListener("click", () => ir(atual() + 1));
+      trilho.addEventListener("scroll", () => { cont.textContent = `${String(atual() + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`; }, { passive: true });
+      trilho.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") ir(atual() + 1); if (e.key === "ArrowLeft") ir(atual() - 1); });
     };
 
     /* =========================================================
@@ -831,6 +905,10 @@
         produtoAtual = PUBLICACOES.find((p) => p.slug === slug) || null;
         html = paginaPrevia(slug);
         titulo = produtoAtual ? `Prévia — ${produtoAtual.nome}` : "Publicação não encontrada";
+      } else if (caminho.startsWith("/serie/") && acharSerie(decodificar(caminho.slice("/serie/".length)))) {
+        const serie = acharSerie(decodificar(caminho.slice("/serie/".length)));
+        html = paginaSerie(serie);
+        titulo = `Série ${serie.autor}`;
       } else {
         html = paginaNaoEncontrada("Página não encontrada", "O endereço solicitado não existe ou foi alterado.");
         titulo = "Página não encontrada";
@@ -842,6 +920,7 @@
       window.scrollTo({ top: 0 });
 
       if (caminho === "/" || caminho === "/catalogo") iniciarTema({});
+      if (caminho.startsWith("/serie/") && titulo.startsWith("Série ")) { iniciarTema({}); iniciarCarrosselSerie(); }
       if (caminho.startsWith("/produto/") && produtoAtual) {
         iniciarPaginaProduto(produtoAtual);
         const compra = iniciarCompraOnline(produtoAtual);
