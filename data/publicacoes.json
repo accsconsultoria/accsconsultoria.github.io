@@ -13,8 +13,8 @@
         {
           "chave": "especialista-ses-fonoaudiologia.pdf",
           "nome": "Coleção completa",
-          "bytes": 2208884,
-          "sha256": "1736bd0bec0cba8c881385772215d7e3e5becfeef521f0d1a6030d3a331eb413"
+          "bytes": 2758565,
+          "sha256": "8b3469c66d3c776f51c909ecab508c5ee5a6e13b62e7300089e3a331fa40c43c"
         }
       ],
       "descricaoCurta": "Especialista SES - Fonoaudiologia: 7 capítulos com 404 questões Certo ou Errado comentadas.",
@@ -90,8 +90,8 @@
         {
           "chave": "especialista-ses-farmaceutico-bioquimico.pdf",
           "nome": "Livro completo",
-          "bytes": 2826072,
-          "sha256": "62ba0881e447fb0378331ff7ce5600364b33b7c94bcd560270cb6e28f32ffea1"
+          "bytes": 3136276,
+          "sha256": "2f62fee473d6b9053f87029427db022436118e3d5891247de7faf18e7e1e96c0"
         }
       ],
       "descricaoCurta": "Especialista SES - Farmacêutico-Bioquímico: preparação com 622 itens Certo ou Errado comentados.",
@@ -162,8 +162,8 @@
         {
           "chave": "especialista-ses-medico-veterinario.pdf",
           "nome": "Livro completo",
-          "bytes": 2614012,
-          "sha256": "30ce172696b8e9834a6fc0fe20500bf1aae1b177cb128501f5c3351fc74288c2"
+          "bytes": 3428830,
+          "sha256": "3c7c7cbaab866fc235309ec7bcd3bfee833dd6a5691d2a1daa3746af69065d9a"
         }
       ],
       "descricaoCurta": "Medicina Veterinária em Saúde Pública: conteúdo teórico e questões comentadas para o cargo de Médico-Veterinário (SES-DF · CEBRASPE).",
@@ -258,8 +258,8 @@
         {
           "chave": "especialista-ses-nutricionista.pdf",
           "nome": "Livro completo",
-          "bytes": 1412394,
-          "sha256": "789c6259e6282ddaf84d40cb014ee79615fa626bf9b629e3168263cfac8f0571"
+          "bytes": 1892991,
+          "sha256": "9d34e05a291064c5497343f9c82a6095820fa205655e62b6c9f4190cb70f7236"
         }
       ],
       "descricaoCurta": "Nutrição para Concursos: livro didático para o cargo de Nutricionista (SES-DF · CEBRASPE).",
@@ -391,8 +391,8 @@
         {
           "chave": "especialista-ses-psicologia.pdf",
           "nome": "Livro completo",
-          "bytes": 2439509,
-          "sha256": "58dfa274604f0f4c565ad43ea90c3683f1b54682325c6b089f3b4bea1ebdfad9"
+          "bytes": 3033040,
+          "sha256": "6b003492ad9bea978db4e436147025d453663f8a4caae32665c6ec550fd876f2"
         }
       ],
       "descricaoCurta": "Psicologia: clínica, hospital e saúde mental no SUS, para o Cargo 111 (SES-DF · CEBRASPE).",
@@ -501,8 +501,8 @@
         {
           "chave": "especialista-ses-assistente-social.pdf",
           "nome": "Livro completo",
-          "bytes": 363854,
-          "sha256": "fb1c0fddfa7e6cf319d86c483a4ac53f32b9b73ae2ed9d84ad5fdd90c4d72f88"
+          "bytes": 1742815,
+          "sha256": "47ed080cf433fb3dfbee5c5eb0c22963f17588fccc2061eb9066fe234030a613"
         }
       ],
       "descricaoCurta": "Serviço Social: fundamentos, políticas sociais e prática, para o Cargo 102 (SES-DF · CEBRASPE).",
@@ -574,11 +574,130 @@
       "previa": "previews/especialista-ses-assistente-social-previa-v3.pdf"
     },
     {
+      "slug": "especialista-ses-fisioterapeuta",
+      "nome": "Especialista SES - Fisioterapeuta",
+      "ativo": true,
+      "precoCentavos": 29900,
+      "arquivos": [
+        {
+          "chave": "especialista-ses-fisioterapeuta.pdf",
+          "nome": "Livro completo",
+          "bytes": 2953141,
+          "sha256": "4f2c07e415145ed1d5553baca034b1bec7a610ca629119c46734f0361ba16287"
+        }
+      ],
+      "descricaoCurta": "Fisioterapia: teoria e questões comentadas para o cargo de Fisioterapeuta (SES-DF · CEBRASPE).",
+      "capa": "assets/capas/especialista-ses-fisioterapeuta.jpg",
+      "area": "saude",
+      "tipo": "Livro",
+      "paginas": 437,
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Fisioterapeuta",
+      "banca": "CEBRASPE",
+      "capitulos": 17,
+      "questoes": 703,
+      "apresentacao": [
+        "Livro didático para Fisioterapeuta (SES-DF). Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 17 capítulos e 69 unidades."
+      ],
+      "sumario": [
+        {
+          "titulo": "Fundamentos, tratamento e procedimentos em Fisioterapia",
+          "itens": 30
+        },
+        {
+          "titulo": "Anatomia, fisiologia e fisiopatologia aplicadas",
+          "itens": 33
+        },
+        {
+          "titulo": "Cinesiologia e biomecânica",
+          "itens": 73
+        },
+        {
+          "titulo": "Testes e provas de função muscular e avaliação postural",
+          "itens": 24
+        },
+        {
+          "titulo": "Recursos terapêuticos: termoterapia, crioterapia, eletroterapia, fototerapia, hidroterapia e mecanoterapia",
+          "itens": 46
+        },
+        {
+          "titulo": "Cinesioterapia motora e respiratória",
+          "itens": 79
+        },
+        {
+          "titulo": "Marcha, dispositivos auxiliares, órteses, próteses e reabilitação de amputados",
+          "itens": 36
+        },
+        {
+          "titulo": "Traumatologia, ortopedia, fisioterapia desportiva e reumatologia",
+          "itens": 65
+        },
+        {
+          "titulo": "Neurologia adulta e pediátrica",
+          "itens": 41
+        },
+        {
+          "titulo": "Fisioterapia em ginecologia e obstetrícia",
+          "itens": 34
+        },
+        {
+          "titulo": "Pediatria, neonatologia e geriatria",
+          "itens": 34
+        },
+        {
+          "titulo": "Fisioterapia em cardiologia",
+          "itens": 29
+        },
+        {
+          "titulo": "Pneumologia, espirometria, gasometria e oxigenoterapia",
+          "itens": 57
+        },
+        {
+          "titulo": "Paciente crítico, ventilação mecânica e exames de imagem",
+          "itens": 30
+        },
+        {
+          "titulo": "Fisioterapia em queimados e em oncologia",
+          "itens": 29
+        },
+        {
+          "titulo": "Suporte básico de vida, atenção domiciliar e cuidados paliativos",
+          "itens": 16
+        },
+        {
+          "titulo": "Humanização, ética e legislação profissional",
+          "itens": 15
+        }
+      ],
+      "sumarioTitulo": "Os 17 capítulos",
+      "conteudo": [
+        "Teoria organizada em 69 unidades, com texto didático por unidade",
+        "Quadros-resumo (9)",
+        "Conceitos-chave por unidade",
+        "Pontos de atenção (armadilhas de prova)",
+        "Síntese ao fim das unidades",
+        "Blocos de aprofundamento com citação autor-data",
+        "Questões no formato Certo ou Errado com comentário e gabarito",
+        "Fundamentação indicada em cada comentário",
+        "Remissão \"Para revisar\" à unidade de teoria"
+      ],
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
+      "modalidade": "Certo ou Errado",
+      "previa": "previews/especialista-ses-fisioterapeuta-previa.pdf"
+    },
+    {
       "slug": "especialista-ses-administrador",
       "nome": "Especialista SES - Administrador",
       "ativo": true,
       "precoCentavos": 29900,
-      "arquivos": [],
+      "arquivos": [
+        {
+          "chave": "especialista-ses-administrador.pdf",
+          "nome": "Livro completo",
+          "bytes": 1502752,
+          "sha256": "6edfcf4f3b889bc025302ef9adef1655322af39278c3e2c605a38fda5b7e2c1d"
+        }
+      ],
       "descricaoCurta": "Administração: teoria e questões comentadas para o cargo de Administrador (SES-DF · CEBRASPE). Atualizado com a Lei 14.133/2021.",
       "capa": "assets/capas/especialista-ses-administrador-v4.jpg",
       "area": "administracao-publica",
@@ -680,8 +799,8 @@
         {
           "chave": "lingua-portuguesa-cebraspe.pdf",
           "nome": "Livro completo",
-          "bytes": 1016577,
-          "sha256": "a1670af8f43ea734ef01211ff1806b851fcd2640b6d4549d053ccb9b2aa89187"
+          "bytes": 1428507,
+          "sha256": "096d3e0d5b8800532fab9b87cbf5bd092b633415cda6fe268e1abcbe40ff989c"
         }
       ],
       "descricaoCurta": "Língua Portuguesa: teoria aplicada e itens comentados — texto, gramática e reescrita (CEBRASPE).",
@@ -776,8 +895,8 @@
         {
           "chave": "raciocinio-logico-matematico.pdf",
           "nome": "Livro completo",
-          "bytes": 1018075,
-          "sha256": "0f7364fe78630a2367c6186ab7b0ba8e0a71ca49c3b7cdfc288bf1ef6b40cf60"
+          "bytes": 1445363,
+          "sha256": "c0e0903341254e3a2233db7b8dfe813d80ffc6f372678dabfbad8e6b4cc55517"
         }
       ],
       "descricaoCurta": "Raciocínio Lógico e Matemático: teoria passo a passo e questões comentadas para concursos públicos.",
@@ -867,8 +986,8 @@
         {
           "chave": "lodf-lc-840-2011.pdf",
           "nome": "Livro completo",
-          "bytes": 2230191,
-          "sha256": "010faf96a7a19021a7f58d3654196211e455d04b66126767306c9a7b30dbbefe"
+          "bytes": 3016886,
+          "sha256": "a1c866ab8060383c52c5c43aa793777ec2a7a463369fb88dc3c7c4c163413cee"
         }
       ],
       "descricaoCurta": "Lei Orgânica do DF e LC 840/2011: teoria comentada e questões reais de concursos.",
@@ -972,8 +1091,8 @@
         {
           "chave": "sus-para-concursos.pdf",
           "nome": "Livro completo",
-          "bytes": 1649905,
-          "sha256": "c93c6e07bf5cc445dd70ccb89ec86b4fd750cef671355a8e41f35c8877122a6b"
+          "bytes": 2480499,
+          "sha256": "985aec724457f5988e5512ed4bfa9108ca627da9c31522b15edb7c9280363970"
         }
       ],
       "descricaoCurta": "Sistema Único de Saúde: livro didático para concursos públicos.",
@@ -1050,8 +1169,8 @@
         {
           "chave": "especialista-ses-fonoaudiologia-questoes.pdf",
           "nome": "Livro de questões",
-          "bytes": 1130262,
-          "sha256": "22f261c8779af6747fc6eaa43a974524fd1e5428fbe53bc79ba5b87539460edd"
+          "bytes": 1403664,
+          "sha256": "3671d2557db955bf1b0189cd07d5519450a899a5f5bfb177f00443da02e95fb0"
         }
       ],
       "descricaoCurta": "Fonoaudiologia, Cargo 110 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
@@ -1115,8 +1234,8 @@
         {
           "chave": "especialista-ses-farmaceutico-bioquimico-questoes.pdf",
           "nome": "Livro de questões",
-          "bytes": 1357691,
-          "sha256": "8937c56b62327ede9b59a320ba196cf0d7ad4a36d4437b93cd9de2dc3c40c22f"
+          "bytes": 1369537,
+          "sha256": "a88728b9f75535c14ce306a2f3194a465062bb22b8a5611ffdcd74e86c6efc18"
         }
       ],
       "descricaoCurta": "Farmacêutico-Bioquímico, Cargo 106 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
@@ -1180,8 +1299,8 @@
         {
           "chave": "especialista-ses-medico-veterinario-questoes.pdf",
           "nome": "Livro de questões",
-          "bytes": 1175958,
-          "sha256": "e26b649620c8fc67a94a92493356392f9ba359ba63358cff61b60e77b4d235a8"
+          "bytes": 1999497,
+          "sha256": "45292c62d422b13ae0cbf9507a929bdbfe197aa09bfd960eed0e6662ae9cbecd"
         }
       ],
       "descricaoCurta": "Medicina Veterinária para Médico-Veterinário (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
@@ -1272,8 +1391,8 @@
         {
           "chave": "especialista-ses-nutricionista-questoes.pdf",
           "nome": "Livro de questões",
-          "bytes": 732117,
-          "sha256": "346598cc9acaf776a3082fe32d248c3318457fafd4c4cb80d171ae22fad3abc7"
+          "bytes": 932068,
+          "sha256": "709760fbc46ece61dc74b8a34b2321a1ca3c6cbd134b9d8770b821bfde04a690"
         }
       ],
       "descricaoCurta": "Nutrição para Nutricionista (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
@@ -1330,8 +1449,8 @@
         {
           "chave": "especialista-ses-psicologia-questoes.pdf",
           "nome": "Livro de questões",
-          "bytes": 902724,
-          "sha256": "cf773d4df7877583a392f8bced21f7894406752b6758d2d55235d55c6bb28567"
+          "bytes": 1279132,
+          "sha256": "8b9caa22a0d9c3cddb1ed251f4aee0326442199cbae6166a8f654cb4bf4475ca"
         }
       ],
       "descricaoCurta": "Psicologia, Cargo 111 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
@@ -1403,6 +1522,183 @@
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
     },
     {
+      "slug": "especialista-ses-fisioterapeuta-questoes",
+      "nome": "Especialista SES - Questões de Fisioterapia",
+      "ativo": true,
+      "precoCentavos": 19900,
+      "arquivos": [
+        {
+          "chave": "especialista-ses-fisioterapeuta-questoes.pdf",
+          "nome": "Livro de questões",
+          "bytes": 2537559,
+          "sha256": "b0d081c1c4c54765d4f1874813f9bb99fdb8c5379a50d617f083abb881c8e87a"
+        }
+      ],
+      "descricaoCurta": "Fisioterapia (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-fisioterapeuta-questoes.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 341,
+      "conteudo": [
+        "Questões no formato Certo ou Errado com comentário e gabarito",
+        "Fundamentação indicada em cada comentário",
+        "Remissão \"Para revisar\" à unidade de teoria"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Fisioterapeuta",
+      "banca": "CEBRASPE",
+      "capitulos": 17,
+      "questoes": 703,
+      "apresentacao": [
+        "Caderno de treinamento por questões para Fisioterapeuta (SES-DF). São 703 questões Certo ou Errado com gabarito e comentário explicativo, em 17 capítulos."
+      ],
+      "sumario": [
+        {
+          "titulo": "Fundamentos, tratamento e procedimentos em Fisioterapia",
+          "itens": 30
+        },
+        {
+          "titulo": "Anatomia, fisiologia e fisiopatologia aplicadas",
+          "itens": 33
+        },
+        {
+          "titulo": "Cinesiologia e biomecânica",
+          "itens": 73
+        },
+        {
+          "titulo": "Testes e provas de função muscular e avaliação postural",
+          "itens": 24
+        },
+        {
+          "titulo": "Recursos terapêuticos: termoterapia, crioterapia, eletroterapia, fototerapia, hidroterapia e mecanoterapia",
+          "itens": 46
+        },
+        {
+          "titulo": "Cinesioterapia motora e respiratória",
+          "itens": 79
+        },
+        {
+          "titulo": "Marcha, dispositivos auxiliares, órteses, próteses e reabilitação de amputados",
+          "itens": 36
+        },
+        {
+          "titulo": "Traumatologia, ortopedia, fisioterapia desportiva e reumatologia",
+          "itens": 65
+        },
+        {
+          "titulo": "Neurologia adulta e pediátrica",
+          "itens": 41
+        },
+        {
+          "titulo": "Fisioterapia em ginecologia e obstetrícia",
+          "itens": 34
+        },
+        {
+          "titulo": "Pediatria, neonatologia e geriatria",
+          "itens": 34
+        },
+        {
+          "titulo": "Fisioterapia em cardiologia",
+          "itens": 29
+        },
+        {
+          "titulo": "Pneumologia, espirometria, gasometria e oxigenoterapia",
+          "itens": 57
+        },
+        {
+          "titulo": "Paciente crítico, ventilação mecânica e exames de imagem",
+          "itens": 30
+        },
+        {
+          "titulo": "Fisioterapia em queimados e em oncologia",
+          "itens": 29
+        },
+        {
+          "titulo": "Suporte básico de vida, atenção domiciliar e cuidados paliativos",
+          "itens": 16
+        },
+        {
+          "titulo": "Humanização, ética e legislação profissional",
+          "itens": 15
+        }
+      ],
+      "sumarioTitulo": "Os 17 capítulos",
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
+    },
+    {
+      "slug": "especialista-ses-assistente-social-questoes",
+      "nome": "Especialista SES - Questões de Serviço Social",
+      "ativo": true,
+      "precoCentavos": 19900,
+      "arquivos": [
+        {
+          "chave": "especialista-ses-assistente-social-questoes.pdf",
+          "nome": "Livro de questões",
+          "bytes": 1244224,
+          "sha256": "dea87b5d57cc5d7172b1ac0789757a60b6be32ab03f854c97ae8c25f019b5982"
+        }
+      ],
+      "descricaoCurta": "Serviço Social, Cargo 102 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "capa": "assets/capas/especialista-ses-assistente-social-questoes.jpg",
+      "area": "saude",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "paginas": 156,
+      "conteudo": [
+        "Questões no formato Certo ou Errado com comentário e gabarito",
+        "Fundamentação (obra e página, ou norma) em parte das questões"
+      ],
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Cargo 102 – Assistente Social",
+      "banca": "CEBRASPE",
+      "capitulos": 9,
+      "questoes": 348,
+      "apresentacao": [
+        "Caderno de treinamento por questões para Assistente Social (SES-DF, cargo 102). São 348 questões Certo ou Errado com gabarito e comentário explicativo, em 9 capítulos."
+      ],
+      "sumario": [
+        {
+          "titulo": "Trajetória e fundamentos do Serviço Social",
+          "itens": 9
+        },
+        {
+          "titulo": "Ética profissional e legislação da profissão",
+          "itens": 5
+        },
+        {
+          "titulo": "Pesquisa em Serviço Social",
+          "itens": 11
+        },
+        {
+          "titulo": "Questão social, Estado e políticas sociais",
+          "itens": 19
+        },
+        {
+          "titulo": "Seguridade Social e Política de Assistência Social",
+          "itens": 21
+        },
+        {
+          "titulo": "Política de saúde e Serviço Social na saúde",
+          "itens": 44
+        },
+        {
+          "titulo": "Saúde mental, Reforma Psiquiátrica, álcool e outras drogas",
+          "itens": 7
+        },
+        {
+          "titulo": "Processo de trabalho, instrumentalidade, planejamento e avaliação",
+          "itens": 71
+        },
+        {
+          "titulo": "Família, segmentos e direitos: mulheres, idosos, pessoas com deficiência, crianças e diversidade",
+          "itens": 19
+        }
+      ],
+      "sumarioTitulo": "Os 9 capítulos",
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
+    },
+    {
       "slug": "lingua-portuguesa-cebraspe-questoes",
       "nome": "CEBRASPE - Questões de Língua Portuguesa",
       "ativo": true,
@@ -1411,8 +1707,8 @@
         {
           "chave": "lingua-portuguesa-cebraspe-questoes.pdf",
           "nome": "Livro de questões",
-          "bytes": 737964,
-          "sha256": "c5fddad7fa087b884ee497afb74ee0d30e6ff57d8d749d8d429a3844a6b76c58"
+          "bytes": 744273,
+          "sha256": "9de50f6f52afe25aac7261ee96cc16f2e94fe691ce9ad69387f078cfb87003ec"
         }
       ],
       "descricaoCurta": "Língua Portuguesa para concursos (CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
@@ -1478,8 +1774,8 @@
         {
           "chave": "raciocinio-logico-matematico-questoes.pdf",
           "nome": "Livro de questões",
-          "bytes": 800812,
-          "sha256": "3feedeab76936aca648bc417138999f6b2de70cbe84f52393bdd1634470369b9"
+          "bytes": 821678,
+          "sha256": "f588973e127bdba872f7bc2de015084378baac06b4553eca00717f7fc82057a9"
         }
       ],
       "descricaoCurta": "Raciocínio Lógico e Matemático para concursos públicos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
@@ -1540,8 +1836,8 @@
         {
           "chave": "lodf-lc-840-2011-questoes.pdf",
           "nome": "Livro de questões",
-          "bytes": 1794256,
-          "sha256": "2b96d835fa2d11f7341368ca92718c67630afe67dc364dfc70a6caa29f7eea1e"
+          "bytes": 2269619,
+          "sha256": "597705e4bd32132cafd6d842d2f02a9c245332447e59cbb9a82f794a0090f46f"
         }
       ],
       "descricaoCurta": "LODF e LC 840/2011 para concursos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
@@ -1610,8 +1906,8 @@
         {
           "chave": "sus-para-concursos-questoes.pdf",
           "nome": "Livro de questões",
-          "bytes": 1027040,
-          "sha256": "e70d639c41b29ba7a6896781c6ea1e1827dfba4706a9553d09154550c111d010"
+          "bytes": 2050651,
+          "sha256": "a48c4fffa1f71ab0e5181dd52ef19dca795c11ee1b3b81bd62559da49bfa8ec2"
         }
       ],
       "descricaoCurta": "Sistema Único de Saúde para concursos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
