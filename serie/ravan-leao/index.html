@@ -1,974 +1,1137 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="carregando">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <base href="../../catalogo/">
+  <base href="../../">
   <title>Série Ravan Leão — Publicações para concursos públicos</title>
-  <meta name="description" content="Livros do professor Ravan Leão para concursos públicos: Direitos Humanos.">
+  <meta name="description" content="Livros do professor Ravan Leão para concursos públicos: Direitos Humanos, Direitos Humanos - Questões Comentadas.">
   <link rel="canonical" href="https://accsconsultoria.github.io/serie/ravan-leao/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Publicações para concursos públicos">
-  <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Série Ravan Leão">
-  <meta property="og:description" content="Livros do professor Ravan Leão para concursos públicos: Direitos Humanos.">
+  <meta property="og:description" content="Livros do professor Ravan Leão para concursos públicos: Direitos Humanos, Direitos Humanos - Questões Comentadas.">
   <meta property="og:url" content="https://accsconsultoria.github.io/serie/ravan-leao/">
-  <meta property="og:image" content="https://accsconsultoria.github.io/assets/capas/direitos-humanos.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://accsconsultoria.github.io/assets/capas/direitos-humanos-v2.jpg">
   <meta property="og:image:alt" content="Capa de Direitos Humanos">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://accsconsultoria.github.io/assets/capas/direitos-humanos.jpg">
-  <script>if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#/serie/ravan-leao");</script>
-  <meta name="viewport" id="metaViewport" content="width=1280">
+  <meta name="twitter:image" content="https://accsconsultoria.github.io/assets/capas/direitos-humanos-v2.jpg">
+  <script>window.SERIE_AUTOR="Ravan Leão";document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='#']");if(!a)return;var h=a.getAttribute("href");if(h.length<2)return;var el=document.getElementById(h.slice(1));if(el){e.preventDefault();el.scrollIntoView();}},true);</script>
+  <meta name="viewport" content="width=1280">
   <script>
-    /* Mesmo layout do desktop em qualquer aparelho, já no primeiro carregamento (como a página inicial).
-       Em telas pequenas, textos e botões são ampliados para continuarem legíveis. */
-    if (Math.min(screen.width, screen.height) < 820) document.documentElement.classList.add("pl-pequena");
+    /* Mesmo layout do desktop em qualquer aparelho. Em telas pequenas, que exibem a página reduzida,
+       textos e botões são ampliados para continuarem legíveis e fáceis de tocar. */
+    if (Math.min(screen.width, screen.height) < 820) document.documentElement.classList.add("tela-pequena");
   </script>
+  <meta name="author" content="Publicações para concursos públicos">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" id="metaTema" content="#050505">
-  <style>
-    /* Antes do JavaScript montar a página: fundo escuro do site, sem o visual antigo (claro) piscando na tela. */
-    html.carregando,html.carregando body{background:#050505}
-    html.carregando body > .cabecalho,html.carregando body > .rodape{display:none}
-    html.carregando #app .vazio{background:transparent;border:0;color:#8B8B94;text-align:center;font-family:system-ui,sans-serif}
-  </style>
+  <meta name="theme-color" content="#050505">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Publicações para concursos públicos">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/botoes-landing.css?v=149eb8f433">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/editorial.css?v=d5f37454c2">
-  <link rel="stylesheet" href="../assets/produto-landing.css?v=f4e3807593">
-  <link rel="stylesheet" href="../assets/botoes-landing.css?v=149eb8f433">
-  <link rel="stylesheet" href="../assets/previa-leitor.css?v=abf2abf7b2">
+  <link rel="preload" href="data/vitrine.json" as="fetch" crossorigin>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Publicações para concursos públicos",
+    "url": "https://accsconsultoria.github.io/",
+    "email": "consultoria.accs@gmail.com",
+    "description": "Vitrine digital de livros digitais para concursos públicos."
+  }
+  </script>
+
   <script type="importmap">
   { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
   </script>
+  <script src="assets/editorial.js?v=85ea7e3bf6" defer></script>
+
+  <style>
+    :root{
+      --bg:#050505; --bg-2:#0A0B10; --papel:#F4F1EA; --texto:#F4F4F5; --muted:#A1A1AA; --suave:#71717A;
+      --navy:#14213D; --navy-claro:#22325A; --lavanda:#C7D2FE; --aqua:#A5F3FC; --rosa:#F5D0E0; --indigo:#6366F1; --cyan:#06B6D4;
+      --linha:rgba(244,241,234,.12); --linha-forte:rgba(244,241,234,.28);
+      --display:'Syne',system-ui,sans-serif; --corpo:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+      --ease:cubic-bezier(.2,.8,.2,1); --margem:clamp(16px,4.5vw,64px);
+    }
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--texto);font-family:var(--corpo);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    h1,h2,h3{font-family:var(--display);margin:0;line-height:.95;letter-spacing:-.03em}
+    p{margin:0}
+    a{color:inherit}
+    img{display:block;max-width:100%}
+    button{font:inherit;color:inherit}
+    :focus-visible{outline:2px solid var(--aqua);outline-offset:4px;border-radius:6px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .skip{position:absolute;left:12px;top:-60px;background:var(--papel);color:var(--bg);padding:10px 14px;border-radius:10px;z-index:100}
+    .skip:focus{top:12px}
+    .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+    .moldura{width:100%;padding-inline:var(--margem)}
+
+    /* Campo de partículas: fixo atrás do conteúdo, nunca recebe cliques */
+    #campo{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
+    #campo.pronto{opacity:1}
+    .orbe{position:fixed;z-index:0;pointer-events:none;width:min(80vw,680px);aspect-ratio:1;border-radius:50%;right:-10%;top:6%;filter:blur(50px);opacity:.42;
+      background:radial-gradient(circle at 40% 40%,rgba(199,210,254,.55),rgba(34,50,90,.5) 50%,transparent 72%);transition:opacity 1.2s}
+    .com-3d .orbe{opacity:0}
+    main,.topo,.rodape{position:relative;z-index:2}
+    main{overflow-x:clip}
+
+    /* Botões */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border-radius:999px;font-weight:600;font-size:.98rem;text-decoration:none;cursor:pointer;
+      border:1px solid var(--linha-forte);background:rgba(244,241,234,.04);color:var(--texto);transition:background .3s,border-color .3s,transform .4s var(--ease)}
+    .btn:hover{background:rgba(244,241,234,.1);border-color:var(--papel)}
+    .btn-claro{background:var(--papel);color:#0B0B0F;border-color:var(--papel)}
+    .btn-claro:hover{background:#fff;border-color:#fff}
+    .btn .seta{transition:transform .35s var(--ease)}
+    .btn:hover .seta{transform:translateX(4px)}
+
+    /* Cabeçalho */
+    .topo{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+    .topo.rolado{background:rgba(5,5,5,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--linha)}
+    .topo-interno{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .marca{display:flex;flex-direction:column;text-decoration:none;line-height:1.1}
+    .marca strong{font-family:var(--display);font-size:1rem;letter-spacing:.01em}
+    .marca span{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:var(--muted)}
+    .topo nav{display:flex;align-items:center;gap:28px;font-size:.9rem}
+    .topo nav a{text-decoration:none;color:var(--muted);transition:color .25s}
+    .topo nav a:hover{color:var(--texto)}
+    .topo nav .btn{min-height:42px;padding:0 18px;font-size:.86rem;color:var(--texto)}
+
+    /* Índice editorial das seções */
+    .indice-secao{display:flex;align-items:baseline;gap:14px;color:var(--muted);margin-bottom:28px}
+    .indice-secao b{font-family:var(--mono);font-weight:500;color:var(--lavanda)}
+    .indice-secao::after{content:"";flex:1;height:1px;background:var(--linha);transform:translateY(-4px)}
+
+    /* 01 — Hero */
+    .hero{min-height:min(100svh,62.5vw);display:flex;flex-direction:column;justify-content:flex-end;padding-block:120px clamp(40px,7vh,80px)}
+    .hero-titulo{font-size:clamp(3rem,10.5vw,10.5rem);font-weight:800;text-transform:uppercase;line-height:.84;letter-spacing:-.045em;max-width:9.5ch}
+    .hero-titulo .linha{display:block;overflow:hidden;padding-bottom:.04em}
+    .hero-titulo .linha-longa{font-size:.76em;padding-top:.18em;margin-top:-.06em;padding-bottom:.12em}
+    .hero-titulo .linha>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+    .hero-titulo .linha:nth-child(2)>span{transition-delay:.08s}
+    .hero-titulo .linha:nth-child(3)>span{transition-delay:.16s}
+    .entrou .hero-titulo .linha>span{transform:none}
+    .hero-titulo em{font-style:normal;-webkit-text-stroke:1.5px var(--papel);color:transparent}
+    .hero-base{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,4vw,64px);align-items:end;margin-top:clamp(28px,5vh,56px)}
+    .hero-sub{font-size:clamp(1.4rem,2.15vw,2.15rem);font-weight:500;line-height:1.36;letter-spacing:-.012em;color:#F4F4F5;max-width:30em}
+    .hero-sub strong{font-weight:700;color:#fff;background:linear-gradient(transparent 58%,rgba(99,102,241,.7) 58% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em;margin:0 -.12em}
+    .hero-acoes{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-end}
+    .hero-fatos{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;color:var(--muted)}
+    .hero-fatos strong{color:var(--texto);font-weight:500}
+    .revela{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+    .revela.visivel,.entrou .hero .revela{opacity:1;transform:none}
+    .entrou .hero .revela{transition-delay:.35s}
+
+    /* Seções */
+    .secao{padding-block:clamp(96px,16vh,170px)}
+    .titulo-secao{font-size:clamp(2.4rem,7vw,6.4rem);font-weight:800;text-transform:uppercase;letter-spacing:-.04em;max-width:12ch}
+    .lead{color:#C4C4CC;max-width:52ch;margin-top:22px;font-size:clamp(1rem,1.3vw,1.12rem)}
+
+    /* 02 — Concursos: objetos flutuantes selecionáveis */
+    .concursos-palco{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(18px,3vw,40px);margin-top:clamp(48px,8vh,90px);perspective:1200px;min-height:min(56vh,460px);align-items:center}
+    .objeto{position:relative;width:min(380px,100%);padding:30px 30px 26px;border-radius:28px;border:1px solid var(--linha-forte);cursor:pointer;text-align:left;
+      background:linear-gradient(160deg,rgba(199,210,254,.10),rgba(10,11,16,.72) 55%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      transform-style:preserve-3d;animation:flutuar 7s ease-in-out infinite;animation-delay:var(--atraso,0s);
+      transition:border-color .35s,box-shadow .5s,background .5s;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+    .objeto:nth-child(2n){animation-duration:8.5s}
+    .objeto:hover{border-color:var(--papel)}
+    .objeto[aria-pressed="true"]{border-color:var(--papel);background:linear-gradient(160deg,rgba(199,210,254,.2),rgba(20,33,61,.8) 60%);box-shadow:0 0 0 1px rgba(244,241,234,.3) inset,0 50px 100px -40px rgba(99,102,241,.55)}
+    .objeto .mono{color:var(--aqua)}
+    .objeto strong{display:block;margin:14px 0 10px;font-family:var(--display);font-size:clamp(2.2rem,4vw,3.1rem);white-space:normal;overflow-wrap:break-word;font-weight:800;line-height:.9;letter-spacing:-.04em}
+    .objeto span.orgao{display:block;color:#D4D4D8;font-size:.95rem;line-height:1.4}
+    .objeto .objeto-rodape{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid var(--linha);color:var(--muted);font-size:.86rem}
+    .objeto .objeto-rodape b{color:var(--texto);font-weight:600}
+    .objeto-menor{width:min(260px,100%);padding:22px 24px}
+    .objeto-menor strong{font-size:clamp(1.8rem,3.4vw,2.4rem)}
+    .objeto.objeto-longo strong{font-size:clamp(1.55rem,2.7vw,2.15rem)}
+    @keyframes flutuar{0%,100%{transform:translate3d(0,0,0) rotateX(2deg) rotateY(-3deg)}50%{transform:translate3d(0,-14px,0) rotateX(-2deg) rotateY(3deg)}}
+    .aviso-concurso{margin-top:28px;text-align:center;color:var(--muted)}
+
+    /* 03 — Catálogo: livros como protagonistas */
+    .catalogo-cabeca{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+    .filtro-atual{color:var(--muted)}
+    .filtro-atual b{color:var(--texto);font-weight:600}
+    /* Carrossel horizontal: um livro por vez, com ajuste automático (scroll-snap) */
+    .carrossel{margin-top:clamp(40px,7vh,80px)}
+    .trilho{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;padding-block:1rem}
+    .trilho::-webkit-scrollbar{display:none}
+    .trilho.arrastando{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+    .trilho:focus-visible{outline-offset:6px}
+    .trilho img,.trilho a{-webkit-user-drag:none;user-drag:none}
+    .obra{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:center}
+    .obra-texto{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+    .obra:not(.ativa) .obra-texto{opacity:.12;transform:translateX(36px)}
+    .carrossel-barra{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:clamp(20px,4vh,40px);padding-top:1.25rem;border-top:1px solid var(--linha)}
+    .carrossel-barra[hidden]{display:none}
+    .carrossel-contador{margin:0;color:var(--muted);min-width:5.5rem}
+    .carrossel-contador b{color:var(--texto);font-weight:500}
+    .carrossel-pontos{display:flex;flex:1;justify-content:center;gap:.4rem}
+    .carrossel-pontos button{width:2.4rem;height:1.6rem;padding:.65rem 0;border:0;background:var(--linha-forte);background-clip:content-box;border-radius:99px;cursor:pointer;transition:background-color .3s,width .4s var(--ease)}
+    .carrossel{--p:0}
+    .carrossel-pontos button{position:relative;overflow:hidden}
+    .carrossel-pontos button[aria-current="true"]{width:3.8rem}
+    .carrossel-pontos button[aria-current="true"]::after{content:"";position:absolute;left:0;right:0;top:.65rem;bottom:.65rem;border-radius:99px;background:var(--papel);transform:scaleX(var(--p));transform-origin:left;transition:transform .12s linear}
+    .carrossel.sem-giro .carrossel-pontos button[aria-current="true"]::after{transform:none}
+    .carrossel.sem-botao .seta-giro{display:none}
+    .seta-giro{font-size:.8rem;letter-spacing:-.1em}
+    .carrossel-setas{display:flex;gap:.7rem}
+    .seta-btn{display:grid;place-items:center;width:3.5rem;height:3.5rem;padding:0;border-radius:50%;border:1px solid var(--linha-forte);background:rgba(244,241,234,.04);color:var(--texto);font-size:1.3rem;line-height:1;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s,opacity .3s}
+    .seta-btn:hover:not(:disabled){background:var(--papel);color:#0B0B0F;border-color:var(--papel)}
+    .seta-btn:disabled{opacity:.28;cursor:default}
+    /* Setas laterais do carrossel: grandes, lilás, na altura do livro; dão a volta (último → primeiro). */
+    .carrossel{position:relative}
+    .carrossel-lado{position:absolute;top:calc(50% - 3.5rem);z-index:6;display:grid;place-items:center;width:4.6rem;height:4.6rem;padding:0;border-radius:50%;
+      border:1px solid rgba(255,255,255,.22);background:linear-gradient(135deg,rgba(99,102,241,.92),rgba(139,92,246,.92));color:#fff;cursor:pointer;
+      box-shadow:0 18px 40px -14px rgba(99,102,241,.95),0 0 0 6px rgba(139,92,246,.12);backdrop-filter:blur(6px);
+      transition:transform .35s var(--ease),box-shadow .3s,filter .25s,opacity .3s}
+    .carrossel-lado.anterior{left:-2.3rem}
+    .carrossel-lado.proximo{right:-2.3rem}
+    .carrossel-lado svg{width:44%;height:44%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+    .carrossel-lado:hover{filter:brightness(1.12);transform:scale(1.08);box-shadow:0 22px 48px -12px rgba(139,92,246,1),0 0 0 9px rgba(139,92,246,.18)}
+    .carrossel-lado.anterior:hover svg{transform:translateX(-2px)}
+    .carrossel-lado.proximo:hover svg{transform:translateX(2px)}
+    .carrossel-lado svg{transition:transform .3s var(--ease)}
+    .carrossel-lado:focus-visible{outline:3px solid #A5F3FC;outline-offset:4px}
+    .carrossel-lado[hidden]{display:none}
+    /* Celular (layout do desktop reduzido): setas na barra de baixo, sem cobrir capa nem título */
+    .tela-pequena .carrossel-lado{top:auto;bottom:-.55rem;width:4.4rem;height:4.4rem}
+    .tela-pequena .carrossel-lado.anterior{left:0}
+    .tela-pequena .carrossel-lado.proximo{right:0}
+    .tela-pequena .carrossel-barra{padding-inline:5.6rem}
+    /* Celular: as setas descem para a barra do carrossel, sem cobrir capa nem texto. */
+    .obra-palco{display:flex;justify-content:center;perspective:1800px;padding:20px 0 50px}
+    .livro{--w:min(360px,64vw);--h:calc(var(--w) * 4 / 3);--e:calc(var(--w) * .085);position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;
+      transform:rotateY(-58deg) rotateX(8deg) translateZ(-60px);opacity:0;transition:transform 1.4s var(--ease),opacity 1s var(--ease)}
+    .carrossel.dentro .obra.ativa .livro{transform:rotateY(var(--ry,-22deg)) rotateX(var(--rx,4deg));opacity:1}
+    .livro>*{position:absolute;backface-visibility:hidden}
+    .livro .frente{inset:0;transform:translateZ(calc(var(--e) / 2));border-radius:2px 6px 6px 2px;overflow:hidden;background:var(--navy)}
+    .livro .frente img{width:100%;height:100%;object-fit:cover}
+    .livro .frente::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.0) 40%,rgba(255,255,255,.16) 50%,rgba(255,255,255,0) 60%),linear-gradient(90deg,rgba(0,0,0,.35),transparent 6%);
+      background-size:250% 100%,100% 100%;background-position:100% 0,0 0;transition:background-position 1.2s var(--ease)}
+    .obra-palco:hover .frente::after{background-position:-20% 0,0 0}
+    .livro .frente::after{pointer-events:none}
+    .livro .lombada{top:0;left:calc(50% - var(--e) / 2);width:var(--e);height:100%;transform:rotateY(-90deg) translateZ(calc(var(--w) / 2));
+      background-size:auto 100%;background-position:left center;filter:brightness(.55) saturate(1.1)}
+    .livro .paginas{top:2px;left:calc(50% - var(--e) / 2);width:var(--e);height:calc(100% - 4px);transform:rotateY(90deg) translateZ(calc(var(--w) / 2 - 3px));
+      background:repeating-linear-gradient(90deg,#EDE7DA 0 2px,#D9D1C0 2px 3px)}
+    .livro .topo-livro{left:0;top:calc(50% - var(--e) / 2);width:calc(100% - 3px);height:var(--e);transform:rotateX(90deg) translateZ(calc(var(--h) / 2 - 2px));
+      background:repeating-linear-gradient(0deg,#EDE7DA 0 2px,#D9D1C0 2px 3px)}
+    /* Quadro clicável sobre a capa: a capa inteira leva à página do livro; o quadro (canto inferior direito, onde as capas têm margem) abre o rótulo ao passar o mouse ou focar. */
+    .livro .livro-link{inset:0;display:block;transform:translateZ(calc(var(--e) / 2 + 1px));border-radius:2px 6px 6px 2px;color:var(--papel);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none}
+    .livro-link:focus-visible{outline:3px solid var(--aqua);outline-offset:5px}
+    .quadro{position:absolute;right:6%;bottom:3.2%;display:flex;align-items:center;justify-content:center;gap:calc(var(--h) * .012);height:calc(var(--h) * .1);min-width:calc(var(--h) * .1);padding:0 calc(var(--h) * .026);border:1.5px solid rgba(244,241,234,.9);border-radius:4px;background:rgba(5,5,5,.78);font-family:var(--mono);font-size:calc(var(--h) * .024);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background-color .3s,color .3s,border-color .3s,box-shadow .3s}
+    .quadro-texto{max-width:0;opacity:0;overflow:hidden;transition:max-width .5s var(--ease),opacity .3s}
+    .quadro-seta{font-family:var(--corpo);font-size:calc(var(--h) * .05);line-height:1}
+    .livro-link:hover .quadro,.livro-link:focus-visible .quadro{background:var(--papel);color:#0B0B0F;border-color:var(--papel);box-shadow:0 8px 24px -8px rgba(0,0,0,.7)}
+    .livro-link:hover .quadro-texto,.livro-link:focus-visible .quadro-texto{max-width:12em;opacity:1}
+    /* Livro em Three.js (assets/livro-3d.js): o canvas WebGL fica sobre o palco e o <a> transparente é o alvo real do clique. Sem WebGL, vale o livro em CSS acima. */
+    .obra-palco.webgl .livro{display:none}
+    .livro3d{--w:min(360px,64vw);--h:calc(var(--w) * 4 / 3);position:relative;width:var(--w);height:var(--h)}
+    .livro3d-canvas{position:absolute;left:-25%;top:-8%;width:150%;height:116%;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
+    .carrossel.dentro .obra.ativa .livro3d-canvas{opacity:1}
+    .livro3d .livro-link{position:absolute;inset:0;transform:none;display:block;cursor:pointer;border-radius:4px;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none}
+    .livro3d .livro-link:focus-visible{outline:3px solid var(--aqua);outline-offset:6px}
+    .livro .verso{inset:0;transform:rotateY(180deg) translateZ(calc(var(--e) / 2));background:#0B1224;border-radius:6px 2px 2px 6px}
+    .obra-palco .sombra{position:absolute;width:calc(var(--w,300px) * 1.1);height:40px;bottom:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);filter:blur(6px)}
+    .obra-palco{position:relative}
+    .obra-compra .btn.btn-lilas{background:linear-gradient(135deg,#10B981,#059669);color:#fff;border-color:rgba(255,255,255,.18)}
+    .form-compra .btn.com-parcelas{background:linear-gradient(135deg,#10B981,#059669);color:#fff;border-color:rgba(255,255,255,.18)}
+    .form-compra .btn.com-parcelas .mp-logo{filter:none}
+    .obra-col{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+    .obra-col .btn-previa{position:relative;z-index:3}
+    .obra-texto{min-width:0}
+    .obra-texto .mono{color:var(--aqua)}
+    .obra-titulo{margin:16px 0 14px;font-size:clamp(2.6rem,5.2vw,5rem);font-weight:800;line-height:.9;letter-spacing:-.045em;overflow-wrap:break-word;hyphens:manual}
+    .obra-titulo.longo{font-size:clamp(2rem,3.4vw,3.8rem)}
+    .obra-cargo{font-size:clamp(1.05rem,1.5vw,1.25rem);font-weight:500}
+    .obra-certame{color:var(--muted);margin-top:4px}
+    .obra-desc{color:#C4C4CC;margin-top:22px;max-width:50ch}
+    .obra-dados{display:flex;flex-wrap:wrap;gap:0;margin:30px 0 0;padding:0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+    .obra-dados div{flex:1 1 110px;padding:18px 18px 16px 0;margin-right:18px}
+    .obra-dados div+div{border-left:1px solid var(--linha);padding-left:18px}
+    .obra-dados dd{margin:0;font-family:var(--display);font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:700;line-height:1;letter-spacing:-.03em}
+    .obra-dados dt{color:var(--muted);font-size:.82rem;margin-top:6px}
+    .obra-dados div{display:flex;flex-direction:column-reverse}
+    .obra-compra{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:30px}
+    .obra-preco{font-family:var(--display);font-size:clamp(2rem,3.4vw,2.8rem);font-weight:700;letter-spacing:-.03em}
+    .obra-preco small{display:block;font-family:var(--corpo);font-size:.8rem;font-weight:400;color:var(--muted);letter-spacing:0}
+    .obra-link{color:var(--muted);font-size:.92rem;text-underline-offset:5px}
+    .obra-link:hover{color:var(--texto)}
+    .filtro-atual{margin-top:1.6rem}
+    .agregador{margin-top:clamp(70px,12vh,130px);padding-top:1.4rem;border-top:1px solid var(--linha)}
+    .agregador [hidden]{display:none!important}
+    .serie-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px;margin-top:clamp(28px,5vh,56px)}
+    .serie-cartao{display:grid;grid-template-columns:clamp(140px,16vw,200px) minmax(0,1fr);gap:clamp(18px,2.4vw,30px);padding:clamp(18px,2vw,26px);border:1px solid var(--linha);border-radius:28px;background:linear-gradient(160deg,rgba(199,210,254,.08),rgba(10,11,16,.72) 55%)}
+    .serie-capa{display:block;align-self:start}
+    .serie-capa img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:3px 7px 7px 3px;box-shadow:0 30px 50px -26px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.06)}
+    .serie-corpo{display:flex;flex-direction:column;min-width:0}
+    .serie-corpo .mono{margin:0;color:var(--aqua)}
+    .serie-corpo h4{margin:8px 0 0;font-family:var(--display);font-size:clamp(1.2rem,1.9vw,1.7rem);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:1;overflow-wrap:anywhere}
+    .serie-corpo h4 a{color:inherit;text-decoration:none}
+    .serie-desc{margin:14px 0 0;color:#C4C4CC}
+    .serie-rodape .obra-preco{font-size:clamp(1.3rem,2vw,1.8rem);white-space:nowrap}
+    .serie-rodape{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:auto;padding-top:20px}
+    .serie-rodape .btn.btn-lilas{background:linear-gradient(135deg,#10B981,#059669);color:#fff;border-color:rgba(255,255,255,.18)}
+    @media (max-width:640px){.serie-cartao{grid-template-columns:minmax(0,1fr)}.serie-capa{max-width:220px}}
+    .agregador-titulo{margin:0;color:var(--aqua)}
+    .agregador-dica{margin-top:.5rem;color:var(--muted)}
+    .agregador .concursos-palco{margin-top:clamp(28px,5vh,56px)}
+    /* "Encontre seu material de estudo": três opções (1 concurso + 2 coleções), cada uma com identidade própria. */
+    .agregador-chamada{margin-top:.9rem;font-family:var(--display);font-size:clamp(2rem,4.6vw,3.8rem);font-weight:800;letter-spacing:-.035em;line-height:.98;text-transform:uppercase;max-width:16ch}
+    .agregador .agregador-dica{font-size:clamp(1.02rem,1.3vw,1.2rem);color:#C4C4CC;max-width:48ch;margin-top:1rem}
+    .palco-colecoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;min-height:0;gap:clamp(16px,2vw,28px)}
+    .palco-colecoes .objeto.colecao{width:auto;display:flex;flex-direction:column;min-height:330px;padding:30px 30px 24px;--acento:var(--aqua)}
+    .colecao-topo{display:flex;justify-content:space-between;align-items:baseline}
+    .palco-colecoes .colecao .mono{color:var(--acento);letter-spacing:.18em;text-transform:uppercase;font-size:.72rem}
+    .colecao-num{font-family:var(--display);font-weight:800;font-size:1.6rem;letter-spacing:-.04em;color:var(--acento);opacity:.55}
+    .palco-colecoes .colecao strong{font-size:clamp(2rem,3.2vw,2.9rem);margin:auto 0 12px;padding-top:28px}
+    .colecao-texto{display:block;color:#D4D4D8;font-size:1rem;line-height:1.5;max-width:30ch}
+    .palco-colecoes .colecao .objeto-rodape{margin-top:26px}
+    .palco-colecoes .colecao .objeto-rodape b{color:var(--acento)}
+    .colecao::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;border-radius:28px 28px 0 0;background:var(--acento);opacity:.85}
+    /* Identidades: SES-DF (concurso, ciano e órgão); Teoria e Questões (lavanda, dois blocos); Questões (lilás, item C/E). */
+    .palco-colecoes .colecao.colecao-sesdf{--acento:#A5F3FC;background:linear-gradient(165deg,rgba(6,182,212,.14),rgba(5,5,5,.6) 55%)}
+    .palco-colecoes .colecao.colecao-teoria{--acento:#C7D2FE;background:linear-gradient(165deg,rgba(99,102,241,.16),rgba(5,5,5,.6) 55%)}
+    .palco-colecoes .colecao.colecao-questoes{--acento:#E9B8FF;background:linear-gradient(165deg,rgba(168,85,247,.16),rgba(5,5,5,.6) 55%)}
+    .palco-colecoes .colecao[aria-pressed="true"]{border-color:var(--acento);box-shadow:0 0 0 1px var(--acento) inset,0 40px 90px -40px var(--acento)}
+    .colecoes-nota{margin-top:18px;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+    .colecoes-todos{background:none;border:0;padding:0;color:var(--texto);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+    .colecoes-todos:hover{color:var(--aqua)}
+    @media (max-width:900px){.palco-colecoes{grid-template-columns:minmax(0,1fr)}.palco-colecoes .objeto.colecao{min-height:0}}
+    .palco-colecoes .objeto.colecao{animation:none;transform:none}
+    .palco-colecoes .colecao.colecao-mapas{--acento:#FDE68A;background:repeating-linear-gradient(135deg,rgba(253,230,138,.05) 0 2px,transparent 2px 14px),rgba(5,5,5,.6);border-style:dashed;cursor:default}
+    .palco-colecoes .colecao.colecao-mapas:hover{border-color:var(--linha-forte)}
+    .colecao-breve{display:inline-block;padding:4px 10px;border:1px solid var(--acento);border-radius:99px;color:var(--acento);font-size:.78rem;font-weight:600;letter-spacing:.04em}
+    .tela-pequena .palco-colecoes{grid-template-columns:minmax(0,1fr)}
+    .tela-pequena .palco-colecoes .objeto.colecao{min-height:0;width:auto}
+    .extra-catalogo{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:center;margin-top:clamp(70px,12vh,120px);color:var(--muted)}
+    .extra-catalogo a{text-underline-offset:5px}
+
+    /* 04 — Diferenciais: composições com dados reais */
+    .difs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1px;margin-top:clamp(48px,8vh,90px);background:var(--linha);border:1px solid var(--linha)}
+    .dif{position:relative;background:var(--bg);padding:clamp(26px,3vw,44px);min-height:330px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;overflow:hidden}
+    .dif:nth-child(1){grid-column:span 7}
+    .dif:nth-child(2){grid-column:span 5}
+    .dif:nth-child(3){grid-column:span 5}
+    .dif:nth-child(4){grid-column:span 7}
+    .dif h3{font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.02}
+    .dif p{color:var(--muted);margin-top:10px;max-width:42ch;font-size:.95rem}
+    .dif .mono{color:var(--suave)}
+    /* Diferenciais gerais: só texto, quatro blocos iguais. */
+    .difs .dif.dif-geral{grid-column:span 6;min-height:240px;justify-content:space-between}
+    .titulo-dif{max-width:16ch}
+    .titulo-dif em{font-style:normal;display:block;-webkit-text-stroke:1.5px var(--papel);color:transparent}
+    .lead-dif{max-width:46ch;font-size:clamp(1.25rem,1.9vw,1.75rem);line-height:1.45;font-weight:500;letter-spacing:-.01em;color:#E4E4E7;margin-top:clamp(26px,4vh,40px)}
+    .lead-dif strong,.dif-geral p strong{font-weight:700;color:#fff;background:linear-gradient(transparent 58%,rgba(99,102,241,.7) 58% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em;margin:0 -.12em}
+    .dif-geral p strong{font-weight:600;background:linear-gradient(transparent 62%,rgba(99,102,241,.55) 62% 94%,transparent 94%)}
+    .dif-grad{display:block;background:linear-gradient(100deg,#A5F3FC 0%,#C7D2FE 45%,#C084FC 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .dif-num{background:linear-gradient(160deg,#C7D2FE,#6366F1 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:.9}
+    .dif.dif-geral{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) calc(var(--i,0) * .12s),transform .8s var(--ease) calc(var(--i,0) * .12s),background-color .4s}
+    .dif.dif-geral.visivel{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){.dif.dif-geral{opacity:1;transform:none;transition:none}}
+    .dif-topo{display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--linha);padding-bottom:18px}
+    .dif-rotulo{color:var(--aqua)!important;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem}
+    .difs .dif.dif-geral h3{font-size:clamp(1.4rem,2.1vw,1.9rem);line-height:1.1;max-width:22ch}
+    .difs .dif.dif-geral p{max-width:54ch;font-size:1rem;line-height:1.65;margin-top:14px}
+    .dif.dif-geral:hover{background:#0B0B12}
+    .dif.dif-geral:hover .dif-num{color:var(--lavanda)!important}
+    .dif-numero{margin-top:18px!important;color:var(--muted)}
+    .dif-numero b{display:block;font-family:var(--display);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800;letter-spacing:-.04em;color:var(--papel);line-height:1;margin-bottom:6px}
+    .dif-num{font-size:clamp(2.6rem,4.6vw,4rem)!important;font-family:var(--display)!important;font-weight:800;letter-spacing:-.04em;color:var(--linha-forte)!important;line-height:1}
+    .barras{display:grid;gap:10px}
+    .barras-livro{display:grid;gap:5px}
+    .barras-livro>span{font-size:.78rem;color:var(--muted)}
+    .barras-faixa{display:flex;gap:3px;height:3.1rem}
+    .barras-faixa i{display:flex;align-items:flex-end;justify-content:center;flex:var(--n) 1 0;min-width:0;border-radius:3px;background:var(--cor,var(--lavanda));transform:scaleY(.15);transform-origin:bottom;transition:transform .9s var(--ease),filter .25s;transition-delay:calc(var(--k) * 70ms),0s}
+    .barras-faixa i:hover{filter:brightness(1.15)}
+    .barras-faixa i b{font:500 .72rem var(--mono);color:#0B0B0F;padding-bottom:.4rem}
+    .barras-total{margin-top:.2rem;color:var(--suave)}
+    .barras-total b{color:var(--texto);font-weight:500}
+    .dif.visivel .barras-faixa i{transform:none}
+    .barras-faixa i:nth-child(3n+2){--cor:var(--aqua)}
+    .barras-faixa i:nth-child(3n){--cor:#8EA2E8}
+    .dif .numero-gigante{font-family:var(--display);font-size:clamp(3.4rem,7.4vw,6.8rem);font-weight:800;line-height:.82;letter-spacing:-.06em;color:var(--papel)}
+    .dif .numero-gigante small{display:block;font-family:var(--corpo);font-size:.9rem;font-weight:400;letter-spacing:0;color:var(--muted);margin-top:14px}
+    .item-mock{display:grid;gap:.7rem;margin-top:1.4rem;padding:1.1rem 1.2rem 1.2rem;border:1px solid var(--linha-forte);border-radius:1.1rem;background:rgba(244,241,234,.03)}
+    .item-mock .linha{display:block;height:.45rem;border-radius:99px;background:var(--linha-forte)}
+    .item-mock .l2{width:72%}
+    .ce{display:flex;align-items:center;gap:.6rem}
+    .ce span{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--linha-forte);font-family:var(--display);font-weight:700;transition:background-color .4s,color .4s,border-color .4s;transition-delay:.9s}
+    .dif.visivel .ce span:first-child{background:var(--papel);color:var(--bg);border-color:var(--papel)}
+    .ce em{margin-left:auto;font-style:normal;color:var(--aqua)}
+    .comentario{display:grid;gap:.45rem;padding-top:.7rem;border-top:1px dashed var(--linha-forte)}
+    .comentario .mono{color:var(--aqua)}
+    .comentario .linha{transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease) 1.2s}
+    .comentario .l3{width:92%}.comentario .l4{width:64%;transition-delay:1.35s}
+    .dif.visivel .comentario .linha{transform:none}
+    .figuras{display:grid;grid-template-columns:repeat(16,1fr);gap:5px}
+    .figuras i{aspect-ratio:1;border-radius:2px;background:rgba(199,210,254,.14)}
+    .figuras i.f{background:var(--rosa);opacity:.0;transition:opacity .5s;transition-delay:calc(var(--k) * 8ms)}
+    .dif.visivel .figuras i.f{opacity:.85}
+    .legenda-fig{margin-top:.8rem;color:var(--suave)}
+    .legenda-fig b{color:var(--texto);font-weight:500}
+    .fluxo{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .fluxo::before{content:"";position:absolute;left:0;right:0;top:.55rem;height:1px;background:var(--linha-forte);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease)}
+    .dif.visivel .fluxo::before{transform:none}
+    .fluxo-no{position:relative;padding-top:1.9rem}
+    .fluxo-no::before{content:"";position:absolute;top:0;left:0;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--bg);border:1px solid var(--aqua);box-shadow:0 0 0 .3rem rgba(165,243,252,.08)}
+    .fluxo-no .mono{display:block;color:var(--aqua)}
+    .fluxo-no b{display:block;margin-top:.35rem;font-family:var(--display);font-size:clamp(1.15rem,1.9vw,1.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;overflow-wrap:anywhere}
+    .alvos{display:flex;flex-wrap:wrap;gap:10px}
+    .alvos span{padding:10px 16px;border-radius:999px;border:1px solid var(--linha-forte);font-size:.9rem}
+    .alvos span.forte{background:var(--navy-claro);border-color:transparent}
+
+    /* 05 — Conversão */
+    .compra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start;margin-top:clamp(40px,7vh,80px)}
+    .compra-espaco{min-height:100%}
+    .painel{background:#0C0D12;border:1px solid var(--linha-forte);border-radius:28px;padding:clamp(24px,3vw,40px);box-shadow:0 60px 120px -60px rgba(0,0,0,1)}
+    .escolha[hidden]{display:none!important}
+    .escolha{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+    .escolha button{flex:1 1 180px;min-height:48px;padding:10px 16px;border-radius:14px;border:1px solid var(--linha);background:transparent;cursor:pointer;text-align:left;font-size:.92rem;color:var(--muted);transition:border-color .25s,background .25s,color .25s}
+    .escolha button[aria-checked="true"]{border-color:var(--papel);background:rgba(244,241,234,.06);color:var(--texto)}
+    .resumo{display:grid;grid-template-columns:88px 1fr;gap:18px;align-items:start}
+    .resumo img{width:88px;aspect-ratio:3/4;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:0 18px 30px -12px rgba(0,0,0,.9)}
+    .resumo h3{font-size:1.7rem;font-weight:700;letter-spacing:-.02em;line-height:1}
+    .resumo p{color:var(--muted);font-size:.92rem;margin-top:6px}
+    .resumo-lista{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:9px;font-size:.94rem;color:#D4D4D8}
+    .resumo-lista li{display:flex;gap:12px}
+    .resumo-lista li::before{content:"";flex:none;width:6px;height:6px;margin-top:.62em;border-radius:50%;background:var(--aqua)}
+    .total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:26px;padding-top:22px;border-top:1px solid var(--linha)}
+    .total span{color:var(--muted)}
+    .total strong{font-family:var(--display);font-size:clamp(2.2rem,4vw,3rem);font-weight:700;letter-spacing:-.03em}
+    .condicoes{margin-top:10px;color:var(--muted);font-size:.9rem}
+    .form-compra{display:grid;gap:10px;margin-top:22px}
+    .form-compra label{font-size:.9rem;color:#D4D4D8}
+    .campo{min-height:54px;padding:0 16px;border-radius:14px;border:1px solid var(--linha-forte);background:#07080C;color:var(--texto);font:inherit;font-size:1rem}
+    .campo:focus{outline:2px solid var(--aqua);outline-offset:2px}
+    .form-compra .btn,.painel>.btn,.acao-compra .btn{width:100%}
+    .nota{color:var(--suave);font-size:.84rem;margin-top:12px}
+    .erro{color:#FCA5A5;font-size:.9rem}
+    .acao-compra{margin-top:22px}
+
+    /* Rodapé */
+    .rodape{border-top:1px solid var(--linha);padding:44px 0 calc(44px + env(safe-area-inset-bottom));color:var(--muted);font-size:.9rem;background:var(--bg)}
+    .rodape-interno{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px}
+    .rodape nav{display:flex;flex-wrap:wrap;gap:12px 24px}
+    .rodape a{text-decoration:none}
+    .rodape a:hover{color:var(--texto)}
+
+    /* Telas pequenas com o layout do desktop (viewport de 1280 px reduzida) */
+    html.tela-pequena{font-size:180%}
+    .tela-pequena .mono{font-size:.62rem}
+    .tela-pequena .objeto{width:min(560px,100%)}
+    .tela-pequena .objeto-menor{width:min(400px,100%)}
+    .tela-pequena .hero-acoes .btn{min-height:96px;padding:0 44px}
+    .tela-pequena .topo-interno{height:110px}
+    .tela-pequena .hero{padding-top:170px}
+    .tela-pequena .hero-sub{max-width:none}
+    .tela-pequena .dif:nth-child(1),.tela-pequena .dif:nth-child(4){grid-column:span 12}
+    .tela-pequena .dif:nth-child(2),.tela-pequena .dif:nth-child(3){grid-column:span 6}
+    .tela-pequena .compra{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+    .tela-pequena .obra-titulo.longo{font-size:3.4vw}
+    .tela-pequena .obra-titulo{font-size:5.2vw}
+    .tela-pequena .obra-dados{display:grid;grid-template-columns:1fr 1fr}
+    .tela-pequena .obra-dados div,.tela-pequena .obra-dados div+div{margin:0;padding:16px 0 14px;border:0}
+    .tela-pequena .obra-dados div:nth-child(even){padding-left:18px;border-left:1px solid var(--linha)}
+    .tela-pequena .obra-dados div:nth-child(n+3){border-top:1px solid var(--linha)}
+    .tela-pequena .obra-compra .btn{min-height:84px;padding:0 36px}
+
+    /* Texto de apoio grande: em janelas abaixo de 1380 px (e no celular, que usa a página de 1280 px) o texto ocupa a largura toda e os botões vão embaixo */
+    @media (max-width:1380px){
+      .hero-base{grid-template-columns:minmax(0,1fr)}
+      .hero-acoes{justify-content:flex-start}
+    }
+    @media (max-width:1024px){
+      .hero-base{grid-template-columns:minmax(0,1fr)}
+      .hero-acoes{justify-content:flex-start}
+      .obra,.compra{grid-template-columns:minmax(0,1fr)}
+      .dif:nth-child(n){grid-column:span 12}
+      .compra-espaco{display:none}
+    }
+    @media (max-width:767px){
+      .topo nav a:not(.btn){display:none}
+      .hero{padding-top:100px}
+      .obra-titulo.longo{font-size:clamp(1.7rem,7.6vw,3rem)}
+      .obra-dados{display:grid;grid-template-columns:1fr 1fr}
+      .obra-dados div,.obra-dados div+div{margin:0;padding:16px 0 14px;border:0}
+      .obra-dados div:nth-child(even){padding-left:18px;border-left:1px solid var(--linha)}
+      .obra-dados div:nth-child(n+3){border-top:1px solid var(--linha)}
+      .hero-titulo{font-size:clamp(2.6rem,14.2vw,4.6rem)}
+      .hero-titulo .linha-longa{font-size:.56em}
+      .hero-acoes .btn{flex:1 1 100%}
+      .secao{padding-block:88px}
+      .titulo-secao{font-size:clamp(1.9rem,8.8vw,3.4rem)}
+      .concursos-palco{min-height:0}
+      .objeto{width:100%}
+      .livro,.livro3d{--w:min(250px,62vw)}
+      .obra-titulo{font-size:clamp(2.3rem,12vw,3.6rem)}
+      .obra-compra .btn{flex:1 1 100%}
+      .figuras{grid-template-columns:repeat(12,1fr)}
+      .resumo{grid-template-columns:72px 1fr}
+      .resumo img{width:72px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .revela,.hero-titulo .linha>span{opacity:1;transform:none}
+      .livro{opacity:1;transform:rotateY(-22deg) rotateX(4deg)}
+      .barras-faixa i{transform:none}
+      .figuras i.f{opacity:.85}
+    }
+  </style>
 </head>
 <body>
-  <a class="pular" href="#app">Pular para o conteúdo</a>
+  <a class="skip" href="#principal">Pular para o conteúdo</a>
+  <div class="orbe" aria-hidden="true"></div>
+  <canvas id="campo" aria-hidden="true"></canvas>
 
-  <header class="cabecalho">
-    <div class="container cabecalho-interno">
-      <a class="identidade" href="../" aria-label="Publicações para concursos públicos — início">
-        <span class="identidade-marca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="identidade-texto">
-          <strong>Publicações</strong>
-          <span>Concursos públicos</span>
-        </span>
-      </a>
-
-      <button class="menu-botao" id="menuBotao" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navegacao">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="navegacao" id="navegacao" aria-label="Navegação principal">
-        <a href="../">Início</a>
+  <header class="topo" id="topo">
+    <div class="moldura topo-interno">
+      <a class="marca" href="#inicio" aria-label="Publicações para concursos públicos — início"><strong>Publicações</strong><span>CONCURSOS PÚBLICOS</span></a>
+      <nav aria-label="Seções">
         <a href="#concursos">Concursos</a>
-        <a href="#/catalogo" data-rota="catalogo">Publicações</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#contato">Contato</a>
+        <a href="catalogo/#/catalogo">Catálogo</a>
+        <a href="serie/ravan-leao/">Série Ravan Leão</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a class="btn" href="#comprar">Comprar</a>
       </nav>
     </div>
   </header>
 
-  <main id="app" tabindex="-1">
-    <div class="container"><p class="vazio" style="margin:64px 0">Carregando…</p></div>
-  </main>
+  <main id="principal">
 
-  <footer class="rodape" id="contato">
-    <div class="container">
-      <div class="rodape-grade">
-        <div id="sobre">
-          <h2>Publicações para concursos públicos</h2>
-          <p>Publicações digitais especializadas, organizadas por área profissional, para a preparação em concursos públicos.</p>
+    <!-- 01 — HERO -->
+    <section class="hero moldura" id="inicio" data-estado="0" aria-labelledby="titulo-hero">
+      <h1 class="hero-titulo" id="titulo-hero">
+        <span class="linha"><span><em>O livro</em></span></span>
+        <span class="linha"><span><em>da sua</em></span></span>
+        <span class="linha linha-longa"><span>APROVAÇÃO.</span></span>
+      </h1>
+      <div class="hero-base">
+        <div class="revela">
+          <p class="hero-sub">Livros digitais especializados, <strong>organizados por concurso, cargo e banca</strong>. Teoria organizada por disciplinas e <strong>questões comentadas</strong> no formato da prova.</p>
+          <p class="hero-fatos mono" id="heroFatos" aria-live="polite"></p>
         </div>
-        <div>
-          <h2>Contato</h2>
-          <ul>
-            <li>E-mail: <a href="mailto:consultoria.accs@gmail.com">consultoria.accs@gmail.com</a></li>
-            <li>WhatsApp: <a data-whatsapp-geral href="https://wa.me/5561981594773" target="_blank" rel="noopener">(61) 98159-4773</a></li>
-            <li>Brasília — Distrito Federal, Brasil</li>
-          </ul>
+        <div class="hero-acoes revela">
+          <a class="btn btn-claro" href="catalogo/#/catalogo">Explorar o catálogo <span class="seta" aria-hidden="true">→</span></a>
+          <a class="btn" data-whatsapp href="https://wa.me/5561981594773" target="_blank" rel="noopener">Falar no WhatsApp</a>
         </div>
       </div>
-      <div class="rodape-base">© <span id="anoAtual">2026</span> Todos os direitos reservados.</div>
+    </section>
+
+    <!-- 02 — EXPLORAR CONCURSOS: carrossel de livros + agregador por concurso -->
+    <section class="secao moldura" id="concursos" aria-labelledby="titulo-concursos">
+      <div id="livros" data-estado="2">
+        <p class="indice-secao mono"><b>02</b> Explorar concursos</p>
+        <h2 class="titulo-secao revela" id="titulo-concursos">Escolha o seu concurso.</h2>
+        <p class="lead revela">Cada seleção reúne apenas os livros escritos para os seus cargos.</p>
+        <p class="filtro-atual" id="filtroAtual" aria-live="polite"></p>
+        <div class="carrossel" id="carrossel" role="region" aria-roledescription="carrossel" aria-label="Livros da coleção">
+          <div class="trilho" id="obras" tabindex="0"></div>
+          <div class="carrossel-barra" id="carrosselBarra" hidden>
+            <p class="mono carrossel-contador" id="carrosselContador" aria-live="off"></p>
+            <div class="carrossel-pontos" id="carrosselPontos" role="group" aria-label="Escolher livro"></div>
+            <div class="carrossel-setas">
+              <button type="button" class="seta-btn seta-giro" id="carrosselGiro" aria-label="Pausar a rotação automática">❚❚</button>
+            </div>
+          </div>
+          <button type="button" class="carrossel-lado anterior" id="carrosselAnterior" aria-label="Livro anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="carrossel-lado proximo" id="carrosselProximo" aria-label="Próximo livro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+
+      <div class="agregador" data-estado="1">
+        <p class="mono agregador-titulo">Concursos e coleções</p>
+        <h3 class="agregador-chamada">Encontre seu material de estudo.</h3>
+        <p class="agregador-dica">Explore as coleções e encontre a preparação adequada ao seu objetivo.</p>
+        <div class="concursos-palco palco-colecoes" id="palcoConcursos" role="group" aria-label="Concurso e coleções disponíveis"></div>
+        <p class="colecoes-nota">Um mesmo livro pode aparecer em mais de uma opção. <button type="button" class="colecoes-todos" id="verTodos">Ver todos os livros</button></p>
+        <p class="extra-catalogo">
+          <a href="catalogo/#/catalogo">Lista completa por concurso</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- 04 — DIFERENCIAIS -->
+    <section class="secao moldura" id="diferenciais" data-estado="3" aria-labelledby="titulo-dif">
+      <p class="indice-secao mono"><b>03</b> Diferenciais</p>
+      <h2 class="titulo-secao titulo-dif revela" id="titulo-dif">Feito para estudar. <em>Preparado para a prova.</em></h2>
+      <p class="lead lead-dif revela">Estudar exige mais do que acumular informações. Exige <strong>organização, compreensão, prática e direcionamento</strong>. Por isso, cada material é desenvolvido a partir de quatro pilares que orientam a construção do conteúdo e a experiência de aprendizagem.</p>
+      <div class="difs" id="difs"></div>
+    </section>
+
+    <!-- 05 — CONVERSÃO -->
+    <section class="secao moldura" id="comprar" data-estado="4" aria-labelledby="titulo-comprar">
+      <p class="indice-secao mono"><b>04</b> Comprar</p>
+      <h2 class="titulo-secao revela" id="titulo-comprar">Comece hoje.</h2>
+      <div class="compra">
+        <div class="compra-espaco" aria-hidden="true"></div>
+        <div class="painel" id="painel">
+          <div class="escolha" id="escolha" role="radiogroup" aria-label="Escolha a publicação" hidden></div>
+          <div id="resumo"></div>
+          <div id="acaoCompra" class="acao-compra"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="moldura rodape-interno">
+      <div>
+        <strong style="color:var(--texto)">Publicações para concursos públicos</strong>
+        <p id="rodapeLocal"></p>
+      </div>
+      <nav aria-label="Rodapé">
+        <a href="catalogo/#/catalogo">Catálogo completo</a>
+        <a data-whatsapp href="https://wa.me/5561981594773" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="rodapeEmail" href="mailto:consultoria.accs@gmail.com">E-mail</a>
+      </nav>
+    </div>
+    <div class="moldura rodape-pagamento">
+      <img src="assets/marcas/mercado-pago-claro.png" alt="Mercado Pago" width="46" height="40">
+      <p>Pagamentos processados pelo <strong>Mercado Pago</strong>: Pix ou cartão de crédito em até 12x sem juros. O PDF chega no seu e-mail após a confirmação.</p>
     </div>
   </footer>
 
-  <script src="../assets/editorial.js?v=85ea7e3bf6"></script>
-  <script>
+  <script type="module">
+    /* Espera o editorial.js (defer) — funções e configuração compartilhadas com o catálogo. */
+    if (!window.Editorial) await new Promise((r) => window.addEventListener("DOMContentLoaded", r, { once: true }));
     const E = window.Editorial;
+    const $ = (id) => document.getElementById(id);
+    const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ponteiroFino = matchMedia("(pointer: fine)").matches;
+    const TESTE = new URLSearchParams(location.search).has("teste");
+
+    /* ---------- Cabeçalho, contatos e entrada ---------- */
+    document.querySelectorAll("[data-whatsapp]").forEach((a) => { a.href = E.linkWhatsapp(); });
+    $("rodapeLocal").textContent = E.CONFIG.local;
+    $("rodapeEmail").href = `mailto:${E.CONFIG.email}`;
+    const topo = $("topo");
+    const aoRolar = () => topo.classList.toggle("rolado", scrollY > 40);
+    addEventListener("scroll", aoRolar, { passive: true });
+    aoRolar();
+    requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("entrou")));
+
+    /* Rolagem programática: espera o layout novo e calcula o destino (evita parada antecipada no celular). */
+    const rolarPara = (id) => requestAnimationFrame(() => {
+      const y = $(id).getBoundingClientRect().top + scrollY;
+      scrollTo({ top: y, behavior: reduzir ? "auto" : "smooth" });
+    });
+    /* Números que "sobem" até o valor real quando a seção aparece */
+    const contar = (el) => {
+      const alvo = Number(el.dataset.contar);
+      if (!alvo || reduzir) return;
+      const t0 = performance.now(), duracao = 1400;
+      const passo = (t) => {
+        const k = Math.min(1, (t - t0) / duracao);
+        el.textContent = Math.round(alvo * (1 - Math.pow(1 - k, 3))).toLocaleString("pt-BR");
+        if (k < 1) requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    };
+    const observarRevelacao = (raiz = document) => {
+      const els = raiz.querySelectorAll(".revela:not(.visivel), .dif:not(.visivel)");
+      if (reduzir || !("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("visivel")); return; }
+      const io = new IntersectionObserver((entradas) => {
+        for (const e of entradas) if (e.isIntersecting) { e.target.classList.add("visivel"); e.target.querySelectorAll("[data-contar]").forEach(contar); io.unobserve(e.target); }
+      }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
+      els.forEach((el) => io.observe(el));
+    };
+
+    /* ---------- Dados: vitrine gerada do catálogo único ---------- */
+    const { publicacoes: TODAS_PUBS, erro: erroCatalogo } = await E.carregar("");
+    /* Página de série (serie/<autor>/): mesma vitrine, filtrada pelo autor definido em window.SERIE_AUTOR. */
+    const SERIE_AUTOR = window.SERIE_AUTOR || "";
+    const PUBS = SERIE_AUTOR ? TODAS_PUBS.filter((p) => p.autor === SERIE_AUTOR) : TODAS_PUBS;
     // Se o navegador ainda tiver um editorial.js antigo em cache, segue sem o selo de parcelamento.
     if (typeof E.parcelamento !== "function") E.parcelamento = () => "";
     if (typeof E.selosConfianca !== "function") E.selosConfianca = () => "";
-    const escaparHTML = E.esc;
-    const app = document.getElementById("app");
-    const TITULO_PADRAO = document.title;
-    let PUBLICACOES = [];
-    let erroCarga = false;
-    let pronto = false;
-
-    const obterRota = () => {
-      const bruto = window.location.hash.replace(/^#/, "");
-      const [semAncora] = bruto.split("#");
-      const [caminho = "", query = ""] = semAncora.split("?");
-      return { caminho: caminho || "/", parametros: new URLSearchParams(query) };
-    };
-
-    const decodificar = (texto) => {
-      try { return decodeURIComponent(texto); } catch { return texto; }
-    };
-
-    const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
-
-    /* =========================================================
-       CATÁLOGO
-       ========================================================= */
-    const linkCatalogo = ({ area = "", busca = "", ordem = "recentes" }) => {
-      const q = new URLSearchParams();
-      if (area) q.set("area", area);
-      if (busca) q.set("busca", busca);
-      if (ordem && ordem !== "recentes") q.set("ordem", ordem);
-      const s = q.toString();
-      return `#/catalogo${s ? `?${s}` : ""}`;
-    };
-
-    /* Concurso -> órgão -> cargo -> publicação, só com dados do cadastro.
-       "SES-DF — Secretaria de Estado..." vira sigla + órgão; a chave normalizada da sigla evita
-       separar o mesmo certame por diferenças de acento, caixa, espaço ou pontuação. */
     const partesConcurso = (p) => {
       const [sigla = "", ...resto] = String(p.concurso || "").split(/\s+[—–]\s+/);
       return { sigla: sigla.trim(), orgao: resto.join(" — ").trim() };
     };
-    const chaveConcurso = (sigla) => E.semAcento(sigla).replace(/[^a-z0-9]/g, "");
+    const chave = (t) => E.semAcento(t).replace(/[^a-z0-9]/g, "");
     const numeroCargo = (p) => { const m = String(p.cargo || "").match(/cargo\s*(\d+)/i); return m ? Number(m[1]) : null; };
     const especialidade = (p) => p.nome.split(/\s+-\s+/).pop().trim();
-    const listaHumana = (itens) => (itens.length > 1 ? `${itens.slice(0, -1).join(", ")} e ${itens.at(-1)}` : itens.join(""));
-
-    const agruparPorConcurso = (itens) => {
-      const grupos = new Map();
-      for (const p of itens) {
-        const { sigla, orgao } = partesConcurso(p);
-        const chave = chaveConcurso(sigla) || "outras";
-        if (!grupos.has(chave)) grupos.set(chave, { chave, sigla: sigla || "Outras publicações", orgao, itens: [] });
-        const g = grupos.get(chave);
-        if (!g.orgao && orgao) g.orgao = orgao;
-        g.itens.push(p);
-      }
-      for (const g of grupos.values()) {
-        g.itens.sort((a, b) => (numeroCargo(a) ?? 9999) - (numeroCargo(b) ?? 9999) || a.nome.localeCompare(b.nome, "pt-BR"));
-        g.bancas = [...new Set(g.itens.map((p) => p.banca).filter(Boolean))];
-        g.cargos = [...new Set(g.itens.map(numeroCargo).filter((n) => n !== null))].sort((a, b) => a - b); // sem repetir (teoria e questões do mesmo cargo)
-      }
-      return [...grupos.values()].sort((a, b) => (a.chave === "outras") - (b.chave === "outras") || a.sigla.localeCompare(b.sigla, "pt-BR"));
+    const listaHumana = (v) => (v.length > 1 ? `${v.slice(0, -1).join(", ")} e ${v.at(-1)}` : v.join(""));
+    const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+    const descricaoSemTitulo = (p) => {
+      const prefixo = `${p.nome}:`;
+      const d = p.descricaoCurta.startsWith(prefixo) ? p.descricaoCurta.slice(prefixo.length).trim() : p.descricaoCurta;
+      return d.charAt(0).toUpperCase() + d.slice(1);
     };
+    const ordenar = (a, b) => (numeroCargo(a) ?? 9999) - (numeroCargo(b) ?? 9999) || a.nome.localeCompare(b.nome, "pt-BR");
+    const linkProduto = (p) => `produtos/${encodeURIComponent(p.slug)}/`; // endereço próprio do livro (link compartilhável)
 
-    /* Peças do padrão da landing, compartilhadas pelas páginas escuras (catálogo, livro e prévia). */
-    const prefixoNome = (p) => p.nome.slice(0, p.nome.length - especialidade(p).length).replace(/\s*-\s*$/, "").trim();
-    const classeTituloLongo = (esp) => { const m = Math.max(...esp.split(/[\s-]+/).map((w) => w.length)); return m > 9 ? " longo mlongo" : m > 7 ? " longo" : ""; };
-    /* Endereço próprio de cada livro e prévia (produtos/<slug>/ e produtos/<slug>/previa/): é o que fica na barra
-       do navegador, então o link compartilhado mostra o nome e a capa do livro (veja tools/gerar_paginas_produto.py). */
-    const urlProduto = (slug) => `../produtos/${encodeURIComponent(slug)}/`;
-    const urlPrevia = (slug) => `../produtos/${encodeURIComponent(slug)}/previa/`;
-    const urlCompra = (p) => `${urlProduto(p.slug)}#/produto/${encodeURIComponent(p.slug)}?comprar=1`;
-    const iconeJogar = '<span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg></span>';
-    /* Botão chamativo da prévia, sempre junto do livro. */
-    const botaoPrevia = (p, variante = "") => p.previa
-      ? `<a class="btn-previa${variante ? ` ${variante}` : ""}" href="${urlPrevia(p.slug)}" aria-label="Ver a prévia de ${E.esc(p.nome)}">${iconeJogar}<span><strong>Ver prévia</strong><small>Folheie o livro</small></span></a>`
-      : "";
-    const plTopo = ({ comprar = false } = {}) => `
-      <header class="pl-topo" id="plTopo">
-        <div class="pl-moldura pl-topo-interno">
-          <a class="pl-marca" href="../" aria-label="Publicações para concursos públicos — início"><strong>Publicações</strong><span>CONCURSOS PÚBLICOS</span></a>
-          <nav aria-label="Navegação">
-            <a href="../">Início</a>
-            <a href="#/catalogo">Catálogo</a>
-            <a href="../serie/ravan-leao/">Série Ravan Leão</a>
-            ${comprar === true ? '<button type="button" class="pl-botao btn-lilas" id="plTopoComprar">Comprar</button>' : comprar ? `<a class="pl-botao btn-lilas" href="${E.esc(comprar)}">Comprar</a>` : ""}
-          </nav>
-        </div>
-      </header>`;
-    const plRodape = () => `
-      <footer class="pl-rodape">
-        <div class="pl-moldura pl-rodape-interno">
-          <div><strong style="color:var(--texto)">Publicações para concursos públicos</strong><p>Brasília — Distrito Federal, Brasil</p></div>
-          <nav aria-label="Rodapé">
-            <a href="../">Início</a>
-            <a href="#/catalogo">Catálogo</a>
-            <a href="../serie/ravan-leao/">Série Ravan Leão</a>
-            <a href="${E.esc(E.linkWhatsapp())}" target="_blank" rel="noopener">WhatsApp</a>
-            <a href="mailto:${E.esc(E.CONFIG.email)}">E-mail</a>
-          </nav>
-        </div>
-        <div class="pl-moldura rodape-pagamento">
-          <img src="../assets/marcas/mercado-pago-claro.png" alt="Mercado Pago" width="46" height="40">
-          <p>Pagamentos processados pelo <strong>Mercado Pago</strong>: Pix ou cartão de crédito em até 12x sem juros. O PDF chega no seu e-mail após a confirmação.</p>
-        </div>
-      </footer>`;
+    const concursos = [];
+    for (const p of PUBS) {
+      const { sigla, orgao } = partesConcurso(p);
+      const k = chave(sigla) || "outras";
+      let g = concursos.find((c) => c.chave === k);
+      if (!g) concursos.push((g = { tipo: "concurso", chave: k, rotulo: sigla || "Outras publicações", orgao, itens: [] }));
+      g.itens.push(p);
+    }
+    concursos.forEach((g) => { g.itens.sort(ordenar); g.bancas = [...new Set(g.itens.map((p) => p.banca).filter(Boolean))]; });
+    const areas = E.CONFIG.areas
+      .map((a) => ({ tipo: "area", chave: a.id, rotulo: a.nome, itens: PUBS.filter((p) => p.area === a.id).sort(ordenar) }))
+      .filter((a) => a.itens.length);
+    // Seleção inicial: todos os livros. Concursos e áreas continuam filtrando a coleção.
+    const todos = { tipo: "todos", chave: "todos", rotulo: SERIE_AUTOR ? `Série ${SERIE_AUTOR}` : "Todos os livros", orgao: "", itens: [...PUBS].sort(ordenar), bancas: [...new Set(PUBS.map((p) => p.banca).filter(Boolean))] };
+    let filtro = PUBS.length ? todos : null;
+    // Três opções comerciais. SES-DF é filtro de CONCURSO; as outras duas são filtros de TIPO DE MATERIAL
+    // (livros de questões têm tipo "Questões comentadas"; os demais trazem teoria e itens comentados).
+    // As opções não são exclusivas: um livro do SES-DF também está em uma das coleções.
+    const ehQuestoes = (p) => /^questões/i.test(p.tipo || "");
+    const sesdf = concursos.find((g) => g.chave === "sesdf");
+    const colecoes = [
+      sesdf && { ...sesdf, tipo: "concurso", chave: "sesdf", estilo: "sesdf", rotulo: "SES-DF", marca: "Concurso",
+        texto: "Materiais direcionados ao concurso da Secretaria de Estado de Saúde do Distrito Federal." },
+      { tipo: "colecao", chave: "teoria-questoes", estilo: "teoria", rotulo: "Teoria e Questões", marca: "Coleção",
+        texto: "Livros que integram conteúdo teórico e exercícios comentados.", itens: PUBS.filter((p) => !ehQuestoes(p)).sort(ordenar) },
+      { tipo: "colecao", chave: "questoes", estilo: "questoes", rotulo: "Questões", marca: "Coleção",
+        texto: "Livros dedicados à prática, com gabaritos e comentários explicativos.", itens: PUBS.filter(ehQuestoes).sort(ordenar) }
+    ].filter((g) => g && g.itens.length);
+    // Mapas mentais: ainda sem livros no catálogo. Aparece como "Em breve", sem número e sem filtro.
+    const mapasMentais = { tipo: "breve", chave: "mapas-mentais", estilo: "mapas", rotulo: "Mapas mentais", marca: "Coleção",
+      texto: "Mapas mentais para revisar os conteúdos de forma visual.", itens: [] };
 
-    /* Cartão do catálogo (padrão da landing): título completo, dados reais, Comprar em lilás e prévia chamativa junto da capa. */
-    const cartaoObra = (p) => {
-      const { sigla } = partesConcurso(p);
-      const cargo = numeroCargo(p);
-      const esp = especialidade(p), pre = prefixoNome(p);
-      const dados = [[p.paginas, "páginas"], [p.capitulos || p.volumes, "capítulos"], [p.questoes, "questões"], [p.figuras, "figuras"]].filter(([v]) => v);
-      return `
-        <article class="pl-obra" data-area="${E.esc(p.area)}" data-slug="${E.esc(p.slug)}">
-          <div class="pl-obra-lado">
-            <div class="pl-obra-capa">${E.capaHTML(p)}</div>
-            ${botaoPrevia(p, "compacto")}
-          </div>
-          <div class="pl-obra-corpo">
-            ${pre ? `<p class="pl-obra-pre mono">${E.esc(pre)}</p>` : ""}
-            <h3 class="pl-obra-titulo${classeTituloLongo(esp)}"><a class="pl-obra-alvo" href="${urlProduto(p.slug)}">${E.esc(esp)}</a></h3>
-            ${p.cargo ? `<p class="pl-obra-cargo">${E.esc(p.cargo)}</p>` : ""}
-            ${sigla || p.banca ? `<p class="pl-obra-certame">${E.esc([sigla, p.banca ? `banca ${p.banca}` : ""].filter(Boolean).join(", "))}</p>` : ""}
-            ${dados.length ? `<ul class="pl-obra-dados">${dados.map(([v, r]) => `<li><strong>${v}</strong> ${r}</li>`).join("")}</ul>` : ""}
-            <div class="pl-obra-rodape">
-              <span class="pl-obra-preco">${p.preco ? E.esc(p.preco) : "Consulte o valor"}</span>
-              <a class="btn-lilas pl-obra-comprar${p.preco ? " com-parcelas" : ""}" href="${E.esc(urlCompra(p))}" aria-label="${E.esc(`${E.rotuloCompra(p)}: ${p.nome}${p.preco ? " — em até 12x sem juros" : ""}`)}"><span class="btn-linha">${p.preco ? "Comprar agora" : E.rotuloCompra(p)}</span>${E.parcelamento(p, "../")}</a>
-            </div>
-          </div>
-        </article>`;
-    };
+    /* Fatos do hero, calculados do catálogo */
+    if (PUBS.length) {
+      const itens = PUBS.reduce((s, p) => s + (p.questoes || 0), 0);
+      const paginas = PUBS.reduce((s, p) => s + (p.paginas || 0), 0);
+      $("heroFatos").innerHTML = [
+        `<span><strong>${plural(PUBS.length, "livro", "livros")}</strong> publicados</span>`,
+        itens ? `<span><strong>${itens.toLocaleString("pt-BR")}</strong> itens comentados</span>` : "",
+        paginas ? `<span><strong>${paginas.toLocaleString("pt-BR")}</strong> páginas</span>` : ""
+      ].join("");
+    }
 
-    const paginaCatalogo = (parametros) => {
-      // Compatibilidade com endereços antigos (?area=…, ?busca=…), sem filtros na tela.
-      const area = E.CONFIG.areas.some((a) => a.id === parametros.get("area")) ? parametros.get("area") : "";
-      const busca = (parametros.get("busca") || "").trim();
-      const termo = E.semAcento(busca);
-      let itens = PUBLICACOES.filter((p) => !area || p.area === area);
-      if (termo) {
-        itens = itens.filter((p) =>
-          E.semAcento([p.nome, p.descricaoCurta, p.concurso, p.cargo, p.banca, ...p.sumario.map((s) => s.titulo)].join(" ")).includes(termo)
-        );
-      }
-      const grupos = agruparPorConcurso(itens);
-      const recorte = area || busca
-        ? `<p class="pl-recorte">Mostrando ${plural(itens.length, "publicação", "publicações")}${area ? ` de ${E.esc(E.areaNome(area))}` : ""}${busca ? ` para “${E.esc(busca)}”` : ""}. <a href="#/catalogo">Ver todas</a></p>`
-        : "";
-      const vazio = erroCarga ? "Não foi possível carregar o catálogo agora. Tente novamente em instantes." : "Nenhuma publicação encontrada.";
-      const numero = (n) => String(n).padStart(2, "0");
-
-      return `
-        <div class="pl pl-cat">
-          <canvas class="pl-campo" id="plCampo" aria-hidden="true"></canvas>
-          ${plTopo()}
-          <div class="pl-conteudo">
-            <section class="pl-cat-hero pl-moldura" data-estado="0" aria-labelledby="pubTitulo">
-              <p class="pl-kicker mono">Catálogo · ${plural(PUBLICACOES.length, "publicação", "publicações")}</p>
-              <h1 class="pub-titulo pl-cat-titulo" id="pubTitulo">Todos os <em>títulos.</em></h1>
-              <p class="pl-cat-sub">Encontre sua preparação.</p>
-              <p class="pl-cat-apoio">Livros digitais organizados por concurso e cargo. Escolha o certame, folheie a prévia e conheça a publicação do seu cargo.</p>
-              ${recorte}
-            </section>
-
-            <div class="pl-cat-concursos pl-moldura" id="concursos" data-estado="3">
-              ${grupos.length ? grupos.map((g) => `
-              <section class="pl-cat-concurso concurso" id="concurso-${g.chave}" aria-labelledby="titulo-${g.chave}">
-                <header class="pl-cat-concurso-cab">
-                  <h2 class="pl-cat-sigla" id="titulo-${g.chave}">${E.esc(g.sigla)}</h2>
-                  <div>
-                    ${g.orgao ? `<p class="pl-cat-orgao">${E.esc(g.orgao)}</p>` : ""}
-                    <p class="pl-cat-meta">${g.bancas.length ? `Banca: ${E.esc(listaHumana(g.bancas))}. ` : ""}${plural(g.itens.length, "publicação disponível", "publicações disponíveis")}${g.cargos.length ? ` para ${g.cargos.length > 1 ? "os cargos" : "o cargo"} ${listaHumana(g.cargos.map(String))}` : ""}.</p>
-                  </div>
-                </header>
-                <div class="pl-cat-grade">${g.itens.map(cartaoObra).join("")}</div>
-              </section>`).join("") : `<p class="pl-nota">${vazio}</p>`}
-            </div>
-            ${plRodape()}
-          </div>
-        </div>`;
-    };
-
-    /* =========================================================
-       SÉRIE DO AUTOR (#/serie/<chave>, endereço próprio serie/<chave>/)
-       Os livros entram na série pelo campo "autor" do catálogo único: carrossel no alto e catálogo do autor embaixo.
-       ========================================================= */
-    const chaveSerie = (autor) => E.semAcento(autor).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-    const acharSerie = (chave) => {
-      const itens = PUBLICACOES.filter((p) => p.autor && chaveSerie(p.autor) === chave);
-      return itens.length ? { chave, autor: itens[0].autor, itens } : null;
-    };
-    const slideSerie = (p, i, total) => {
-      const esp = especialidade(p);
-      const dados = [[p.paginas, "páginas"], [p.capitulos || p.volumes, "capítulos"], [p.questoes, "questões"], [p.figuras, "figuras"]].filter(([v]) => v);
-      return `
-        <article class="pl-serie-slide" aria-roledescription="slide" aria-label="${i + 1} de ${total}: ${E.esc(p.nome)}">
-          <div class="pl-serie-livro">
-            <a class="pl-serie-capa" href="${urlProduto(p.slug)}" aria-label="Abrir a página de ${E.esc(p.nome)}">${E.capaHTML(p)}</a>
-            ${botaoPrevia(p, "grande")}
-          </div>
-          <div class="pl-serie-texto">
-            <p class="pl-kicker mono">${E.esc(p.autor)}${p.tipo ? ` · ${E.esc(p.tipo)}` : ""}</p>
-            <h2 class="pl-serie-titulo${classeTituloLongo(esp)}"><a href="${urlProduto(p.slug)}">${E.esc(esp)}</a></h2>
-            ${p.descricaoCurta ? `<p class="pl-serie-desc">${E.esc(p.descricaoCurta)}</p>` : ""}
-            ${dados.length ? `<ul class="pl-obra-dados">${dados.map(([v, r]) => `<li><strong>${v}</strong> ${r}</li>`).join("")}</ul>` : ""}
-            <div class="pl-serie-compra">
-              <span class="pl-obra-preco">${p.preco ? E.esc(p.preco) : "Consulte o valor"}</span>
-              <a class="btn-lilas pl-obra-comprar${p.preco ? " com-parcelas" : ""}" href="${E.esc(urlCompra(p))}"><span class="btn-linha">${p.preco ? "Comprar agora" : E.rotuloCompra(p)}</span>${E.parcelamento(p, "../")}</a>
-              <a class="pl-serie-detalhes" href="${urlProduto(p.slug)}">Ver sumário e detalhes</a>
-            </div>
-          </div>
-        </article>`;
-    };
-    const paginaSerie = (serie) => `
-        <div class="pl pl-cat pl-serie">
-          <canvas class="pl-campo" id="plCampo" aria-hidden="true"></canvas>
-          ${plTopo()}
-          <div class="pl-conteudo">
-            <section class="pl-cat-hero pl-moldura" data-estado="0" aria-labelledby="serieTitulo">
-              <p class="pl-kicker mono">Série · ${plural(serie.itens.length, "livro", "livros")}</p>
-              <h1 class="pub-titulo pl-cat-titulo" id="serieTitulo">Série <em>${E.esc(serie.autor)}.</em></h1>
-            </section>
-            <section class="pl-serie-carrossel pl-moldura" data-estado="3" aria-roledescription="carrossel" aria-label="Livros da série ${E.esc(serie.autor)}">
-              <div class="pl-serie-trilho" id="serieTrilho" tabindex="0">${serie.itens.map((p, i) => slideSerie(p, i, serie.itens.length)).join("")}</div>
-              ${serie.itens.length > 1 ? `
-              <div class="pl-serie-controles">
-                <button type="button" class="pl-serie-seta" id="serieAnterior" aria-label="Livro anterior">‹</button>
-                <span class="mono" id="serieContador">01 / ${String(serie.itens.length).padStart(2, "0")}</span>
-                <button type="button" class="pl-serie-seta" id="serieProximo" aria-label="Próximo livro">›</button>
-              </div>` : ""}
-            </section>
-            <section class="pl-cat-concurso pl-moldura" id="catalogo-autor" aria-labelledby="catalogoAutorTitulo">
-              <header class="pl-cat-concurso-cab">
-                <h2 class="pl-cat-sigla" id="catalogoAutorTitulo">Catálogo do autor</h2>
-                <div><p class="pl-cat-meta">${plural(serie.itens.length, "publicação", "publicações")} de ${E.esc(serie.autor)}.</p></div>
-              </header>
-              <div class="pl-cat-grade">${serie.itens.map(cartaoObra).join("")}</div>
-            </section>
-            ${plRodape()}
-          </div>
-        </div>`;
-    const iniciarCarrosselSerie = () => {
-      const trilho = document.getElementById("serieTrilho");
-      const ant = document.getElementById("serieAnterior"), prox = document.getElementById("serieProximo"), cont = document.getElementById("serieContador");
-      if (!trilho || !ant) return;
-      const total = trilho.children.length;
-      const atual = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
-      const ir = (i) => trilho.scrollTo({ left: ((i + total) % total) * trilho.clientWidth, behavior: "smooth" });
-      ant.addEventListener("click", () => ir(atual() - 1));
-      prox.addEventListener("click", () => ir(atual() + 1));
-      trilho.addEventListener("scroll", () => { cont.textContent = `${String(atual() + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`; }, { passive: true });
-      trilho.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") ir(atual() + 1); if (e.key === "ArrowLeft") ir(atual() - 1); });
-    };
-
-    /* =========================================================
-       PÁGINA DA PUBLICAÇÃO
-       ========================================================= */
-    const paginaNaoEncontrada = (titulo, texto) => `
-      <section class="container" style="padding:72px 0 96px">
-        <div class="vazio">
-          <h1 style="font-size:1.6rem;margin-bottom:10px">${E.esc(titulo)}</h1>
-          <p style="margin-bottom:22px">${E.esc(texto)}</p>
-          <a class="botao" href="#/catalogo">Ver catálogo</a>
-        </div>
-      </section>`;
-
-    /* Slug atual ou anterior (campo "slugsAnteriores"): links antigos já compartilhados continuam funcionando. */
-    const acharPublicacao = (slug) => PUBLICACOES.find((x) => x.slug === slug) || PUBLICACOES.find((x) => (x.slugsAnteriores || []).includes(slug));
-    const paginaProduto = (slug) => {
-      const p = acharPublicacao(slug);
-      if (!p) return paginaNaoEncontrada("Publicação não encontrada", "A publicação solicitada não está cadastrada ou o endereço foi alterado.");
-
-      const nCapitulos = p.capitulos || p.volumes;
-      // Quatro métricas, só com números do cadastro, nesta ordem de prioridade.
-      const metricas = [
-        [p.paginas, "páginas"], [nCapitulos, "capítulos"], [p.questoes, "questões"],
-        [p.figuras, "figuras"], [p.areasConhecimento, "áreas de conhecimento"]
-      ].filter(([v]) => v).slice(0, 4);
-
-      const paragrafos = p.apresentacao.length
-        ? p.apresentacao
-        : (p.descricaoCompleta ? p.descricaoCompleta.split(/\n\s*\n/) : [p.descricaoCurta]).filter(Boolean);
-
-      const outras = E.maisRecentes(PUBLICACOES.filter((x) => x.slug !== p.slug)).slice(0, 3);
-      const whatsapp = E.linkWhatsapp(E.mensagemPublicacao(p));
-      const temPreco = Boolean(p.preco);
-
-      // O que o preço inclui (dados do cadastro), para o valor nunca aparecer isolado.
-      const inclui = [
-        p.paginas ? `${p.paginas} páginas` : "", nCapitulos ? `${nCapitulos} capítulos` : "",
-        p.questoes ? `${p.questoes} questões comentadas${p.modalidade ? ` no formato ${p.modalidade}` : ""}` : "",
-        p.figuras ? `${p.figuras} figuras` : ""
-      ].filter(Boolean);
-      const frase = inclui.length > 1 ? `${inclui.slice(0, -1).join(", ")} e ${inclui.at(-1)}` : inclui.join("");
-      const temSimulado = p.conteudo.some((c) => /simulado/i.test(c));
-      const totalItens = p.sumario.reduce((soma, cap) => soma + (cap.itens || 0), 0);
-      const identificacao = [["Cargo", p.cargo], ["Banca", p.banca], ["Modalidade", p.modalidade ? `Itens ${p.modalidade}` : ""]].filter(([, v]) => v);
-
-      const esp = especialidade(p);
-      const pre = p.nome.slice(0, p.nome.length - esp.length).replace(/\s*-\s*$/, "").trim();
-      const maior = Math.max(...esp.split(/[\s-]+/).map((w) => w.length));      // tamanho do título pela maior palavra
-      const classeTitulo = maior > 11 ? " longo mlongo" : maior > 7 ? " longo" : "";
-      const { sigla } = partesConcurso(p);
-      const preco = temPreco ? E.esc(p.preco) : "Consulte o valor";
-
-      // Seções de conteúdo, numeradas na ordem em que existem.
-      const secoes = [];
-      secoes.push(["Apresentação", `
-          <h2 class="pl-h2">Apresentação.</h2>
-          <div class="pl-texto">${paragrafos.map((t) => `<p>${E.esc(t)}</p>`).join("")}</div>`]);
-      if (p.sumario.length) secoes.push(["Conteúdo programático", `
-          <h2 class="pl-h2">Conteúdo programático.</h2>
-          <p class="pl-nota">${E.esc(p.sumarioTitulo || `${p.sumario.length} capítulos`)}${totalItens ? `, com ${totalItens} itens comentados no total` : ""}.${temSimulado ? " Cada capítulo termina com um simulado." : ""}</p>
-          ${p.sumario.some((c) => c.itens) ? `<div class="pl-barras" role="img" aria-label="${E.esc(p.sumario.map((c) => `${c.titulo}: ${c.itens || "sem contagem"} itens`).join("; "))}">${p.sumario.map((c, k) => `<i style="--n:${c.itens || 1};--k:${k}" title="${E.esc(`${c.titulo} — ${c.itens || "—"} itens`)}">${c.itens ? `<b>${c.itens}</b>` : ""}</i>`).join("")}</div>` : ""}
-          <ol class="pl-caps">${p.sumario.map((cap, i) => `
-            <li>
-              <span class="num">${String(i + 1).padStart(2, "0")}</span>
-              <span class="tit">${E.esc(cap.titulo)}</span>
-              ${cap.itens ? `<span class="itens"><strong>${cap.itens}</strong> itens comentados</span>` : ""}
-            </li>`).join("")}
-          </ol>`]);
-      if (p.conteudo.length) secoes.push(["Características e recursos", `
-          <h2 class="pl-h2">Características e recursos.</h2>
-          <ul class="pl-lista">${p.conteudo.map((c) => `<li>${E.esc(c)}</li>`).join("")}</ul>`]);
-      if (p.formato) secoes.push(["Formato digital e entrega", `
-          <h2 class="pl-h2">Formato digital e entrega.</h2>
-          <div class="pl-texto"><p>${E.esc(p.formato)}</p></div>`]);
-      const numero = (n) => String(n).padStart(2, "0");
-
-      return `
-        <div class="pl" data-area="${E.esc(p.area)}">
-          <canvas class="pl-campo" id="plCampo" aria-hidden="true"></canvas>
-          ${plTopo({ comprar: true })}
-
-          <div class="pl-conteudo">
-            <section class="pl-hero pl-moldura" data-estado="2" aria-label="Publicação e valor">
-              <nav class="pl-trilha mono" aria-label="Você está em">
-                <a href="#/catalogo">Catálogo</a><span aria-hidden="true">/</span>
-                <a href="${linkCatalogo({ area: p.area })}">${E.esc(E.areaNome(p.area))}</a><span aria-hidden="true">/</span>
-                <span aria-current="page">${E.esc(p.nome)}</span>
-              </nav>
-              <div class="pl-hero-grade">
-                <div>
-                  <p class="pl-kicker mono">${E.esc([sigla, p.banca].filter(Boolean).join(" · ") || E.areaNome(p.area))}</p>
-                  <h1 class="pl-titulo" id="plTitulo">${pre ? `<span class="pl-pre">${E.esc(pre)}</span> ` : ""}<span class="pl-esp${classeTitulo}">${E.esc(esp)}</span></h1>
-                  ${identificacao.length ? `<dl class="pl-id">${identificacao.map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${E.esc(v)}</dd></div>`).join("")}</dl>` : ""}
-                  ${p.concurso ? `<p class="pl-inclui" style="margin-top:18px;color:var(--muted)">${E.esc(p.concurso)}</p>` : ""}
-                  <p class="pl-preco compra-valor" id="precoDestaque">${preco}</p>
-                  ${temPreco && frase ? `<p class="pl-inclui">Investimento único pela publicação completa: ${E.esc(frase)}, em PDF.</p>` : ""}
-                  <div class="pl-acoes">
-                    <button type="button" class="pl-botao btn-lilas${p.preco ? " com-parcelas" : ""}" id="botaoAdquirir"><span class="btn-linha">Comprar agora <span aria-hidden="true">→</span></span>${E.parcelamento(p, "../")}</button>
-                  </div>
-                  ${p.preco ? E.selosConfianca("../", "linha") : ""}
-                </div>
-                <div class="pl-livro-col">
-                  <div class="pl-palco" id="plPalco"><span class="sombra" aria-hidden="true"></span><div class="pl-capa-plana">${E.capaHTML(p)}</div></div>
-                  ${botaoPrevia(p, "grande")}
-                </div>
+    /* ---------- Série do autor: textos e catálogo do autor no lugar das coleções ---------- */
+    const desenharSerie = () => {
+      const [primeiro, ...resto] = SERIE_AUTOR.split(/\s+/);
+      $("titulo-hero").innerHTML = `<span class="linha"><span><em>Série</em></span></span><span class="linha"><span><em>${E.esc(primeiro)}</em></span></span>${resto.length ? `<span class="linha linha-longa"><span>${E.esc(resto.join(" ").toUpperCase())}.</span></span>` : ""}`;
+      document.querySelector(".hero-sub").innerHTML = `Livros do professor <strong>${E.esc(SERIE_AUTOR)}</strong> para concursos públicos. Escolha o livro no carrossel e veja todo o catálogo do autor logo abaixo.`;
+      const acoes = document.querySelectorAll(".hero-acoes a")[0];
+      if (acoes) { acoes.setAttribute("href", "#catalogo-autor"); acoes.innerHTML = `Catálogo do autor <span class="seta" aria-hidden="true">→</span>`; }
+      document.querySelector("#concursos .indice-secao").innerHTML = "<b>02</b> Livros do autor";
+      $("titulo-concursos").textContent = "Escolha o seu livro.";
+      document.querySelector("#concursos .lead").textContent = `Livros de ${SERIE_AUTOR}.`;
+      const ag = document.querySelector(".agregador");
+      ag.id = "catalogo-autor";
+      [...ag.children].forEach((el) => { el.hidden = true; });
+      ag.insertAdjacentHTML("afterbegin", `
+        <p class="mono agregador-titulo">Catálogo do autor</p>
+        <h3 class="agregador-chamada">Livros de ${E.esc(SERIE_AUTOR)}.</h3>
+        <p class="agregador-dica">${plural(PUBS.length, "publicação", "publicações")} de ${E.esc(SERIE_AUTOR)}.</p>
+        <div class="serie-grade">${PUBS.map((p) => `
+          <article class="serie-cartao">
+            <a class="serie-capa" href="${linkProduto(p)}" aria-label="Abrir a página de ${E.esc(p.nome)}">${p.capa ? `<img src="${E.esc(p.capa)}" alt="Capa do livro ${E.esc(p.nome)}" loading="lazy" decoding="async" width="900" height="1200">` : ""}</a>
+            <div class="serie-corpo">
+              <p class="mono">${E.esc([p.tipo, p.banca].filter(Boolean).join(" · ") || SERIE_AUTOR)}</p>
+              <h4><a href="${linkProduto(p)}">${E.esc(p.nome)}</a></h4>
+              ${p.descricaoCurta ? `<p class="serie-desc">${E.esc(descricaoSemTitulo(p))}</p>` : ""}
+              <div class="serie-rodape">
+                <span class="obra-preco">${p.preco ? E.esc(p.preco) : "Consulte o valor"}</span>
+                <a class="btn btn-claro btn-lilas${p.preco ? " com-parcelas" : ""}" href="${linkProduto(p)}#/produto/${encodeURIComponent(p.slug)}?comprar=1"><span class="btn-linha">Comprar agora <span class="seta" aria-hidden="true">→</span></span>${E.parcelamento(p)}</a>
               </div>
-              ${metricas.length ? `
-              <ul class="pl-metricas" aria-label="Dimensão da publicação">
-                ${metricas.map(([v, r]) => `<li><strong>${v}</strong> <span>${r}</span></li>`).join("")}
-              </ul>` : ""}
-            </section>
-
-            <div class="pl-moldura" data-estado="3">
-              ${secoes.map(([nome, corpo], i) => `
-              <section class="pl-secao revela" aria-label="${E.esc(nome)}">
-                <p class="pl-indice mono"><b>${numero(i + 1)}</b> ${E.esc(nome)}</p>
-                ${corpo}
-              </section>`).join("")}
             </div>
-
-            <div class="pl-moldura" data-estado="4">
-              <section class="pl-secao revela" aria-labelledby="tituloAquisicao">
-                <p class="pl-indice mono"><b>${numero(secoes.length + 1)}</b> Comprar</p>
-                <div class="pl-compra-grade">
-                  <div aria-hidden="true"></div>
-                  <section class="consulta painel-compra" id="painelCompra" aria-labelledby="tituloAquisicao">
-                    <h2 id="tituloAquisicao">Adquirir a publicação</h2>
-                    <p class="painel-preco" id="precoPainel">${preco}</p>
-                    <p class="painel-condicao" id="condicaoPainel">${temPreco && frase ? `${E.esc(p.nome)}: ${E.esc(frase)}, em PDF.` : "Fale conosco para saber o valor e as condições."}</p>
-                    <div id="compraOnline" class="compra" hidden></div>
-                    <a class="botao-comprar" id="botaoWhatsapp" href="${E.esc(whatsapp)}" target="_blank" rel="noopener">Adquirir pelo WhatsApp</a>
-                    <p class="painel-nota" id="notaPainel">A mensagem já identifica esta publicação.</p>
-                    ${p.previa ? `<a class="painel-previa" href="${urlPrevia(p.slug)}">Ver prévia do conteúdo</a>` : ""}
-                  </section>
-                </div>
-              </section>
-            </div>
-
-            <div class="barra-compra pl-barra-oculta" id="barraCompra">
-              <span class="barra-preco">${preco}</span>
-              <button type="button" class="barra-botao${p.preco ? " com-parcelas" : ""}" id="barraBotao"><span class="btn-linha">Adquirir</span>${E.parcelamento(p, "../")}</button>
-            </div>
-
-            <div data-estado="3">
-            ${outras.length ? `
-            <section class="pl-outras pl-moldura revela" aria-labelledby="titulo-outras">
-              <p class="pl-indice mono"><b>${numero(secoes.length + 2)}</b> Catálogo</p>
-              <h2 class="pl-h2" id="titulo-outras">Outras publicações.</h2>
-              <div class="pl-outras-grade">${outras.map((x) => `
-                <a class="pl-cartao" href="${urlProduto(x.slug)}">
-                  ${x.capa ? `<img src="${E.esc(x.capa)}" alt="Capa da publicação ${E.esc(x.nome)}" loading="lazy" width="96" height="128">` : "<span></span>"}
-                  <div><strong>${E.esc(especialidade(x))}</strong><span>${E.esc([x.cargo, x.banca].filter(Boolean).join(" · "))}</span><em>${x.preco ? E.esc(x.preco) : "Consulte o valor"}</em></div>
-                </a>`).join("")}</div>
-              <p style="margin-top:28px"><a class="pl-botao" href="#/catalogo">Ver catálogo completo <span aria-hidden="true">→</span></a></p>
-            </section>` : ""}
-
-            ${plRodape()}
-            </div>
-          </div>
-        </div>`;
+          </article>`).join("")}</div>`);
     };
+    if (SERIE_AUTOR && PUBS.length) desenharSerie();
 
-    /* ---------- Tema da landing (catálogo, livro e prévia): entra ao abrir essas páginas e sai ao trocar de rota ---------- */
-    const metaViewport = document.getElementById("metaViewport");
-    const metaTema = document.getElementById("metaTema");
-    const viewportOriginal = metaViewport.getAttribute("content");
-    const temaOriginal = metaTema.getAttribute("content");
-    const temWebGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
-    let temaAtivo = null;
-
-    const sairDoTema = () => {
-      if (!temaAtivo) return;
-      const ativo = temaAtivo;
-      temaAtivo = null;
-      ativo.limpezas.forEach((f) => { try { f(); } catch (erro) { console.warn(erro); } });
-      document.body.classList.remove("tema-pl");
-      document.documentElement.classList.remove("pl-pequena");
-      metaViewport.setAttribute("content", viewportOriginal);
-      metaTema.setAttribute("content", temaOriginal);
-    };
-    const aoSairDoTema = (fn) => { if (temaAtivo) temaAtivo.limpezas.push(fn); };
-
-    /* opcoes.capa: capa que se forma em partículas (estado 4); opcoes.livro: dados do livro 3D do #plPalco; opcoes.comprarTopo: botão do topo */
-    const iniciarTema = (opcoes = {}) => {
-      sairDoTema();
-      const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const limpezas = [];
-      document.body.classList.add("tema-pl");
-      metaViewport.setAttribute("content", "width=1280");           // mesmo layout do desktop no celular, como na landing
-      metaTema.setAttribute("content", "#050505");
-      document.documentElement.classList.toggle("pl-pequena", Math.min(screen.width, screen.height) < 820);
-
-      const topo = document.getElementById("plTopo");
-      const aoRolar = () => topo && topo.classList.toggle("rolado", window.scrollY > 40);
-      window.addEventListener("scroll", aoRolar, { passive: true });
-      limpezas.push(() => window.removeEventListener("scroll", aoRolar));
-      aoRolar();
-      const botaoTopo = document.getElementById("plTopoComprar");
-      if (botaoTopo) botaoTopo.addEventListener("click", irParaAquisicao);
-
-      // entrada suave das seções
-      const reveladas = [...document.querySelectorAll(".pl .revela")];
-      if (reduzir || !("IntersectionObserver" in window)) reveladas.forEach((el) => el.classList.add("visivel"));
-      else {
-        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
-        reveladas.forEach((el) => io.observe(el));
-        limpezas.push(() => io.disconnect());
-      }
-
-      // Three.js: campo de partículas e (quando há) livro 3D; a capa plana fica como alternativa sem WebGL
-      let cancelado = false, campo = null, livros = null;
-      const palco = opcoes.livro ? document.getElementById("plPalco") : null;
-      limpezas.push(() => { cancelado = true; if (campo) campo.destruir(); if (livros && palco) livros.desmontar(palco); });
-      if (temWebGL && document.getElementById("plCampo")) {
-        const quando = window.requestIdleCallback || ((f) => setTimeout(f, 200));
-        quando(async () => {
-          try {
-            const [{ criarCampo }, modulo3d] = await Promise.all([import("../assets/campo-particulas.js"), palco ? import("../assets/livro-3d.js") : Promise.resolve(null)]);
-            if (cancelado) return;
-            campo = await criarCampo(document.getElementById("plCampo"), { reduzir, secoes: [...document.querySelectorAll(".pl [data-estado]")] });
-            if (cancelado) { campo.destruir(); campo = null; return; }
-            if (opcoes.capa) campo.definirCapa(opcoes.capa);
-            if (palco && modulo3d) {
-              livros = await modulo3d.criarLivros3D({ reduzir });
-              if (cancelado) return;
-              livros.definirEstado(palco, { ativa: true, dentro: true });
-              await livros.montar(palco, () => opcoes.livro, { semLink: true });
-              livros.acordar();
-            }
-          } catch (falha) {
-            console.warn("Cena 3D indisponível; mantendo a versão 2D.", falha);
-          }
-        }, { timeout: 1500 });
-      }
-      if (new URLSearchParams(location.search).has("teste")) {
-        window.__pagina = window.__produto = { campo: () => campo, livros: () => livros && livros.estado(), leitor: () => (typeof leitorAtivo !== "undefined" && leitorAtivo) || null };
-      }
-      temaAtivo = { limpezas };
-    };
-    const iniciarPaginaProduto = (p) => iniciarTema({ capa: p.capa, comprarTopo: true, livro: { capa: p.capa, href: "", rotulo: p.nome, titulo: especialidade(p), numero: numeroCargo(p) } });
-
-    /* Leva ao painel de compra e põe o cursor no e-mail (quando a compra online está disponível). */
-    const irParaAquisicao = () => {
-      const painel = document.getElementById("painelCompra");
-      if (!painel) return;
-      const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      painel.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" });
-      const campo = document.getElementById("emailCompra");
-      if (campo) setTimeout(() => campo.focus({ preventScroll: true }), suave ? 500 : 0);
-    };
-
-    /* Barra fixa de compra no celular: leva ao painel de compra e some quando ele já está na tela. */
-    const iniciarBarraCompra = () => {
-      const barra = document.getElementById("barraCompra");
-      const painel = document.getElementById("painelCompra");
-      const botao = document.getElementById("barraBotao");
-      if (!barra || !painel || !botao) return;
-      botao.addEventListener("click", irParaAquisicao);
-      const topo = document.getElementById("botaoAdquirir");
-      if (topo) topo.addEventListener("click", irParaAquisicao);
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(([e]) => barra.classList.toggle("oculta", e.isIntersecting), { threshold: 0.15 }).observe(painel);
-      }
-    };
-
-    /* Compra online: só aparece se o backend estiver configurado e o produto tiver preço e arquivo. */
-    const iniciarCompraOnline = async (p) => {
-      const alvo = document.getElementById("compraOnline");
-      if (!alvo) return;
-      // O formulário aparece em todo botão de compra de um livro com preço, desde que a compra online esteja configurada.
-      // Se o servidor ainda não listar o livro, o envio informa isso e nada é criado.
-      if (!E.CONFIG.checkoutApi || !p.preco || !document.body.contains(alvo)) return;
-      const item = (await E.catalogoCompra()).get(p.slug);
-      alvo.innerHTML = `
-        <form id="formCompra" novalidate>
-          <label for="emailCompra">Seu e-mail</label>
-          <input class="campo" id="emailCompra" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com">
-          <label for="emailConfirmacao">Confirme o e-mail</label>
-          <input class="campo" id="emailConfirmacao" type="email" name="emailConfirmacao" autocomplete="off" inputmode="email" required placeholder="repita o e-mail">
-          <button class="botao-comprar${p.preco ? " com-parcelas" : ""}" type="submit"><span class="btn-linha">Comprar agora</span>${E.parcelamento(p, "../")}</button>
-          <p class="compra-nota">Pagamento seguro pelo Mercado Pago. Ao concluir, você volta para a página do pedido, onde o download é liberado.</p>
-          <p class="compra-erro" id="erroCompra" role="alert" hidden></p>
-        </form>
-        ${E.selosConfianca("../", "painel")}`;
-      // Venda online disponível: o preço exibido passa a ser o do servidor e o WhatsApp vira opção secundária.
-      const precoOficial = item ? item.price : p.preco;
-      for (const id of ["precoPainel", "precoDestaque"]) {
-        const preco = document.getElementById(id);
-        if (preco) preco.textContent = precoOficial;
-      }
-      const condicao = document.getElementById("condicaoPainel");
-      if (condicao) condicao.textContent = "Pague com Pix ou cartão pelo Mercado Pago. O download é liberado assim que o pagamento é confirmado.";
-      const whatsapp = document.getElementById("botaoWhatsapp");
-      if (whatsapp) { whatsapp.className = "painel-duvida"; whatsapp.textContent = "Tirar dúvidas pelo WhatsApp"; }
-      const nota = document.getElementById("notaPainel");
-      if (nota) nota.hidden = true;
-      const barra = document.querySelector("#barraCompra .barra-preco");
-      if (barra) barra.textContent = precoOficial;
-      alvo.hidden = false;
-      const form = alvo.querySelector("#formCompra");
-      const erro = alvo.querySelector("#erroCompra");
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = form.email.value.trim();
-        const botao = form.querySelector("button");
-        erro.hidden = true;
-        if (!form.email.checkValidity() || !email) {
-          erro.textContent = "Informe um e-mail válido para receber os arquivos.";
-          erro.hidden = false;
-          form.email.focus();
-          return;
-        }
-        if (form.emailConfirmacao.value.trim().toLowerCase() !== email.toLowerCase()) {
-          erro.textContent = "Os e-mails não conferem. Confira para que os arquivos cheguem ao endereço certo.";
-          erro.hidden = false;
-          form.emailConfirmacao.focus();
-          return;
-        }
-        const rotuloBotao = botao.innerHTML; // guarda o selo de parcelamento para restaurar
-        botao.disabled = true;
-        botao.textContent = "Abrindo o pagamento…";
-        try {
-          window.location.assign(await E.iniciarCompra(p.slug, email));
-        } catch (falha) {
-          const mensagens = {
-            email_invalido: "Informe um e-mail válido para receber os arquivos.",
-            muitas_tentativas: "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.",
-            checkout_indisponivel: "O pagamento online está indisponível no momento. Consulte pelo WhatsApp.",
-            produto_indisponivel: "Esta publicação ainda não está disponível para pagamento online. Consulte pelo WhatsApp."
-          };
-          erro.textContent = mensagens[falha.codigo]
-            || "Não foi possível iniciar o pagamento agora. Tente novamente ou consulte pelo WhatsApp.";
-          erro.hidden = false;
-          botao.disabled = false;
-          botao.innerHTML = rotuloBotao;
-        }
-      });
-    };
-
-    const paginaPrevia = (slug) => {
-      const produto = acharPublicacao(slug);
-      if (!produto) return paginaNaoEncontrada("Publicação não encontrada", "A publicação solicitada não está cadastrada ou o endereço foi alterado.");
-      const esp = especialidade(produto);
-      const { sigla } = partesConcurso(produto);
-      const compra = urlCompra(produto);
-      const preco = produto.preco ? E.esc(produto.preco) : "Consulte o valor";
-      const whatsapp = E.esc(E.linkWhatsapp(E.mensagemPublicacao(produto)));
-      const nCap = produto.capitulos || produto.volumes;
-      const inclui = [produto.paginas ? `${produto.paginas} páginas` : "", nCap ? `${nCap} capítulos` : "", produto.questoes ? `${produto.questoes} questões` : "", produto.figuras ? `${produto.figuras} figuras` : ""].filter(Boolean);
-      const trilha = `
-        <nav class="pl-trilha mono" aria-label="Você está em">
-          <a href="#/catalogo">Catálogo</a><span aria-hidden="true">/</span>
-          <a href="${urlProduto(produto.slug)}">${E.esc(produto.nome)}</a><span aria-hidden="true">/</span>
-          <span aria-current="page">Prévia</span>
-        </nav>`;
-      if (!produto.previa) {
-        return `
-          <div class="pl" data-area="${E.esc(produto.area)}">
-            <canvas class="pl-campo" id="plCampo" aria-hidden="true"></canvas>
-            ${plTopo({ comprar: compra })}
-            <div class="pl-conteudo">
-              <section class="pl-prev-topo pl-moldura" data-estado="3">
-                ${trilha}
-                <h1 class="pl-prev-titulo">Prévia <em>indisponível.</em></h1>
-                <p class="pl-prev-livro">Esta publicação ainda não possui prévia autorizada.</p>
-                <p style="margin-top:26px"><a class="pl-botao btn-lilas" href="${urlProduto(produto.slug)}">Ver a publicação</a></p>
-              </section>
-              ${plRodape()}
-            </div>
-          </div>`;
-      }
-      const iconeTela = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5"/></svg>';
-      return `
-        <div class="pl pl-previa-pg" data-area="${E.esc(produto.area)}">
-          <canvas class="pl-campo" id="plCampo" aria-hidden="true"></canvas>
-          ${plTopo({ comprar: compra })}
-          <div class="pl-conteudo">
-            <section class="pl-prev-topo pl-moldura" data-estado="3">
-              ${trilha}
-              <div class="pl-prev-cab">
-                <div>
-                  <p class="pl-kicker mono">Prévia autorizada${sigla ? ` · ${E.esc(sigla)}` : ""}${produto.banca ? ` · ${E.esc(produto.banca)}` : ""}</p>
-                  <h1 class="pl-prev-titulo">Folheie <em>o livro.</em></h1>
-                  <p class="pl-prev-livro"><strong>${E.esc(esp)}</strong>${E.esc(produto.cargo || produto.nome)}</p>
-                </div>
-                <aside class="pl-prev-cta" aria-label="Adquirir o livro completo">
-                  <p class="mono" style="color:var(--aqua)">Livro completo · PDF</p>
-                  <p class="preco">${preco}</p>
-                  ${inclui.length ? `<p>${E.esc(inclui.join(" · "))}</p>` : ""}
-                  <div class="acoes">
-                    <a class="btn-lilas${produto.preco ? " com-parcelas" : ""}" href="${E.esc(compra)}"><span class="btn-linha">${produto.preco ? "Comprar" : "Adquirir"}</span>${E.parcelamento(produto, "../")}</a>
-                    <a class="pl-botao" href="${whatsapp}" target="_blank" rel="noopener">WhatsApp</a>
-                  </div>
-                  ${produto.preco ? E.selosConfianca("../", "linha") : ""}
-                </aside>
-              </div>
-            </section>
-
-            <section class="pl-prev-leitor pl-moldura" data-estado="2" aria-label="Leitor da prévia">
-              <div class="leitor" id="leitor" role="region" aria-roledescription="leitor" aria-label="Prévia de ${E.esc(produto.nome)}">
-                <div class="leitor-palco">
-                  <button class="leitor-seta leitor-ant" type="button" aria-label="Página anterior">‹</button>
-                  <div class="leitor-livro" data-modo="livro" data-lado="dir">
-                    <div class="pg pg-esq vazia"><canvas></canvas></div>
-                    <div class="pg pg-dir vazia"><canvas></canvas></div>
-                  </div>
-                  <button class="leitor-seta leitor-prox" type="button" aria-label="Próxima página">›</button>
-                  <div class="leitor-estado" id="leitorEstado" role="status"><p>Abrindo a prévia…</p></div>
-                </div>
-                <div class="leitor-barra">
-                  <p class="leitor-contador mono" aria-live="polite">—</p>
-                  <input class="leitor-slider" type="range" min="1" max="1" value="1" aria-label="Posição na prévia">
-                  <div class="leitor-ferramentas">
-                    <button class="leitor-menos" type="button" aria-label="Diminuir o zoom">−</button>
-                    <span class="leitor-zoom" aria-live="polite">100%</span>
-                    <button class="leitor-mais" type="button" aria-label="Aumentar o zoom">+</button>
-                    <button class="leitor-tela" type="button" aria-label="Tela cheia">${iconeTela}</button>
-                    <a href="${E.esc(produto.previa)}" target="_blank" rel="noopener" aria-label="Abrir o PDF da prévia em nova aba">PDF ↗</a>
-                  </div>
-                </div>
-                <div class="leitor-miniaturas" aria-label="Páginas da prévia"></div>
-              </div>
-
-              <div class="pl-prev-fecho" id="prevFecho">
-                <div>
-                  <p class="pl-kicker mono">Gostou do que viu?</p>
-                  <h2>Leia o livro <em style="display:block;font-style:normal;-webkit-text-stroke:1.5px var(--papel);color:transparent">completo.</em></h2>
-                  <p>Esta é só uma parte. A publicação inteira vem em PDF${inclui.length ? `, com ${E.esc(inclui.join(", "))}` : ""}.</p>
-                </div>
-                <div class="lado">
-                  <p class="preco">${preco}</p>
-                  <div class="acoes">
-                    <a class="btn-lilas${produto.preco ? " com-parcelas" : ""}" href="${E.esc(compra)}"><span class="btn-linha">${produto.preco ? "Comprar o livro completo" : "Adquirir"}</span>${E.parcelamento(produto, "../")}</a>
-                    <a class="pl-botao" href="${urlProduto(produto.slug)}">Ver detalhes</a>
-                  </div>
-                </div>
-              </div>
-            </section>
-            ${plRodape()}
-          </div>
-        </div>`;
-    };
-
-    /* =========================================================
-       LEITOR DE PRÉVIA (PDF.js + assets/previa-leitor.js)
-       A biblioteca é carregada somente quando uma prévia é aberta.
-       ========================================================= */
-    const PDFJS_VERSAO = "3.11.174";
-    const PDFJS_BASE = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSAO}`;
-    let pdfjsPromessa = null;
-    let leitorAtivo = null;
-
-    const carregarPdfJs = () => {
-      if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
-      if (pdfjsPromessa) return pdfjsPromessa;
-      pdfjsPromessa = new Promise((resolver, rejeitar) => {
-        const script = document.createElement("script");
-        script.src = `${PDFJS_BASE}/pdf.min.js`;
-        script.async = true;
-        script.onload = () => {
-          if (!window.pdfjsLib) { rejeitar(new Error("pdf.js não expôs pdfjsLib")); return; }
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc = `${PDFJS_BASE}/pdf.worker.min.js`;
-          resolver(window.pdfjsLib);
-        };
-        script.onerror = () => { pdfjsPromessa = null; script.remove(); rejeitar(new Error("Falha ao carregar pdf.js")); };
-        document.head.appendChild(script);
-      });
-      return pdfjsPromessa;
-    };
-
-    const iniciarLeitor = async (produto) => {
-      const raiz = document.getElementById("leitor");
-      if (!raiz) return;
-      let cancelado = false;
-      aoSairDoTema(() => { cancelado = true; if (leitorAtivo) leitorAtivo.destruir(); leitorAtivo = null; });
-      const estado = document.getElementById("leitorEstado");
-      const falhou = (mensagem) => {
-        if (estado) estado.innerHTML = `<div><p>${E.esc(mensagem)}</p><a class="btn-lilas" href="${E.esc(produto.previa)}" target="_blank" rel="noopener">Abrir o PDF da prévia</a></div>`;
-      };
-      try {
-        const [pdfjs, { criarLeitor }] = await Promise.all([carregarPdfJs(), import("../assets/previa-leitor.js")]);
-        if (cancelado) return;
-        const fecho = document.getElementById("prevFecho");
-        const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const leitor = await criarLeitor(raiz, {
-          pdfjs, reduzir, url: new URL(produto.previa, document.baseURI).href,
-          aoMudar: (e) => { if (fecho) fecho.classList.toggle("destaque", e.fim); }
-        });
-        if (cancelado) { leitor.destruir(); return; }
-        leitorAtivo = leitor;
-      } catch (erro) {
-        console.warn("Leitor de prévia indisponível:", erro);
-        if (!cancelado) falhou("Não foi possível abrir o leitor da prévia agora.");
-      }
-    };
-
-    /* =========================================================
-       ROTEADOR E EVENTOS
-       ========================================================= */
-    const marcarNavegacao = (caminho) => {
-      document.querySelectorAll('#navegacao a[data-rota="catalogo"]').forEach((a) => {
-        if (caminho === "/catalogo" || caminho === "/") a.setAttribute("aria-current", "page");
-        else a.removeAttribute("aria-current");
-      });
-    };
-
-    const renderizarRota = () => {
-      if (!pronto) return;
-      document.documentElement.classList.remove("carregando"); // a página nova é montada nesta mesma tarefa, sem piscar
-      const { caminho, parametros } = obterRota();
-
-      // Âncora simples (#concursos, #sobre, #contato, #concurso-…): rola até a seção. Se ela não estiver
-      // na tela (ex.: #concursos a partir de uma publicação), abre o catálogo antes.
-      if (!caminho.startsWith("/")) {
-        if (!document.getElementById(caminho) || !app.innerHTML.trim()) {
-          sairDoTema();
-          app.innerHTML = paginaCatalogo(new URLSearchParams());
-          document.title = TITULO_PADRAO;
-          marcarNavegacao("/catalogo");
-          iniciarTema({});
-        }
-        const alvo = document.getElementById(caminho);
-        if (alvo) alvo.scrollIntoView({ block: "start" }); else window.scrollTo({ top: 0 });
+    /* ---------- 02: objetos de concurso ---------- */
+    const palco = $("palcoConcursos");
+    const desenharConcursos = () => {
+      if (!PUBS.length) {
+        palco.innerHTML = `<p class="aviso-concurso">${erroCatalogo ? "Não foi possível carregar o catálogo agora." : "Novos livros em breve."} <a href="${E.esc(E.linkWhatsapp())}" target="_blank" rel="noopener">Fale pelo WhatsApp</a>.</p>`;
         return;
       }
+      const cartao = (g, i) => `
+        <button type="button" class="objeto colecao colecao-${g.estilo}" data-tipo="${g.tipo}" data-chave="${E.esc(g.chave)}"
+          aria-pressed="${filtro === g}" style="--atraso:${-i * 1.7}s">
+          <span class="colecao-topo"><span class="mono">${E.esc(g.marca)}</span><span class="colecao-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span></span>
+          <strong>${E.esc(g.rotulo)}</strong>
+          <span class="colecao-texto">${E.esc(g.texto)}</span>
+          <span class="objeto-rodape"><span>${g.tipo === "concurso" ? "Filtrar por concurso" : "Filtrar por tipo de material"}</span><b>${plural(g.itens.length, "livro", "livros")}</b></span>
+        </button>`;
+      const breve = (g, i) => `
+        <div class="objeto colecao colecao-${g.estilo}" role="note" aria-label="${E.esc(g.rotulo)}: em breve">
+          <span class="colecao-topo"><span class="mono">${E.esc(g.marca)}</span><span class="colecao-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span></span>
+          <strong>${E.esc(g.rotulo)}</strong>
+          <span class="colecao-texto">${E.esc(g.texto)}</span>
+          <span class="objeto-rodape"><span>Novidade no catálogo</span><span class="colecao-breve">Em breve</span></span>
+        </div>`;
+      palco.innerHTML = colecoes.map(cartao).join("") + breve(mapasMentais, colecoes.length);
+    };
+    palco.addEventListener("click", (e) => {
+      const b = e.target.closest(".objeto");
+      if (!b) return;
+      const g = colecoes.find((x) => x.chave === b.dataset.chave);
+      if (!g) return;
+      filtro = g;
+      palco.querySelectorAll(".objeto").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      desenharObras();
+      rolarPara("livros");
+    });
+    // "Ver todos os livros": volta à coleção completa, para nenhum livro ficar fora de alcance.
+    $("verTodos").addEventListener("click", () => {
+      filtro = todos;
+      palco.querySelectorAll(".objeto").forEach((o) => o.setAttribute("aria-pressed", "false"));
+      desenharObras();
+      rolarPara("livros");
+    });
+    if (ponteiroFino && !reduzir) {
+      palco.addEventListener("pointermove", (e) => {
+        const o = e.target.closest(".objeto");
+        if (!o) return;
+        const r = o.getBoundingClientRect();
+        o.style.rotate = `${((e.clientY - r.top) / r.height - 0.5) * -8}deg ${((e.clientX - r.left) / r.width - 0.5) * 10}deg 0`;
+      });
+      palco.addEventListener("pointerout", (e) => { const o = e.target.closest(".objeto"); if (o) o.style.rotate = ""; });
+    }
 
-      // Livro e prévia têm endereço próprio (produtos/<slug>/ e produtos/<slug>/previa/), que é o que aparece ao
-      // compartilhar o link. Links antigos (catalogo/#/produto/…, slug anterior) vão para esse endereço, sem criar
-      // entrada no histórico.
-      const rotaLivro = caminho.match(/^\/(produto|previa)\/(.+)$/);
-      if (rotaLivro) {
-        const atual = acharPublicacao(decodificar(rotaLivro[2]));
-        if (atual) {
-          const tipo = rotaLivro[1] === "previa" && atual.previa ? "previa" : "produto";
-          const destino = new URL(`../produtos/${encodeURIComponent(atual.slug)}/${tipo === "previa" ? "previa/" : ""}`, document.baseURI);
-          if (location.pathname !== destino.pathname || atual.slug !== decodificar(rotaLivro[2])) {
-            const consulta = location.hash.includes("?") ? location.hash.slice(location.hash.indexOf("?")) : "";
-            location.replace(`${destino.href}${location.search}#/${tipo}/${encodeURIComponent(atual.slug)}${consulta}`);
-            return;
-          }
-        }
-      }
-
-      sairDoTema();
-      let html;
-      let titulo = "";
-      let produtoAtual = null;
-
-      if (caminho === "/" || caminho === "/catalogo") {
-        html = paginaCatalogo(parametros);
-      } else if (caminho.startsWith("/produto/")) {
-        const slug = decodificar(caminho.slice("/produto/".length));
-        produtoAtual = PUBLICACOES.find((p) => p.slug === slug) || null;
-        html = paginaProduto(slug);
-        titulo = produtoAtual ? produtoAtual.nome : "Publicação não encontrada";
-      } else if (caminho.startsWith("/previa/")) {
-        const slug = decodificar(caminho.slice("/previa/".length));
-        produtoAtual = PUBLICACOES.find((p) => p.slug === slug) || null;
-        html = paginaPrevia(slug);
-        titulo = produtoAtual ? `Prévia — ${produtoAtual.nome}` : "Publicação não encontrada";
-      } else if (caminho.startsWith("/serie/") && acharSerie(decodificar(caminho.slice("/serie/".length)))) {
-        const serie = acharSerie(decodificar(caminho.slice("/serie/".length)));
-        html = paginaSerie(serie);
-        titulo = `Série ${serie.autor}`;
-      } else {
-        html = paginaNaoEncontrada("Página não encontrada", "O endereço solicitado não existe ou foi alterado.");
-        titulo = "Página não encontrada";
-      }
-
-      app.innerHTML = html;
-      document.title = titulo ? `${titulo} — Catálogo de publicações` : TITULO_PADRAO;
-      marcarNavegacao(caminho);
-      window.scrollTo({ top: 0 });
-
-      if (caminho === "/" || caminho === "/catalogo") iniciarTema({});
-      if (caminho.startsWith("/serie/") && titulo.startsWith("Série ")) { iniciarTema({}); iniciarCarrosselSerie(); }
-      if (caminho.startsWith("/produto/") && produtoAtual) {
-        iniciarPaginaProduto(produtoAtual);
-        const compra = iniciarCompraOnline(produtoAtual);
-        iniciarBarraCompra();
-        // Vindo de um botão "Comprar" (…?comprar=1): abre direto no painel de compra.
-        if (parametros.has("comprar")) {
-          irParaAquisicao();
-          compra.then(() => { if (produtoAtual && document.getElementById("emailCompra")) irParaAquisicao(); });
-        }
-      }
-
-      if (caminho.startsWith("/previa/") && produtoAtual) {
-        iniciarTema({ capa: produtoAtual.capa });
-        if (produtoAtual.previa) iniciarLeitor(produtoAtual);
-      }
+    /* ---------- 03: livros ---------- */
+    const metricas = (p) => [[p.paginas, "páginas"], [p.capitulos || p.volumes, "capítulos"], [p.questoes, "questões"], [p.figuras, "figuras"]].filter(([v]) => v);
+    const obraHTML = (p, i = 0, total = 1, inicio = 0) => {
+      const { sigla, orgao } = partesConcurso(p);
+      const capa = E.esc(p.capa);
+      return `
+      <article class="obra" data-slug="${E.esc(p.slug)}" aria-labelledby="obra-${E.esc(p.slug)}" aria-roledescription="slide" data-posicao="${i + 1} de ${total}"${i !== inicio ? " inert" : ""}>
+        <div class="obra-col">
+        <div class="obra-palco">
+          <span class="sombra" aria-hidden="true"></span>
+          <div class="livro">
+            <div class="frente">${p.capa ? `<img src="${capa}" alt="Capa do livro ${E.esc(p.nome)}" loading="${i === inicio ? "eager" : "lazy"}" decoding="async" draggable="false" width="900" height="1200">` : ""}</div>
+            <a class="livro-link" href="${linkProduto(p)}" draggable="false" aria-label="Abrir a página da publicação ${E.esc(p.nome)}"><span class="quadro" aria-hidden="true"><span class="quadro-texto">Ver publicação</span><span class="quadro-seta">↗</span></span></a>
+            <div class="lombada" style="background-image:url('${capa}')" aria-hidden="true"></div>
+            <div class="paginas" aria-hidden="true"></div>
+            <div class="topo-livro" aria-hidden="true"></div>
+            <div class="verso" aria-hidden="true"></div>
+          </div>
+        </div>
+        ${p.previa ? `<a class="btn-previa grande" href="produtos/${encodeURIComponent(p.slug)}/previa/" aria-label="Ver prévia do livro ${E.esc(p.nome)}"><span class="play" aria-hidden="true"><svg viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6z"/></svg></span><span><strong>Ver prévia</strong><small>Folheie o livro</small></span></a>` : ""}
+        </div>
+        <div class="obra-texto">
+          <p class="mono">${E.esc([sigla, p.banca].filter(Boolean).join(" · "))}</p>
+          <h3 class="obra-titulo${Math.max(...especialidade(p).split(/\s+/).map((w) => w.length)) > 7 ? " longo" : ""}" id="obra-${E.esc(p.slug)}">${E.esc(especialidade(p))}</h3>
+          ${p.cargo ? `<p class="obra-cargo">${E.esc(p.cargo)}</p>` : ""}
+          ${orgao ? `<p class="obra-certame">${E.esc(orgao)}</p>` : ""}
+          ${p.descricaoCurta ? `<p class="obra-desc">${E.esc(descricaoSemTitulo(p))}</p>` : ""}
+          <dl class="obra-dados">${metricas(p).map(([v, r]) => `<div><dt>${r}</dt><dd>${E.esc(String(v))}</dd></div>`).join("")}</dl>
+          <div class="obra-compra">
+            <p class="obra-preco">${p.preco ? E.esc(p.preco) : "Consulte o valor"}<small>${E.esc(E.formatoCurto(p))}</small></p>
+            <a class="btn btn-claro btn-lilas${p.preco ? " com-parcelas" : ""}" href="#comprar" data-comprar="${E.esc(p.slug)}"><span class="btn-linha">Comprar agora <span class="seta" aria-hidden="true">→</span></span>${E.parcelamento(p)}</a>
+            <a class="obra-link" href="${linkProduto(p)}">Ver sumário e detalhes</a>
+          </div>
+        </div>
+      </article>`;
+    };
+    const desenharObras = (inicio = 0) => {
+      const lista = filtro ? filtro.itens : [];
+      $("filtroAtual").innerHTML = filtro ? `${filtro.tipo === "area" ? "Área " : filtro.tipo === "colecao" ? "Coleção " : filtro.tipo === "todos" ? "" : "Concurso "}<b>${E.esc(filtro.rotulo)}</b> · ${plural(lista.length, "livro", "livros")}` : "";
+      trilho.innerHTML = lista.map((p, i) => obraHTML(p, i, lista.length, inicio)).join("");
+      trilho.scrollTo({ left: inicio * larguraSlide(), behavior: "instant" });
+      $("carrosselPontos").innerHTML = lista.map((p, i) => `<button type="button" data-i="${i}" aria-label="Ver ${E.esc(especialidade(p))} (${i + 1} de ${lista.length})"></button>`).join("");
+      $("carrosselBarra").hidden = lista.length < 2;
+      indiceCarrossel = inicio;
+      progressoGiro = 0;
+      // Um quadro depois: a entrada do livro anima mesmo quando a coleção é trocada.
+      requestAnimationFrame(() => requestAnimationFrame(atualizarCarrossel));
+      if (carrossel.classList.contains("dentro")) carregarCapas();
+      sincronizarGiro();
+      ativarInclinacao();
     };
 
-    app.addEventListener("submit", (e) => {
-      if (e.target.id !== "formBusca") return;
+    /* Livros em Three.js: só o slide ativo e os vizinhos têm contexto WebGL; os demais são descartados. */
+    let livros3d = null;
+    const sincronizar3D = () => {
+      if (!livros3d) return;
+      livros3d.limparOrfas();
+      const dentro = carrossel.classList.contains("dentro");
+      [...trilho.children].forEach((slide, k) => {
+        const palco = slide.querySelector(".obra-palco");
+        if (!palco) return;
+        if (Math.abs(k - indiceCarrossel) > 1) { livros3d.desmontar(palco); return; }
+        livros3d.definirEstado(palco, { ativa: k === indiceCarrossel, dentro });
+        livros3d.montar(palco, () => {
+          const p = PUBS.find((x) => x.slug === slide.dataset.slug);
+          return { capa: p.capa, href: linkProduto(p), rotulo: `Abrir a página da publicação ${p.nome}`, titulo: especialidade(p), numero: numeroCargo(p) };
+        }).then(() => livros3d.acordar());
+      });
+    };
+
+    /* Carrossel: posição, botões, indicadores, teclado e arraste com o mouse. O toque usa a rolagem nativa. */
+    const trilho = $("obras"), carrossel = $("carrossel");
+    let indiceCarrossel = 0;
+    const larguraSlide = () => trilho.clientWidth || 1;
+    const irPara = (i, suave = true) => {
+      const n = trilho.children.length;
+      if (!n) return;
+      trilho.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * larguraSlide(), behavior: suave && !reduzir ? "smooth" : "instant" });
+    };
+    function atualizarCarrossel() {
+      const n = trilho.children.length;
+      const i = n ? Math.max(0, Math.min(n - 1, Math.round(trilho.scrollLeft / larguraSlide()))) : 0;
+      if (i !== indiceCarrossel) progressoGiro = 0;
+      indiceCarrossel = i;
+      [...trilho.children].forEach((slide, k) => {
+        slide.classList.toggle("ativa", k === i);
+        slide.toggleAttribute("inert", k !== i); // só o livro em foco recebe foco e leitura
+      });
+      $("carrosselContador").innerHTML = n ? `<b>${String(i + 1).padStart(2, "0")}</b> / ${String(n).padStart(2, "0")}` : "";
+      $("carrosselPontos").querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
+      $("carrosselAnterior").hidden = $("carrosselProximo").hidden = n < 2;
+      // Sem a lista de títulos na seção Comprar: o painel de compra acompanha o livro em destaque no carrossel.
+      const slugAtivo = trilho.children[i]?.dataset.slug;
+      if (slugAtivo && typeof produto !== "undefined" && produto && produto.slug !== slugAtivo) escolherProduto(slugAtivo, false);
+      sincronizar3D();
+    }
+    let quadroCarrossel = 0;
+    trilho.addEventListener("scroll", () => { cancelAnimationFrame(quadroCarrossel); quadroCarrossel = requestAnimationFrame(atualizarCarrossel); }, { passive: true });
+    const passo = (d) => { const n = trilho.children.length; if (n) irPara((indiceCarrossel + d + n) % n); }; // dá a volta
+    $("carrosselAnterior").addEventListener("click", () => passo(-1));
+    $("carrosselProximo").addEventListener("click", () => passo(1));
+    $("carrosselPontos").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) irPara(Number(b.dataset.i)); });
+    carrossel.addEventListener("keydown", (e) => {
+      if (e.target.closest("input,textarea,select") || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); passo(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); passo(-1); }
+    });
+    let arrasto = null;
+    trilho.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0 || (e.target.closest("a,button") && !e.target.closest(".livro-link"))) return;
+      arrasto = { x: e.clientX, inicio: indiceCarrossel, base: trilho.scrollLeft, moveu: false };
+    });
+    addEventListener("pointermove", (e) => {
+      if (!arrasto) return;
+      const dx = e.clientX - arrasto.x;
+      if (!arrasto.moveu && Math.abs(dx) > 6) { arrasto.moveu = true; trilho.classList.add("arrastando"); }
+      if (arrasto.moveu) trilho.scrollLeft = arrasto.base - dx;
+    });
+    let arrastoRecente = false;
+    trilho.addEventListener("click", (e) => { if (arrastoRecente) { e.preventDefault(); e.stopPropagation(); } }, true); // soltar depois de arrastar não abre a página
+    const fimArrasto = () => {
+      if (!arrasto) return;
+      const { moveu, inicio } = arrasto;
+      arrasto = null;
+      if (!moveu) return;
+      arrastoRecente = true; setTimeout(() => { arrastoRecente = false; }, 80);
+      const pos = trilho.scrollLeft / larguraSlide();
+      const destino = Math.abs(pos - inicio) > 0.18 ? (pos > inicio ? Math.ceil(pos) : Math.floor(pos)) : inicio;
+      trilho.classList.remove("arrastando");
+      irPara(destino);
+    };
+    addEventListener("pointerup", fimArrasto);
+    addEventListener("pointercancel", fimArrasto);
+    // A entrada 3D do livro só dispara quando o carrossel aparece; as demais capas são carregadas nesse momento.
+    const carregarCapas = () => trilho.querySelectorAll("img[loading=lazy]").forEach((img) => { img.loading = "eager"; });
+    const mostrarCarrossel = () => { carrossel.classList.add("dentro"); carregarCapas(); sincronizar3D(); };
+    if (reduzir || !("IntersectionObserver" in window)) mostrarCarrossel();
+    else {
+      const io = new IntersectionObserver((entradas) => { if (entradas.some((x) => x.isIntersecting)) { mostrarCarrossel(); io.disconnect(); } }, { threshold: 0.25 });
+      io.observe(carrossel);
+    }
+    /* Rotação automática: um livro a cada TEMPO_GIRO. Pausa com o mouse em cima, foco do teclado, toque,
+       aba oculta, carrossel fora da tela e pelo botão. Com movimento reduzido não gira sozinho. */
+    const PARAMS = new URLSearchParams(location.search);
+    const TEMPO_GIRO = (TESTE && Number(PARAMS.get("tempo"))) || 7000;
+    const GIRO_ATIVO = !reduzir && (!TESTE || PARAMS.has("giro"));
+    let progressoGiro = 0, giroPausadoPorMim = false, carrosselVisivel = false;
+    const pausasTemporarias = new Set();
+    const sincronizarGiro = () => {
+      carrossel.classList.toggle("sem-giro", !GIRO_ATIVO || giroPausadoPorMim || trilho.children.length < 2);
+      carrossel.classList.toggle("sem-botao", !GIRO_ATIVO || trilho.children.length < 2); // o botão fica visível mesmo pausado, para retomar
+      const b = $("carrosselGiro");
+      b.textContent = giroPausadoPorMim ? "▶" : "❚❚";
+      b.setAttribute("aria-label", giroPausadoPorMim ? "Retomar a rotação automática" : "Pausar a rotação automática");
+    };
+    $("carrosselGiro").addEventListener("click", () => { giroPausadoPorMim = !giroPausadoPorMim; progressoGiro = 0; sincronizarGiro(); });
+    const pausar = (motivo, ligado) => { ligado ? pausasTemporarias.add(motivo) : pausasTemporarias.delete(motivo); };
+    carrossel.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") pausar("mouse", true); });
+    carrossel.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") pausar("mouse", false); });
+    carrossel.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) pausar("foco", true); });
+    carrossel.addEventListener("focusout", () => pausar("foco", false));
+    let retomarToque = 0;
+    carrossel.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") { clearTimeout(retomarToque); pausar("toque", true); } });
+    const soltarToque = (e) => { if (e.pointerType !== "mouse") { clearTimeout(retomarToque); retomarToque = setTimeout(() => pausar("toque", false), 3000); } };
+    addEventListener("pointerup", soltarToque); addEventListener("pointercancel", soltarToque);
+    if ("IntersectionObserver" in window) new IntersectionObserver((e) => { carrosselVisivel = e.some((x) => x.isIntersecting); }, { threshold: 0.4 }).observe(carrossel);
+    else carrosselVisivel = true;
+    setInterval(() => {
+      const n = trilho.children.length;
+      if (!GIRO_ATIVO || giroPausadoPorMim || pausasTemporarias.size || arrasto || !carrosselVisivel || document.hidden || n < 2) return;
+      progressoGiro += 100 / TEMPO_GIRO;
+      if (progressoGiro >= 1) { progressoGiro = 0; irPara(indiceCarrossel >= n - 1 ? 0 : indiceCarrossel + 1); }
+      carrossel.style.setProperty("--p", Math.min(1, progressoGiro).toFixed(3));
+    }, 100);
+    // O preenchimento do indicador acompanha o tempo do livro atual.
+    new MutationObserver(() => carrossel.style.setProperty("--p", "0")).observe($("carrosselPontos"), { attributes: true, subtree: true, attributeFilter: ["aria-current"] });
+    const ativarInclinacao = () => {
+      if (!ponteiroFino || reduzir) return;
+      document.querySelectorAll(".obra-palco").forEach((palcoLivro) => {
+        const livro = palcoLivro.querySelector(".livro");
+        palcoLivro.addEventListener("pointermove", (e) => {
+          const r = palcoLivro.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+          livro.style.setProperty("--ry", `${-14 + x * 22}deg`);
+          livro.style.setProperty("--rx", `${4 - y * 10}deg`);
+          livro.style.transition = "transform .5s var(--ease), opacity 1s";
+        });
+        palcoLivro.addEventListener("pointerleave", () => { livro.style.removeProperty("--ry"); livro.style.removeProperty("--rx"); livro.style.transition = ""; });
+      });
+    };
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-comprar]");
+      if (a) { e.preventDefault(); escolherProduto(a.dataset.comprar); }
+    });
+
+    /* ---------- 04: diferenciais (só com dados existentes) ---------- */
+    const desenharDiferenciais = () => {
+      if (!PUBS.length) { $("diferenciais").hidden = true; return; }
+      // Diferenciais: metodologia de produção dos livros, sem vínculo com cargo ou disciplina específica.
+      const itens = [
+        ["Organização do conhecimento", "Cada assunto no seu lugar.", "Cada capítulo com um propósito.",
+          "O conteúdo é distribuído em disciplinas e <strong>capítulos temáticos</strong>, com uma estrutura que acompanha a extensão e a relevância dos assuntos. Uma organização pensada para facilitar a consulta, orientar o estudo e permitir uma evolução mais consistente."],
+        ["Prática e fixação", "Conhecimento se constrói", "também na resolução.",
+          "Questões comentadas integram o material para transformar leitura em exercício ativo. Cada item apresenta <strong>gabarito e explicação fundamentada</strong>, ajudando a compreender o conteúdo, reconhecer erros e consolidar o aprendizado."],
+        ["Aprendizagem visual", "Entender fica mais fácil", "quando o conteúdo ganha forma.",
+          "<strong>Ilustrações, esquemas e diagramas</strong> complementam a exposição teórica, tornando processos, estruturas e relações mais claros. Recursos visuais aplicados para explicar, conectar informações e facilitar a compreensão."],
+        ["Direcionamento para a prova", "Estudo orientado", "pelo que realmente importa.",
+          "A seleção e a abordagem dos conteúdos consideram as exigências do <strong>edital, as atribuições do cargo e as características da banca examinadora</strong>. O objetivo é oferecer uma preparação direcionada, evitando que o estudo perca de vista aquilo que será cobrado."]
+      ];
+      const blocos = itens.map(([rotulo, titulo, destaque, texto], k) => `
+        <article class="dif dif-geral" style="--i:${k}">
+          <div class="dif-topo"><span class="dif-num" aria-hidden="true">${String(k + 1).padStart(2, "0")}</span><span class="mono dif-rotulo">${rotulo}</span></div>
+          <div><h3>${titulo} <span class="dif-grad">${destaque}</span></h3><p>${texto}</p></div>
+        </article>`);
+      $("difs").innerHTML = blocos.join("");
+      observarRevelacao($("difs"));
+    };
+
+    /* ---------- 05: conversão (checkout existente; sem compra online, WhatsApp) ---------- */
+    let produto = PUBS[0] || null;
+    const vendaveis = E.catalogoCompra();
+    const desenharEscolha = () => {
+      $("escolha").innerHTML = PUBS.map((p) => `<button type="button" role="radio" aria-checked="${p === produto}" data-slug="${E.esc(p.slug)}">${E.esc(especialidade(p))}</button>`).join("");
+    };
+    $("escolha").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) escolherProduto(b.dataset.slug, false); });
+    $("escolha").addEventListener("keydown", (e) => {
+      if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)) return;
       e.preventDefault();
-      const dados = new FormData(e.target);
-      window.location.hash = linkCatalogo({
-        area: String(dados.get("area") || ""),
-        busca: String(dados.get("busca") || "").trim(),
-        ordem: String(dados.get("ordem") || "recentes")
-      }).slice(1);
+      const i = PUBS.indexOf(produto) + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1);
+      escolherProduto(PUBS[(i + PUBS.length) % PUBS.length].slug, false);
+      $("escolha").querySelector('[aria-checked="true"]').focus();
     });
 
-    app.addEventListener("change", (e) => {
-      if (e.target.id === "ordem") e.target.form.requestSubmit();
-    });
+    const desenharResumo = async () => {
+      const p = produto;
+      if (!p) { $("painel").innerHTML = `<p>Novos livros em breve.</p><a class="btn btn-claro" style="margin-top:20px" href="${E.esc(E.linkWhatsapp())}" target="_blank" rel="noopener">Falar no WhatsApp</a>`; return; }
+      const { sigla } = partesConcurso(p);
+      $("resumo").innerHTML = `
+        <div class="resumo">
+          ${p.capa ? `<img src="${E.esc(p.capa)}" alt="" loading="lazy" decoding="async">` : "<span></span>"}
+          <div><h3>${E.esc(especialidade(p))}</h3><p>${E.esc([p.cargo, sigla, p.banca].filter(Boolean).join(" · "))}</p></div>
+        </div>
+        ${p.conteudo.length ? `<ul class="resumo-lista">${p.conteudo.map((c) => `<li>${E.esc(c)}</li>`).join("")}</ul>` : ""}
+        <div class="total"><span>Valor</span><strong>${p.preco ? E.esc(p.preco) : "Consulte"}</strong></div>`;
+      const alvo = $("acaoCompra");
+      alvo.innerHTML = `<p class="nota">Verificando a compra online…</p>`;
+      await vendaveis;
+      if (p !== produto) return;
+      // Formulário de e-mail em todo livro com preço, desde que a compra online esteja configurada (ver catalogo/index.html).
+      if (!E.CONFIG.checkoutApi || !p.preco) {
+        alvo.innerHTML = `
+          <p class="condicoes">Aquisição pelo atendimento no WhatsApp.${p.formato ? ` ${E.esc(p.formato)}` : ""}</p>
+          <a class="btn btn-claro" style="margin-top:18px" href="${E.esc(E.linkWhatsapp(E.mensagemPublicacao(p)))}" target="_blank" rel="noopener">Comprar pelo WhatsApp <span class="seta" aria-hidden="true">→</span></a>`;
+        return;
+      }
+      alvo.innerHTML = `
+        <p class="condicoes">Pagamento por cartão de crédito ou Pix, no ambiente seguro do Mercado Pago.</p>
+        <form class="form-compra" id="formCompra" novalidate>
+          <label for="emailCompra">Seu e-mail para o pedido</label>
+          <input class="campo" id="emailCompra" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com">
+          <button class="btn btn-claro com-parcelas" type="submit"><span class="btn-linha">Comprar agora · ${E.esc(p.preco)}</span>${E.parcelamento(p)}</button>
+          <p class="erro" id="erroCompra" role="alert" hidden></p>
+        </form>
+        <p class="nota">Ao concluir o pagamento, você volta para a página do pedido, onde o download é liberado.</p>
+        ${E.selosConfianca("", "painel")}
+        <p class="nota">Prefere atendimento? <a href="${E.esc(E.linkWhatsapp(E.mensagemPublicacao(p)))}" target="_blank" rel="noopener">Fale pelo WhatsApp</a>.</p>`;
+      const form = $("formCompra"), erro = $("erroCompra");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const campo = $("emailCompra");
+        const email = campo.value.trim();
+        erro.hidden = true;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { erro.textContent = "Informe um e-mail válido para receber o pedido."; erro.hidden = false; campo.focus(); return; }
+        const botao = form.querySelector("button");
+        const rotuloBotao = botao.innerHTML; // guarda o selo de parcelamento para restaurar
+        botao.disabled = true; botao.textContent = "Abrindo o pagamento…";
+        try { location.assign(await E.iniciarCompra(p.slug, email)); }
+        catch (falha) {
+          const mensagens = {
+            produto_indisponivel: "Esta publicação ainda não está disponível para pagamento online. Consulte pelo WhatsApp.",
+            muitas_tentativas: "Muitas tentativas. Aguarde alguns minutos.",
+            limite: "Muitas tentativas. Aguarde alguns minutos."
+          };
+          erro.textContent = mensagens[falha.codigo] || "Não foi possível abrir o pagamento agora. Tente novamente ou fale pelo WhatsApp.";
+          erro.hidden = false; botao.disabled = false; botao.innerHTML = rotuloBotao;
+        }
+      });
+    };
+    function escolherProduto(slug, rolar = true) {
+      const p = PUBS.find((x) => x.slug === slug);
+      if (!p) return;
+      produto = p;
+      desenharEscolha();
+      desenharResumo();
+      campo?.definirCapa(p.capa);
+      if (rolar) rolarPara("comprar");
+    }
 
-    window.addEventListener("hashchange", renderizarRota);
+    if (!SERIE_AUTOR) desenharConcursos();
+    /* Na entrada, o carrossel começa por um livro diferente do último que o visitante viu. */
+    const escolherInicio = (lista) => {
+      if (lista.length < 2) return 0;
+      let ultimo = null;
+      try { ultimo = localStorage.getItem("livroInicial"); } catch { /* sem armazenamento: só sorteia */ }
+      const candidatos = lista.map((_, i) => i).filter((i) => lista[i].slug !== ultimo);
+      const i = candidatos[Math.floor(Math.random() * candidatos.length)];
+      try { localStorage.setItem("livroInicial", lista[i].slug); } catch { /* ignora */ }
+      return i;
+    };
+    desenharObras(escolherInicio(filtro ? filtro.itens : []));
+    desenharDiferenciais();
+    if (produto) { desenharEscolha(); desenharResumo(); }
+    observarRevelacao();
 
-    E.iniciarCabecalho();
-    E.carregar("../").then(({ publicacoes, erro }) => {
-      PUBLICACOES = publicacoes;
-      erroCarga = erro;
-      pronto = true;
-      renderizarRota();
-    });
+    /* ---------- Campo de partículas 3D: carregado depois, sem bloquear a página ---------- */
+    let campo = null;
+    const temWebGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
+    const iniciar3D = async () => {
+      try {
+        const { criarCampo } = await import("./assets/campo-particulas.js");
+        campo = await criarCampo($("campo"), { reduzir, secoes: [...document.querySelectorAll("[data-estado]")] });
+        document.documentElement.classList.add("com-3d");
+        if (produto) campo.definirCapa(produto.capa);
+      } catch (falha) {
+        console.warn("Cena 3D indisponível; mantendo o fundo 2D.", falha);
+      }
+      // Livros do carrossel em Three.js (alternativa: livro em CSS 3D, já presente na página)
+      try {
+        const { criarLivros3D } = await import("./assets/livro-3d.js");
+        livros3d = await criarLivros3D({ reduzir });
+        sincronizar3D();
+      } catch (falha) {
+        console.warn("Livro 3D indisponível; mantendo o livro em CSS.", falha);
+      }
+    };
+    if (temWebGL) (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(iniciar3D, { timeout: 1500 });
+    if (TESTE) window.__landing = { campo: () => campo, livros3d: () => livros3d && livros3d.estado(), temWebGL, filtro: () => filtro && filtro.chave, produto: () => produto && produto.slug };
   </script>
 </body>
 </html>

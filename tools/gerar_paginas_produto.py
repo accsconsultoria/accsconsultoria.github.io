@@ -149,23 +149,28 @@ def pasta_serie(autor):
     return re.sub(r"[^a-z0-9]+", "-", sem_acento).strip("-")
 
 
+INICIO = (RAIZ / "index.html").read_text(encoding="utf-8")
+REMOVER_INICIO = re.compile(
+    r'\n\s*(?:<title>.*?</title>|<meta name="description"[^>]*>|<link rel="canonical"[^>]*>|<meta property="og:(?:title|description)"[^>]*>)'
+)
+
+
 def pagina_serie(autor, itens):
+    """Série do autor: a própria página inicial (carrossel 3D de livros), filtrada pelo autor, com o catálogo dele embaixo."""
     pasta = pasta_serie(autor)
     titulo = f"Série {autor}"
     descricao = f"Livros do professor {autor} para concursos públicos: " + ", ".join(p["nome"] for p in itens) + "."
     url = f"{BASE}/serie/{pasta}/"
     capa = next((p["capa"] for p in itens if p.get("capa")), "")
     linhas = [
-        '<base href="../../catalogo/">',
+        '<base href="../../">',
         f"<title>{esc(titulo)} — Publicações para concursos públicos</title>",
         f'<meta name="description" content="{esc(descricao)}">',
         f'<link rel="canonical" href="{esc(url)}">',
-        '<meta property="og:type" content="website">',
-        '<meta property="og:site_name" content="Publicações para concursos públicos">',
-        '<meta property="og:locale" content="pt_BR">',
         f'<meta property="og:title" content="{esc(titulo)}">',
         f'<meta property="og:description" content="{esc(descricao)}">',
         f'<meta property="og:url" content="{esc(url)}">',
+        '<meta property="og:locale" content="pt_BR">',
     ]
     if capa:
         imagem = f"{BASE}/{capa}"
@@ -175,13 +180,16 @@ def pagina_serie(autor, itens):
             '<meta name="twitter:card" content="summary_large_image">',
             f'<meta name="twitter:image" content="{esc(imagem)}">',
         ]
-    rota = f"#/serie/{pasta}"
+    # Âncoras internas (#concursos, #catalogo-autor…) rolam na página em vez de abrir a página inicial (por causa do <base>).
     linhas.append(
-        "<script>"
-        f'if(!location.hash)history.replaceState(null,"",location.pathname+location.search+{json.dumps(rota)});'
+        f"<script>window.SERIE_AUTOR={json.dumps(autor, ensure_ascii=False)};"
+        'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=\'#\']");'
+        'if(!a)return;var h=a.getAttribute("href");if(h.length<2)return;var el=document.getElementById(h.slice(1));'
+        'if(el){e.preventDefault();el.scrollIntoView();}},true);'
         "</script>"
     )
-    corpo = REMOVER.sub("", MODELO)
+    corpo = REMOVER_INICIO.sub("", INICIO)
+    assert corpo.count('<meta charset="UTF-8">') == 1
     return corpo.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  ' + "\n  ".join(linhas), 1)
 
 
@@ -192,7 +200,7 @@ for p in DADOS:
     if p["slug"] in PRECOS and (p.get("autor") or "").strip():  # só o que está na vitrine
         series.setdefault(p["autor"].strip(), []).append(p)
 for autor, itens in series.items():
-    pasta = SERIES_SAIDA / pasta_serie(autor)
-    pasta.mkdir(parents=True, exist_ok=True)
-    (pasta / "index.html").write_text(pagina_serie(autor, itens), encoding="utf-8")
+    destino = SERIES_SAIDA / pasta_serie(autor)
+    destino.mkdir(parents=True, exist_ok=True)
+    (destino / "index.html").write_text(pagina_serie(autor, itens), encoding="utf-8")
     print("gerada:", f"serie/{pasta_serie(autor)}/index.html")
