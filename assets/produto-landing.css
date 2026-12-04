@@ -36,7 +36,9 @@ body.tema-pl .pular{background:var(--papel);color:#0B0B0F}
 .pl-marca strong{font-family:var(--display);font-size:1rem;letter-spacing:.01em}
 .pl-marca span{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:var(--muted)}
 .pl-topo nav{display:flex;align-items:center;gap:28px;font-size:.9rem}
-.pl-topo nav a{text-decoration:none;color:var(--muted);transition:color .25s}
+.pl-topo nav a{text-decoration:none;color:var(--muted);transition:color .25s;white-space:nowrap}
+.pl-marca-topo,.pl-topo .pl-marca{flex-shrink:0;white-space:nowrap}
+@media (max-width:1180px){.pl-topo nav{gap:12px;font-size:.82rem}.pl-topo nav .pl-botao{padding:0 12px}.pl-topo-interno{gap:12px}}
 .pl-topo nav a:hover{color:var(--texto)}
 
 /* Botões */

@@ -90,7 +90,8 @@
     .marca strong{font-family:var(--display);font-size:1rem;letter-spacing:.01em}
     .marca span{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:var(--muted)}
     .topo nav{display:flex;align-items:center;gap:28px;font-size:.9rem}
-    .topo nav a{text-decoration:none;color:var(--muted);transition:color .25s}
+    .topo nav a{text-decoration:none;color:var(--muted);transition:color .25s;white-space:nowrap}
+    .marca{flex-shrink:0;white-space:nowrap}
     .topo nav a:hover{color:var(--texto)}
     .topo nav .btn{min-height:42px;padding:0 18px;font-size:.86rem;color:var(--texto)}
 
@@ -436,8 +437,16 @@
 
     /* Texto de apoio grande: em janelas abaixo de 1380 px (e no celular, que usa a página de 1280 px) o texto ocupa a largura toda e os botões vão embaixo */
     @media (max-width:1380px){
+      .topo nav{gap:20px}
+      .topo nav .btn{padding:0 14px}
       .hero-base{grid-template-columns:minmax(0,1fr)}
       .hero-acoes{justify-content:flex-start}
+    }
+    @media (max-width:1180px){
+      .topo nav{gap:12px;font-size:.82rem}
+      .topo nav a[href="#diferenciais"]{display:none}
+      .topo nav .btn{padding:0 12px}
+      .topo-interno{gap:12px}
     }
     @media (max-width:1024px){
       .hero-base{grid-template-columns:minmax(0,1fr)}
