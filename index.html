@@ -256,6 +256,20 @@
     .obra-link:hover{color:var(--texto)}
     .filtro-atual{margin-top:1.6rem}
     .agregador{margin-top:clamp(70px,12vh,130px);padding-top:1.4rem;border-top:1px solid var(--linha)}
+    .agregador [hidden]{display:none!important}
+    .serie-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px;margin-top:clamp(28px,5vh,56px)}
+    .serie-cartao{display:grid;grid-template-columns:clamp(140px,16vw,200px) minmax(0,1fr);gap:clamp(18px,2.4vw,30px);padding:clamp(18px,2vw,26px);border:1px solid var(--linha);border-radius:28px;background:linear-gradient(160deg,rgba(199,210,254,.08),rgba(10,11,16,.72) 55%)}
+    .serie-capa{display:block;align-self:start}
+    .serie-capa img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:3px 7px 7px 3px;box-shadow:0 30px 50px -26px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.06)}
+    .serie-corpo{display:flex;flex-direction:column;min-width:0}
+    .serie-corpo .mono{margin:0;color:var(--aqua)}
+    .serie-corpo h4{margin:8px 0 0;font-family:var(--display);font-size:clamp(1.2rem,1.9vw,1.7rem);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:1;overflow-wrap:anywhere}
+    .serie-corpo h4 a{color:inherit;text-decoration:none}
+    .serie-desc{margin:14px 0 0;color:#C4C4CC}
+    .serie-rodape .obra-preco{font-size:clamp(1.3rem,2vw,1.8rem);white-space:nowrap}
+    .serie-rodape{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:auto;padding-top:20px}
+    .serie-rodape .btn.btn-lilas{background:linear-gradient(135deg,#10B981,#059669);color:#fff;border-color:rgba(255,255,255,.18)}
+    @media (max-width:640px){.serie-cartao{grid-template-columns:minmax(0,1fr)}.serie-capa{max-width:220px}}
     .agregador-titulo{margin:0;color:var(--aqua)}
     .agregador-dica{margin-top:.5rem;color:var(--muted)}
     .agregador .concursos-palco{margin-top:clamp(28px,5vh,56px)}
@@ -622,7 +636,10 @@
     };
 
     /* ---------- Dados: vitrine gerada do catálogo único ---------- */
-    const { publicacoes: PUBS, erro: erroCatalogo } = await E.carregar("");
+    const { publicacoes: TODAS_PUBS, erro: erroCatalogo } = await E.carregar("");
+    /* Página de série (serie/<autor>/): mesma vitrine, filtrada pelo autor definido em window.SERIE_AUTOR. */
+    const SERIE_AUTOR = window.SERIE_AUTOR || "";
+    const PUBS = SERIE_AUTOR ? TODAS_PUBS.filter((p) => p.autor === SERIE_AUTOR) : TODAS_PUBS;
     // Se o navegador ainda tiver um editorial.js antigo em cache, segue sem o selo de parcelamento.
     if (typeof E.parcelamento !== "function") E.parcelamento = () => "";
     if (typeof E.selosConfianca !== "function") E.selosConfianca = () => "";
@@ -656,7 +673,7 @@
       .map((a) => ({ tipo: "area", chave: a.id, rotulo: a.nome, itens: PUBS.filter((p) => p.area === a.id).sort(ordenar) }))
       .filter((a) => a.itens.length);
     // Seleção inicial: todos os livros. Concursos e áreas continuam filtrando a coleção.
-    const todos = { tipo: "todos", chave: "todos", rotulo: "Todos os livros", orgao: "", itens: [...PUBS].sort(ordenar), bancas: [...new Set(PUBS.map((p) => p.banca).filter(Boolean))] };
+    const todos = { tipo: "todos", chave: "todos", rotulo: SERIE_AUTOR ? `Série ${SERIE_AUTOR}` : "Todos os livros", orgao: "", itens: [...PUBS].sort(ordenar), bancas: [...new Set(PUBS.map((p) => p.banca).filter(Boolean))] };
     let filtro = PUBS.length ? todos : null;
     // Três opções comerciais. SES-DF é filtro de CONCURSO; as outras duas são filtros de TIPO DE MATERIAL
     // (livros de questões têm tipo "Questões comentadas"; os demais trazem teoria e itens comentados).
@@ -685,6 +702,39 @@
         paginas ? `<span><strong>${paginas.toLocaleString("pt-BR")}</strong> páginas</span>` : ""
       ].join("");
     }
+
+    /* ---------- Série do autor: textos e catálogo do autor no lugar das coleções ---------- */
+    const desenharSerie = () => {
+      const [primeiro, ...resto] = SERIE_AUTOR.split(/\s+/);
+      $("titulo-hero").innerHTML = `<span class="linha"><span><em>Série</em></span></span><span class="linha"><span><em>${E.esc(primeiro)}</em></span></span>${resto.length ? `<span class="linha linha-longa"><span>${E.esc(resto.join(" ").toUpperCase())}.</span></span>` : ""}`;
+      document.querySelector(".hero-sub").innerHTML = `Livros do professor <strong>${E.esc(SERIE_AUTOR)}</strong> para concursos públicos. Escolha o livro no carrossel e veja todo o catálogo do autor logo abaixo.`;
+      const acoes = document.querySelectorAll(".hero-acoes a")[0];
+      if (acoes) { acoes.setAttribute("href", "#catalogo-autor"); acoes.innerHTML = `Catálogo do autor <span class="seta" aria-hidden="true">→</span>`; }
+      document.querySelector("#concursos .indice-secao").innerHTML = "<b>02</b> Livros do autor";
+      $("titulo-concursos").textContent = "Escolha o seu livro.";
+      document.querySelector("#concursos .lead").textContent = `Livros de ${SERIE_AUTOR}.`;
+      const ag = document.querySelector(".agregador");
+      ag.id = "catalogo-autor";
+      [...ag.children].forEach((el) => { el.hidden = true; });
+      ag.insertAdjacentHTML("afterbegin", `
+        <p class="mono agregador-titulo">Catálogo do autor</p>
+        <h3 class="agregador-chamada">Livros de ${E.esc(SERIE_AUTOR)}.</h3>
+        <p class="agregador-dica">${plural(PUBS.length, "publicação", "publicações")} de ${E.esc(SERIE_AUTOR)}.</p>
+        <div class="serie-grade">${PUBS.map((p) => `
+          <article class="serie-cartao">
+            <a class="serie-capa" href="${linkProduto(p)}" aria-label="Abrir a página de ${E.esc(p.nome)}">${p.capa ? `<img src="${E.esc(p.capa)}" alt="Capa do livro ${E.esc(p.nome)}" loading="lazy" decoding="async" width="900" height="1200">` : ""}</a>
+            <div class="serie-corpo">
+              <p class="mono">${E.esc([p.tipo, p.banca].filter(Boolean).join(" · ") || SERIE_AUTOR)}</p>
+              <h4><a href="${linkProduto(p)}">${E.esc(p.nome)}</a></h4>
+              ${p.descricaoCurta ? `<p class="serie-desc">${E.esc(descricaoSemTitulo(p))}</p>` : ""}
+              <div class="serie-rodape">
+                <span class="obra-preco">${p.preco ? E.esc(p.preco) : "Consulte o valor"}</span>
+                <a class="btn btn-claro btn-lilas${p.preco ? " com-parcelas" : ""}" href="${linkProduto(p)}#/produto/${encodeURIComponent(p.slug)}?comprar=1"><span class="btn-linha">Comprar agora <span class="seta" aria-hidden="true">→</span></span>${E.parcelamento(p)}</a>
+              </div>
+            </div>
+          </article>`).join("")}</div>`);
+    };
+    if (SERIE_AUTOR && PUBS.length) desenharSerie();
 
     /* ---------- 02: objetos de concurso ---------- */
     const palco = $("palcoConcursos");
@@ -1035,7 +1085,7 @@
       if (rolar) rolarPara("comprar");
     }
 
-    desenharConcursos();
+    if (!SERIE_AUTOR) desenharConcursos();
     /* Na entrada, o carrossel começa por um livro diferente do último que o visitante viu. */
     const escolherInicio = (lista) => {
       if (lista.length < 2) return 0;

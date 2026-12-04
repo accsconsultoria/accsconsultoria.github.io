@@ -1769,20 +1769,45 @@
       "nome": "Direitos Humanos",
       "categoria": "apostilas",
       "autor": "Ravan Leão",
-      "descricaoCurta": "Direitos Humanos para concursos públicos de nível médio e superior: teoria, sistemas de proteção e legislação especial, com questões no estilo Cebraspe.",
+      "descricaoCurta": "Direitos Humanos: teoria completa em 13 capítulos e 4 partes, da teoria às questões comentadas, para carreiras policiais, tribunais e concursos públicos, no estilo Cebraspe.",
       "conteudo": [
-        "Teoria, sistemas de proteção e legislação especial",
-        "Teoria + Questões",
-        "Questões no estilo Cebraspe",
-        "Atualizado com as leis atuais",
-        "Para concursos públicos de nível médio e superior"
+        "13 capítulos em 4 partes, da teoria às questões comentadas",
+        "DUDH comentada artigo por artigo",
+        "Sistemas global e interamericano",
+        "Tratados, bloco de constitucionalidade e convencionalidade",
+        "CNDH, Código de Conduta da ONU e Lei nº 13.060/2014",
+        "Atualizado com o Decreto 12.341/2024",
+        "Para carreiras policiais, tribunais e concursos públicos, nível médio e superior, estilo Cebraspe"
       ],
-      "capa": "assets/capas/direitos-humanos.jpg",
+      "capa": "assets/capas/direitos-humanos-v2.jpg",
       "destaque": false,
       "lancamento": false,
       "area": "direito",
       "tipo": "Teoria + Questões",
+      "capitulos": 13,
       "preco": "R$ 299,00"
+    },
+    {
+      "slug": "direitos-humanos-questoes",
+      "nome": "Direitos Humanos - Questões Comentadas",
+      "categoria": "apostilas",
+      "autor": "Ravan Leão",
+      "descricaoCurta": "Direitos Humanos - Questões Comentadas: 49 questões Certo ou Errado com gabarito e comentário logo após cada item, no estilo Cebraspe, para carreiras policiais e concursos públicos.",
+      "conteudo": [
+        "49 questões no formato Certo ou Errado",
+        "Gabarito e comentário logo após cada item",
+        "Capítulo 9: CNDH, código de conduta e uso da força",
+        "Estilo Cebraspe",
+        "Para carreiras policiais e concursos públicos"
+      ],
+      "capa": "assets/capas/direitos-humanos-questoes.jpg",
+      "destaque": false,
+      "lancamento": false,
+      "area": "direito",
+      "tipo": "Questões comentadas",
+      "modalidade": "Certo ou Errado",
+      "questoes": 49,
+      "preco": ""
     }
   ]
 }
