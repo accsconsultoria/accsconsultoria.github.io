@@ -155,11 +155,11 @@ REMOVER_INICIO = re.compile(
 )
 
 
-def pagina_serie(autor, itens):
+def pagina_serie(autor, itens, por_concurso=False):
     """Série do autor: a própria página inicial (carrossel 3D de livros), filtrada pelo autor, com o catálogo dele embaixo."""
     pasta = pasta_serie(autor)
-    titulo = f"Série {autor}"
-    descricao = f"Livros do professor {autor} para concursos públicos: " + ", ".join(p["nome"] for p in itens) + "."
+    titulo = f"Livros do concurso {autor}" if por_concurso else f"Série {autor}"
+    descricao = (f"Todos os livros para o concurso {autor}: " if por_concurso else f"Livros do professor {autor} para concursos públicos: ") + ", ".join(p["nome"] for p in itens) + "."
     url = f"{BASE}/serie/{pasta}/"
     capa = next((p["capa"] for p in itens if p.get("capa")), "")
     linhas = [
@@ -182,7 +182,7 @@ def pagina_serie(autor, itens):
         ]
     # Âncoras internas (#concursos, #catalogo-autor…) rolam na página em vez de abrir a página inicial (por causa do <base>).
     linhas.append(
-        f"<script>window.SERIE_AUTOR={json.dumps(autor, ensure_ascii=False)};"
+        f"<script>window.{'SERIE_CONCURSO' if por_concurso else 'SERIE_AUTOR'}={json.dumps(autor, ensure_ascii=False)};"
         'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=\'#\']");'
         'if(!a)return;var h=a.getAttribute("href");if(h.length<2)return;var el=document.getElementById(h.slice(1));'
         'if(el){e.preventDefault();el.scrollIntoView();}},true);'
@@ -204,3 +204,14 @@ for autor, itens in series.items():
     destino.mkdir(parents=True, exist_ok=True)
     (destino / "index.html").write_text(pagina_serie(autor, itens), encoding="utf-8")
     print("gerada:", f"serie/{pasta_serie(autor)}/index.html")
+
+# Série por concurso (índice de todos os livros de um concurso): serie/<sigla>/, filtrada pela sigla do campo "concurso".
+SERIES_CONCURSO = ["SES-DF"]
+for sigla in SERIES_CONCURSO:
+    itens = [p for p in DADOS if p["slug"] in PRECOS and str(p.get("concurso") or "").split(" — ")[0].strip() == sigla]
+    if not itens:
+        continue
+    destino = SERIES_SAIDA / pasta_serie(sigla)
+    destino.mkdir(parents=True, exist_ok=True)
+    (destino / "index.html").write_text(pagina_serie(sigla, itens, True), encoding="utf-8")
+    print("gerada:", f"serie/{pasta_serie(sigla)}/index.html")
