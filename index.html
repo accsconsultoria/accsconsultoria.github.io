@@ -17,6 +17,17 @@
   <meta property="og:title" content="Publicações para concursos públicos">
   <meta property="og:description" content="Livros digitais em PDF organizados por concurso, cargo e banca, com questões comentadas.">
   <meta property="og:site_name" content="Publicações para concursos públicos">
+  <meta property="og:url" content="https://accsconsultoria.github.io/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://accsconsultoria.github.io/assets/og/publicacoes-concursos.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="O livro da sua aprovação — livros digitais para concursos públicos, organizados por concurso, cargo e banca.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://accsconsultoria.github.io/assets/og/publicacoes-concursos.jpg">
+  <meta name="twitter:title" content="Publicações para concursos públicos">
+  <meta name="twitter:description" content="Livros digitais em PDF organizados por concurso, cargo e banca, com questões comentadas.">
   <link rel="canonical" href="https://accsconsultoria.github.io/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -725,8 +736,8 @@
       const orgao = porAutor ? "" : partesConcurso(PUBS[0]).orgao;
       const [primeiro, ...resto] = SERIE.split(/\s+/);
       $("titulo-hero").innerHTML = porAutor
-        ? `<span class="linha"><span><em>Série</em></span></span><span class="linha"><span><em>${E.esc(primeiro)}</em></span></span>${resto.length ? `<span class="linha linha-longa"><span>${E.esc(resto.join(" ").toUpperCase())}.</span></span>` : ""}`
-        : `<span class="linha"><span><em>Livros da</em></span></span><span class="linha linha-longa"><span>${E.esc(SERIE.toUpperCase())}.</span></span>`;
+        ? `<span class="linha"><span><em>Série</em></span></span> <span class="linha"><span><em>${E.esc(primeiro)}</em></span></span> ${resto.length ? `<span class="linha linha-longa"><span>${E.esc(resto.join(" ").toUpperCase())}.</span></span>` : ""}`
+        : `<span class="linha"><span><em>Livros da</em></span></span> <span class="linha linha-longa"><span>${E.esc(SERIE.toUpperCase())}.</span></span>`;
       document.querySelector(".hero-sub").innerHTML = porAutor
         ? `Livros do professor <strong>${E.esc(SERIE_AUTOR)}</strong> para concursos públicos. Escolha o livro no carrossel e veja todo o catálogo do autor logo abaixo.`
         : `Todos os livros para o concurso da <strong>${E.esc(orgao || SERIE)}</strong>. Escolha o livro no carrossel e veja o índice completo logo abaixo.`;
