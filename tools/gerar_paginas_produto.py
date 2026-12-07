@@ -37,12 +37,109 @@ SAIDA = RAIZ / "produtos"
 
 # Metadados do catálogo que são substituídos pelos da publicação.
 REMOVER = re.compile(
-    r'\n\s*(?:<title>.*?</title>|<meta name="description"[^>]*>|<link rel="canonical"[^>]*>|<meta property="og:[^>]*>)'
+    r'\n\s*(?:<title>.*?</title>|<meta name="description"[^>]*>|<link rel="canonical"[^>]*>|<meta property="og:[^>]*>|<meta name="twitter:[^>]*>)'
 )
 
 
 def esc(texto):
     return html.escape(texto, quote=True)
+
+
+# Conteúdo estático dentro de <main id="app">: robôs que não executam JavaScript leem o catálogo e cada livro.
+# Com JavaScript, o próprio catálogo substitui este bloco pela página montada (mesmo conteúdo). Só campos públicos.
+MARCA_INICIO = "<!-- CONTEUDO-ESTATICO:INICIO"
+MARCA_FIM = "<!-- CONTEUDO-ESTATICO:FIM -->"
+VITRINE = [p for p in DADOS if p["slug"] in PRECOS]  # só o que está na vitrine
+# Vendidos online agora (catálogo do Worker, gerado por tools/catalogo.mjs): só esses recebem "Offer" nos dados estruturados.
+VENDA_ONLINE = set(re.findall(r'"slug":\s*"([^"]+)"', (RAIZ / "worker/src/catalogo-gerado.js").read_text(encoding="utf-8")))
+
+
+def trocar_estatico(pagina_html, bloco):
+    ini = pagina_html.index(MARCA_INICIO)
+    ini = pagina_html.index("-->", ini) + 3
+    fim = pagina_html.index(MARCA_FIM)
+    return pagina_html[:ini] + "\n" + bloco + "\n    " + pagina_html[fim:]
+
+
+def bloco_catalogo():
+    itens = []
+    for p in VITRINE:
+        sigla = str(p.get("concurso") or "").split(" — ")[0].strip()
+        info = " · ".join(x for x in [sigla, p.get("cargo") or "", PRECOS.get(p["slug"]) or ""] if x)
+        itens.append(f'        <li><a href="../produtos/{esc(p["slug"])}/">{esc(p["nome"])}</a>{" — " + esc(info) if info else ""}</li>')
+    return (
+        '    <section class="estatico" aria-labelledby="estaticoTitulo">\n'
+        '      <h1 id="estaticoTitulo">Catálogo de publicações para concursos públicos</h1>\n'
+        f'      <p>{len(VITRINE)} publicações digitais em PDF, organizadas por concurso, cargo e banca.</p>\n'
+        '      <ul>\n' + "\n".join(itens) + "\n      </ul>\n"
+        '      <p><a href="../">Página inicial</a> · <a href="../serie/ses-df/">Livros da SES-DF</a></p>\n'
+        "    </section>"
+    )
+
+
+def bloco_livro(p):
+    dados = [("Autor", p.get("autor")), ("Tipo", p.get("tipo")), ("Concurso", p.get("concurso")), ("Cargo", p.get("cargo")),
+             ("Banca", p.get("banca")), ("Modalidade", p.get("modalidade")), ("Páginas", p.get("paginas")),
+             ("Capítulos", p.get("capitulos")), ("Questões", p.get("questoes")), ("Figuras", p.get("figuras"))]
+    partes = ['    <article class="estatico" aria-labelledby="estaticoTitulo">',
+              '      <p><a href="../catalogo/">Catálogo de publicações</a></p>']
+    if p.get("capa"):
+        partes.append(f'      <img src="../{esc(p["capa"])}" alt="Capa do livro {esc(p["nome"])}" width="240" height="320">')
+    partes.append(f'      <h1 id="estaticoTitulo">{esc(p["nome"])}</h1>')
+    if p.get("descricaoCurta"):
+        partes.append(f'      <p>{esc(p["descricaoCurta"])}</p>')
+    lista = [f"        <li>{r}: {esc(str(v))}</li>" for r, v in dados if v not in (None, "", [])]
+    if lista:
+        partes += ["      <ul>", *lista, "      </ul>"]
+    partes += [f"      <p>{esc(t)}</p>" for t in p.get("apresentacao") or []]
+    if p.get("sumario"):
+        partes.append(f'      <h2>{esc(p.get("sumarioTitulo") or "Sumário")}</h2>')
+        partes.append("      <ol>")
+        for c in p["sumario"]:
+            itens = f" — {c['itens']} itens" if c.get("itens") else ""
+            partes.append(f"        <li>{esc(c['titulo'])}{itens}</li>")
+        partes.append("      </ol>")
+    if p.get("conteudo"):
+        partes += ["      <h2>Conteúdo</h2>", "      <ul>", *[f"        <li>{esc(c)}</li>" for c in p["conteudo"]], "      </ul>"]
+    if p.get("formato"):
+        partes.append(f'      <p>{esc(p["formato"])}</p>')
+    if PRECOS.get(p["slug"]):
+        partes.append(f'      <p>Preço: {esc(PRECOS[p["slug"]])}</p>')
+    if p.get("previa"):
+        partes.append(f'      <p><a href="../produtos/{esc(p["slug"])}/previa/">Ver a prévia do livro</a></p>')
+    partes.append("    </article>")
+    return "\n".join(partes)
+
+
+def dados_estruturados(p, url):
+    """Schema.org Book/Product só com dados do catálogo. Sem avaliações; preço só para o que é vendido online."""
+    d = {"@context": "https://schema.org", "@type": ["Book", "Product"], "name": p["nome"], "url": url,
+         "inLanguage": "pt-BR", "bookFormat": "https://schema.org/EBook",
+         "publisher": {"@type": "Organization", "name": "Publicações para concursos públicos", "url": BASE + "/"}}
+    if p.get("descricaoCurta"):
+        d["description"] = p["descricaoCurta"]
+    if p.get("capa"):
+        d["image"] = f"{BASE}/{p['capa']}"
+    if p.get("paginas"):
+        d["numberOfPages"] = p["paginas"]
+    if p.get("autor"):
+        d["author"] = {"@type": "Person", "name": p["autor"]}
+    preco = PRECOS.get(p["slug"]) or ""
+    numero = re.sub(r"[^0-9,]", "", preco).replace(",", ".")
+    if p["slug"] in VENDA_ONLINE and numero:
+        d["offers"] = {"@type": "Offer", "price": numero, "priceCurrency": "BRL", "url": url,
+                       "availability": "https://schema.org/InStock"}
+    texto = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{texto}</script>'
+
+
+def limitar(texto, n=155):
+    """Corta no fim de uma palavra, com reticências, para caber na descrição mostrada pelo Google."""
+    texto = " ".join(str(texto).split())
+    if len(texto) <= n:
+        return texto
+    corte = texto[: n - 1].rsplit(" ", 1)[0].rstrip(" ,;:·—-")
+    return corte + "…"
 
 
 def cabecalho(p, previa):
@@ -54,9 +151,10 @@ def cabecalho(p, previa):
     else:
         titulo = nome
         descricao = p.get("descricaoCurta") or "Publicação digital para concursos públicos."
-    if preco:
-        descricao = f"{descricao} {preco} · livro digital em PDF."
-    url = f"{BASE}/produtos/{p['slug']}/{'previa/' if previa else ''}"
+    sufixo = f" {preco} · livro digital em PDF." if preco else ""
+    descricao = limitar(descricao, 155 - len(sufixo)) + sufixo
+    # A prévia é um trecho do próprio livro: o endereço canônico é a página do livro (evita conteúdo duplicado).
+    url = f"{BASE}/produtos/{p['slug']}/"
     capa = p.get("capa") or ""
     imagem = f"{BASE}/{capa}" if capa and not capa.startswith("http") else ""
     linhas = [
@@ -82,6 +180,8 @@ def cabecalho(p, previa):
         ]
     else:
         linhas.append('<meta name="twitter:card" content="summary">')
+    if not previa:
+        linhas.append(dados_estruturados(p, url))
     rota = f"#/{'previa' if previa else 'produto'}/{p['slug']}"
     # Rota inicial no próprio endereço (caminho absoluto: o <base> não interfere) e âncoras internas
     # (#app, #comprar…) rolam na página em vez de abrir o catálogo.
@@ -97,7 +197,7 @@ def cabecalho(p, previa):
 
 
 def pagina(p, previa):
-    corpo = REMOVER.sub("", MODELO)
+    corpo = trocar_estatico(REMOVER.sub("", MODELO), bloco_livro(p))
     assert corpo.count('<meta charset="UTF-8">') == 1
     return corpo.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  ' + cabecalho(p, previa), 1)
 
@@ -126,6 +226,10 @@ def gravar(endereco, conteudo):
     print("gerada:", f"produtos/{endereco}/index.html")
 
 
+MODELO = trocar_estatico(MODELO, bloco_catalogo())
+(RAIZ / "catalogo/index.html").write_text(MODELO, encoding="utf-8")
+print("conteúdo estático: catalogo/index.html,", len(VITRINE), "publicações")
+
 if SAIDA.exists():
     shutil.rmtree(SAIDA)
 
@@ -151,7 +255,7 @@ def pasta_serie(autor):
 
 INICIO = (RAIZ / "index.html").read_text(encoding="utf-8")
 REMOVER_INICIO = re.compile(
-    r'\n\s*(?:<title>.*?</title>|<meta name="description"[^>]*>|<link rel="canonical"[^>]*>|<meta property="og:(?:title|description)"[^>]*>)'
+    r'\n\s*(?:<title>.*?</title>|<meta name="description"[^>]*>|<link rel="canonical"[^>]*>|<meta property="og:(?!type|site_name)[^>]*>|<meta name="twitter:[^>]*>)'
 )
 
 
@@ -159,7 +263,10 @@ def pagina_serie(autor, itens, por_concurso=False):
     """Série do autor: a própria página inicial (carrossel 3D de livros), filtrada pelo autor, com o catálogo dele embaixo."""
     pasta = pasta_serie(autor)
     titulo = f"Livros do concurso {autor}" if por_concurso else f"Série {autor}"
-    descricao = (f"Todos os livros para o concurso {autor}: " if por_concurso else f"Livros do professor {autor} para concursos públicos: ") + ", ".join(p["nome"] for p in itens) + "."
+    if por_concurso:
+        descricao = limitar(f"Todos os {len(itens)} livros para o concurso {autor}: teoria e questões comentadas, em PDF.")
+    else:
+        descricao = limitar(f"Livros do professor {autor} para concursos públicos: " + ", ".join(p["nome"] for p in itens) + ".")
     url = f"{BASE}/serie/{pasta}/"
     capa = next((p["capa"] for p in itens if p.get("capa")), "")
     linhas = [
@@ -171,6 +278,8 @@ def pagina_serie(autor, itens, por_concurso=False):
         f'<meta property="og:description" content="{esc(descricao)}">',
         f'<meta property="og:url" content="{esc(url)}">',
         '<meta property="og:locale" content="pt_BR">',
+        f'<meta name="twitter:title" content="{esc(titulo)}">',
+        f'<meta name="twitter:description" content="{esc(descricao)}">',
     ]
     if capa:
         imagem = f"{BASE}/{capa}"
@@ -215,3 +324,21 @@ for sigla in SERIES_CONCURSO:
     destino.mkdir(parents=True, exist_ok=True)
     (destino / "index.html").write_text(pagina_serie(sigla, itens, True), encoding="utf-8")
     print("gerada:", f"serie/{pasta_serie(sigla)}/index.html")
+
+
+# Índice de rastreamento: sitemap.xml (páginas públicas) e robots.txt. Gerados a partir do catálogo, sem páginas inventadas.
+# Fora do sitemap: prévias (canonical aponta para o livro), redirecionamentos antigos e páginas com noindex (biblioteca, legado, pedido).
+SITE = BASE + "/"
+urls = [SITE, f"{SITE}catalogo/"]
+urls += [f"{SITE}serie/{d.name}/" for d in sorted(SERIES_SAIDA.iterdir()) if (d / "index.html").exists()]
+urls += [f"{SITE}produtos/{p['slug']}/" for p in DADOS if p["slug"] in PRECOS]  # só os que estão na vitrine
+entradas = "\n".join(f"  <url><loc>{esc(u)}</loc></url>" for u in urls)
+(RAIZ / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entradas + "\n</urlset>\n",
+    encoding="utf-8",
+)
+(RAIZ / "robots.txt").write_text(
+    "User-agent: *\nAllow: /\n\nSitemap: " + SITE + "sitemap.xml\n", encoding="utf-8"
+)
+print("sitemap.xml:", len(urls), "endereços")

@@ -4,16 +4,18 @@
   <meta charset="UTF-8">
   <base href="../../">
   <title>Livros do concurso SES-DF — Publicações para concursos públicos</title>
-  <meta name="description" content="Todos os livros para o concurso SES-DF: Especialista SES - Fonoaudiologia, Especialista SES - Farmacêutico-Bioquímico, Especialista SES - Médico-Veterinário, Especialista SES - Nutricionista, Especialista SES - Psicologia, Especialista SES - Assistente Social, Especialista SES - Fisioterapeuta, Especialista SES - Administrador, Especialista SES - Questões de Fonoaudiologia, Especialista SES - Questões de Farmacêutico-Bioquímico, Especialista SES - Questões de Medicina Veterinária, Especialista SES - Questões de Nutrição, Especialista SES - Questões de Psicologia, Especialista SES - Questões de Fisioterapia, Especialista SES - Questões de Serviço Social.">
+  <meta name="description" content="Todos os 15 livros para o concurso SES-DF: teoria e questões comentadas, em PDF.">
   <link rel="canonical" href="https://accsconsultoria.github.io/serie/ses-df/">
   <meta property="og:title" content="Livros do concurso SES-DF">
-  <meta property="og:description" content="Todos os livros para o concurso SES-DF: Especialista SES - Fonoaudiologia, Especialista SES - Farmacêutico-Bioquímico, Especialista SES - Médico-Veterinário, Especialista SES - Nutricionista, Especialista SES - Psicologia, Especialista SES - Assistente Social, Especialista SES - Fisioterapeuta, Especialista SES - Administrador, Especialista SES - Questões de Fonoaudiologia, Especialista SES - Questões de Farmacêutico-Bioquímico, Especialista SES - Questões de Medicina Veterinária, Especialista SES - Questões de Nutrição, Especialista SES - Questões de Psicologia, Especialista SES - Questões de Fisioterapia, Especialista SES - Questões de Serviço Social.">
+  <meta property="og:description" content="Todos os 15 livros para o concurso SES-DF: teoria e questões comentadas, em PDF.">
   <meta property="og:url" content="https://accsconsultoria.github.io/serie/ses-df/">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:image" content="https://accsconsultoria.github.io/assets/capas/especialista-ses-fonoaudiologia-v4.jpg">
+  <meta name="twitter:title" content="Livros do concurso SES-DF">
+  <meta name="twitter:description" content="Todos os 15 livros para o concurso SES-DF: teoria e questões comentadas, em PDF.">
+  <meta property="og:image" content="https://accsconsultoria.github.io/assets/capas/especialista-ses-fonoaudiologia-v5.jpg">
   <meta property="og:image:alt" content="Capa de Especialista SES - Fonoaudiologia">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://accsconsultoria.github.io/assets/capas/especialista-ses-fonoaudiologia-v4.jpg">
+  <meta name="twitter:image" content="https://accsconsultoria.github.io/assets/capas/especialista-ses-fonoaudiologia-v5.jpg">
   <script>window.SERIE_CONCURSO="SES-DF";document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='#']");if(!a)return;var h=a.getAttribute("href");if(h.length<2)return;var el=document.getElementById(h.slice(1));if(el){e.preventDefault();el.scrollIntoView();}},true);</script>
   <meta name="viewport" content="width=1280">
   <script>
@@ -733,8 +735,8 @@
       const orgao = porAutor ? "" : partesConcurso(PUBS[0]).orgao;
       const [primeiro, ...resto] = SERIE.split(/\s+/);
       $("titulo-hero").innerHTML = porAutor
-        ? `<span class="linha"><span><em>Série</em></span></span><span class="linha"><span><em>${E.esc(primeiro)}</em></span></span>${resto.length ? `<span class="linha linha-longa"><span>${E.esc(resto.join(" ").toUpperCase())}.</span></span>` : ""}`
-        : `<span class="linha"><span><em>Livros da</em></span></span><span class="linha linha-longa"><span>${E.esc(SERIE.toUpperCase())}.</span></span>`;
+        ? `<span class="linha"><span><em>Série</em></span></span> <span class="linha"><span><em>${E.esc(primeiro)}</em></span></span> ${resto.length ? `<span class="linha linha-longa"><span>${E.esc(resto.join(" ").toUpperCase())}.</span></span>` : ""}`
+        : `<span class="linha"><span><em>Livros da</em></span></span> <span class="linha linha-longa"><span>${E.esc(SERIE.toUpperCase())}.</span></span>`;
       document.querySelector(".hero-sub").innerHTML = porAutor
         ? `Livros do professor <strong>${E.esc(SERIE_AUTOR)}</strong> para concursos públicos. Escolha o livro no carrossel e veja todo o catálogo do autor logo abaixo.`
         : `Todos os livros para o concurso da <strong>${E.esc(orgao || SERIE)}</strong>. Escolha o livro no carrossel e veja o índice completo logo abaixo.`;

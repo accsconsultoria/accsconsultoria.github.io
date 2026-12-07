@@ -17,7 +17,7 @@
           "sha256": "8b3469c66d3c776f51c909ecab508c5ee5a6e13b62e7300089e3a331fa40c43c"
         }
       ],
-      "descricaoCurta": "Especialista SES - Fonoaudiologia: 7 capítulos com 404 questões Certo ou Errado comentadas.",
+      "descricaoCurta": "Especialista SES - Fonoaudiologia: 7 capítulos com 421 questões Certo ou Errado comentadas.",
       "conteudo": [
         "Teoria organizada em 40 unidades, com texto didático por unidade",
         "40 figuras e esquemas",
@@ -25,8 +25,8 @@
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação indicada em cada comentário"
       ],
-      "capa": "assets/capas/especialista-ses-fonoaudiologia-v4.jpg",
-      "previa": "previews/especialista-ses-fonoaudiologia-previa-v5.pdf",
+      "capa": "assets/capas/especialista-ses-fonoaudiologia-v5.jpg",
+      "previa": "previews/especialista-ses-fonoaudiologia-previa-v6.pdf",
       "destaque": false,
       "lancamento": false,
       "area": "saude",
@@ -37,8 +37,8 @@
       "capitulos": 7,
       "areasConhecimento": 7,
       "modalidade": "Certo ou Errado",
-      "questoes": 410,
-      "paginas": 378,
+      "questoes": 421,
+      "paginas": 362,
       "apresentacao": [
         "Livro didático para Fonoaudiólogo (SES-DF, cargo 110), banca CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 7 capítulos e 40 unidades."
       ],
@@ -104,8 +104,8 @@
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação indicada em cada comentário"
       ],
-      "capa": "assets/capas/especialista-ses-farmaceutico-bioquimico-v4.jpg",
-      "previa": "previews/especialista-ses-farmaceutico-bioquimico-previa-v5.pdf",
+      "capa": "assets/capas/especialista-ses-farmaceutico-bioquimico-v5.jpg",
+      "previa": "previews/especialista-ses-farmaceutico-bioquimico-previa-v6.pdf",
       "destaque": false,
       "lancamento": false,
       "area": "saude",
@@ -114,8 +114,8 @@
       "cargo": "Cargo 106 – Farmacêutico-Bioquímico",
       "banca": "CEBRASPE",
       "capitulos": 7,
-      "questoes": 591,
-      "paginas": 476,
+      "questoes": 622,
+      "paginas": 435,
       "figuras": 96,
       "modalidade": "Certo ou Errado",
       "apresentacao": [
@@ -167,16 +167,16 @@
         }
       ],
       "descricaoCurta": "Medicina Veterinária em Saúde Pública: conteúdo teórico e questões comentadas para o cargo de Médico-Veterinário (SES-DF · CEBRASPE).",
-      "capa": "assets/capas/especialista-ses-medico-veterinario-v4.jpg",
+      "capa": "assets/capas/especialista-ses-medico-veterinario-v5.jpg",
       "area": "saude",
       "banca": "CEBRASPE",
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Médico-Veterinário",
       "tipo": "Livro",
-      "paginas": 519,
-      "previa": "previews/especialista-ses-medico-veterinario-previa-v5.pdf",
+      "paginas": 509,
+      "previa": "previews/especialista-ses-medico-veterinario-previa-v6.pdf",
       "capitulos": 14,
-      "questoes": 816,
+      "questoes": 821,
       "figuras": 51,
       "apresentacao": [
         "Livro didático para Médico-Veterinário (SES-DF), sem edital definido; banca de referência CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 14 capítulos e 125 unidades."
@@ -263,14 +263,14 @@
         }
       ],
       "descricaoCurta": "Nutrição para Concursos: livro didático para o cargo de Nutricionista (SES-DF · CEBRASPE).",
-      "capa": "assets/capas/especialista-ses-nutricionista-v4.jpg",
+      "capa": "assets/capas/especialista-ses-nutricionista-v5.jpg",
       "area": "saude",
       "banca": "CEBRASPE",
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Nutricionista",
       "tipo": "Livro",
-      "paginas": 259,
-      "previa": "previews/especialista-ses-nutricionista-previa-v5.pdf",
+      "paginas": 258,
+      "previa": "previews/especialista-ses-nutricionista-previa-v6.pdf",
       "capitulos": 22,
       "questoes": 288,
       "figuras": 54,
@@ -403,7 +403,7 @@
       "cargo": "Cargo 111 – Psicologia",
       "tipo": "Livro",
       "paginas": 429,
-      "previa": "previews/especialista-ses-psicologia-previa-v5.pdf",
+      "previa": "previews/especialista-ses-psicologia-previa-v6.pdf",
       "capitulos": 17,
       "questoes": 492,
       "figuras": 131,
@@ -506,10 +506,10 @@
         }
       ],
       "descricaoCurta": "Serviço Social: fundamentos, políticas sociais e prática, para o Cargo 102 (SES-DF · CEBRASPE).",
-      "capa": "assets/capas/especialista-ses-assistente-social-v4.jpg",
+      "capa": "assets/capas/especialista-ses-assistente-social-v5.jpg",
       "area": "saude",
       "tipo": "Livro",
-      "paginas": 247,
+      "paginas": 241,
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Cargo 102 – Assistente Social",
       "banca": "CEBRASPE",
@@ -571,7 +571,7 @@
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
       "modalidade": "Certo ou Errado",
-      "previa": "previews/especialista-ses-assistente-social-previa-v5.pdf"
+      "previa": "previews/especialista-ses-assistente-social-previa-v6.pdf"
     },
     {
       "slug": "especialista-ses-fisioterapeuta",
@@ -587,10 +587,10 @@
         }
       ],
       "descricaoCurta": "Fisioterapia: teoria e questões comentadas para o cargo de Fisioterapeuta (SES-DF · CEBRASPE).",
-      "capa": "assets/capas/especialista-ses-fisioterapeuta.jpg",
+      "capa": "assets/capas/especialista-ses-fisioterapeuta-v2.jpg",
       "area": "saude",
       "tipo": "Livro",
-      "paginas": 437,
+      "paginas": 429,
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Fisioterapeuta",
       "banca": "CEBRASPE",
@@ -683,7 +683,7 @@
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
       "modalidade": "Certo ou Errado",
-      "previa": "previews/especialista-ses-fisioterapeuta-previa-v5.pdf"
+      "previa": "previews/especialista-ses-fisioterapeuta-previa-v6.pdf"
     },
     {
       "slug": "especialista-ses-administrador",
@@ -699,13 +699,13 @@
         }
       ],
       "descricaoCurta": "Administração: teoria e questões comentadas para o cargo de Administrador (SES-DF · CEBRASPE). Atualizado com a Lei 14.133/2021.",
-      "capa": "assets/capas/especialista-ses-administrador-v4.jpg",
+      "capa": "assets/capas/especialista-ses-administrador-v5.jpg",
       "area": "administracao-publica",
       "banca": "CEBRASPE",
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Administrador",
       "tipo": "Livro",
-      "paginas": 199,
+      "paginas": 197,
       "capitulos": 15,
       "questoes": 225,
       "figuras": 23,
@@ -788,7 +788,68 @@
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
       "modalidade": "Certo ou Errado",
-      "previa": "previews/especialista-ses-administrador-previa-v5.pdf"
+      "previa": "previews/especialista-ses-administrador-previa-v6.pdf"
+    },
+    {
+      "slug": "biomedicina-para-concursos-publicos",
+      "nome": "Biomedicina para Concursos Públicos",
+      "ativo": true,
+      "precoCentavos": 29900,
+      "arquivos": [],
+      "descricaoCurta": "Biomédico (código 104): bioquímica, hematologia, imunologia, microbiologia, urinálise e métodos laboratoriais (CEBRASPE).",
+      "capa": "assets/capas/biomedicina-para-concursos-publicos.jpg",
+      "area": "saude",
+      "banca": "CEBRASPE",
+      "cargo": "Biomédico (código 104)",
+      "tipo": "Livro",
+      "paginas": 180,
+      "previa": "previews/biomedicina-para-concursos-publicos-previa-v2.pdf",
+      "capitulos": 10,
+      "questoes": 287,
+      "figuras": 23,
+      "apresentacao": [
+        "Livro didático para Especialista em Saúde · Biomédico (código 104). Reúne teoria e 287 questões Certo ou Errado comentadas, 244 delas de provas reais, organizadas em 10 capítulos."
+      ],
+      "sumario": [
+        {
+          "titulo": "Bioquímica"
+        },
+        {
+          "titulo": "Hematologia"
+        },
+        {
+          "titulo": "Imunologia"
+        },
+        {
+          "titulo": "Microbiologia da água e dos alimentos"
+        },
+        {
+          "titulo": "Microbiologia médica"
+        },
+        {
+          "titulo": "Urinálise"
+        },
+        {
+          "titulo": "Escolha, coleta e conservação de amostras"
+        },
+        {
+          "titulo": "Vidraria, reagentes e soluções"
+        },
+        {
+          "titulo": "Meios de cultura"
+        },
+        {
+          "titulo": "Equipamentos de laboratório"
+        }
+      ],
+      "sumarioTitulo": "Os 10 capítulos",
+      "conteudo": [
+        "287 questões no formato Certo ou Errado com comentário",
+        "Origem das questões: 244 de provas reais",
+        "23 figuras originais"
+      ],
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
+      "modalidade": "Certo ou Errado"
     },
     {
       "slug": "lingua-portuguesa-cebraspe",
@@ -809,7 +870,7 @@
       "banca": "CEBRASPE",
       "tipo": "Livro",
       "paginas": 220,
-      "previa": "previews/lingua-portuguesa-cebraspe-previa-v3.pdf",
+      "previa": "previews/lingua-portuguesa-cebraspe-previa-v4.pdf",
       "capitulos": 14,
       "questoes": 243,
       "figuras": 23,
@@ -900,11 +961,11 @@
         }
       ],
       "descricaoCurta": "Raciocínio Lógico e Matemático: teoria passo a passo e questões comentadas para concursos públicos.",
-      "capa": "assets/capas/raciocinio-logico-matematico-v3.jpg",
+      "capa": "assets/capas/raciocinio-logico-matematico-v4.jpg",
       "area": "outras",
       "tipo": "Livro",
       "paginas": 223,
-      "previa": "previews/raciocinio-logico-matematico-previa-v3.pdf",
+      "previa": "previews/raciocinio-logico-matematico-previa-v4.pdf",
       "capitulos": 13,
       "questoes": 197,
       "figuras": 27,
@@ -991,11 +1052,11 @@
         }
       ],
       "descricaoCurta": "Lei Orgânica do DF e LC 840/2011: teoria comentada e questões reais de concursos.",
-      "capa": "assets/capas/lodf-lc-840-2011-v3.jpg",
+      "capa": "assets/capas/lodf-lc-840-2011-v4.jpg",
       "area": "direito",
       "tipo": "Livro",
-      "paginas": 520,
-      "previa": "previews/lodf-lc-840-2011-previa-v4.pdf",
+      "paginas": 517,
+      "previa": "previews/lodf-lc-840-2011-previa-v5.pdf",
       "capitulos": 16,
       "questoes": 494,
       "figuras": 11,
@@ -1096,14 +1157,14 @@
         }
       ],
       "descricaoCurta": "Sistema Único de Saúde: livro didático para concursos públicos.",
-      "capa": "assets/capas/sus-para-concursos-v3.jpg",
+      "capa": "assets/capas/sus-para-concursos-v4.jpg",
       "area": "saude",
       "tipo": "Livro",
-      "paginas": 345,
-      "previa": "previews/sus-para-concursos-previa-v4.pdf",
+      "paginas": 349,
+      "previa": "previews/sus-para-concursos-previa-v5.pdf",
       "capitulos": 9,
       "questoes": 411,
-      "figuras": 41,
+      "figuras": 42,
       "apresentacao": [
         "Livro didático para concursos públicos, Sistema Único de Saúde. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 9 capítulos e 41 unidades."
       ],
@@ -1152,7 +1213,7 @@
         "Conceitos-chave por unidade",
         "Pontos de atenção (armadilhas de prova)",
         "Síntese ao fim das unidades",
-        "41 figuras e esquemas",
+        "42 figuras e esquemas",
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação (obra e página, ou norma) em parte das questões",
         "Origem das questões: 175 inéditas; 236 reais"
@@ -1174,11 +1235,11 @@
         }
       ],
       "descricaoCurta": "Fonoaudiologia, Cargo 110 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/especialista-ses-fonoaudiologia-questoes-v3.jpg",
+      "capa": "assets/capas/especialista-ses-fonoaudiologia-questoes-v4.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 186,
+      "paginas": 170,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação indicada em cada comentário"
@@ -1186,7 +1247,7 @@
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Cargo 110 – Fonoaudiólogo",
       "banca": "CEBRASPE",
-      "previa": "previews/especialista-ses-fonoaudiologia-questoes-previa-v7.pdf",
+      "previa": "previews/especialista-ses-fonoaudiologia-questoes-previa-v8.pdf",
       "capitulos": 7,
       "questoes": 410,
       "apresentacao": [
@@ -1239,11 +1300,11 @@
         }
       ],
       "descricaoCurta": "Farmacêutico-Bioquímico, Cargo 106 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/especialista-ses-farmaceutico-bioquimico-questoes-v3.jpg",
+      "capa": "assets/capas/especialista-ses-farmaceutico-bioquimico-questoes-v4.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 205,
+      "paginas": 190,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação indicada em cada comentário"
@@ -1251,7 +1312,7 @@
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Cargo 106 – Farmacêutico-Bioquímico",
       "banca": "CEBRASPE",
-      "previa": "previews/especialista-ses-farmaceutico-bioquimico-questoes-previa-v7.pdf",
+      "previa": "previews/especialista-ses-farmaceutico-bioquimico-questoes-previa-v8.pdf",
       "capitulos": 7,
       "questoes": 589,
       "apresentacao": [
@@ -1304,18 +1365,18 @@
         }
       ],
       "descricaoCurta": "Medicina Veterinária para Médico-Veterinário (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/especialista-ses-medico-veterinario-questoes-v3.jpg",
+      "capa": "assets/capas/especialista-ses-medico-veterinario-questoes-v4.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 317,
+      "paginas": 297,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito"
       ],
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Médico-Veterinário",
       "banca": "CEBRASPE",
-      "previa": "previews/especialista-ses-medico-veterinario-questoes-previa-v7.pdf",
+      "previa": "previews/especialista-ses-medico-veterinario-questoes-previa-v8.pdf",
       "capitulos": 14,
       "questoes": 816,
       "apresentacao": [
@@ -1396,11 +1457,11 @@
         }
       ],
       "descricaoCurta": "Nutrição para Nutricionista (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/especialista-ses-nutricionista-questoes-v3.jpg",
+      "capa": "assets/capas/especialista-ses-nutricionista-questoes-v4.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 107,
+      "paginas": 105,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação indicada em cada comentário",
@@ -1409,7 +1470,7 @@
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Nutricionista",
       "banca": "CEBRASPE",
-      "previa": "previews/especialista-ses-nutricionista-questoes-previa-v7.pdf",
+      "previa": "previews/especialista-ses-nutricionista-questoes-previa-v8.pdf",
       "capitulos": 5,
       "questoes": 288,
       "apresentacao": [
@@ -1458,7 +1519,7 @@
       "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 185,
+      "paginas": 183,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Origem das questões: 176 reais; 141 autorais"
@@ -1466,7 +1527,7 @@
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
       "cargo": "Cargo 111 – Psicologia",
       "banca": "CEBRASPE",
-      "previa": "previews/especialista-ses-psicologia-questoes-previa-v7.pdf",
+      "previa": "previews/especialista-ses-psicologia-questoes-previa-v8.pdf",
       "capitulos": 11,
       "questoes": 492,
       "apresentacao": [
@@ -1535,11 +1596,11 @@
         }
       ],
       "descricaoCurta": "Fisioterapia (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/especialista-ses-fisioterapeuta-questoes.jpg",
+      "capa": "assets/capas/especialista-ses-fisioterapeuta-questoes-v2.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 341,
+      "paginas": 336,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação indicada em cada comentário",
@@ -1625,7 +1686,7 @@
       ],
       "sumarioTitulo": "Os 17 capítulos",
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
-      "previa": "previews/especialista-ses-fisioterapeuta-questoes-previa-v5.pdf"
+      "previa": "previews/especialista-ses-fisioterapeuta-questoes-previa-v6.pdf"
     },
     {
       "slug": "especialista-ses-assistente-social-questoes",
@@ -1641,11 +1702,11 @@
         }
       ],
       "descricaoCurta": "Serviço Social, Cargo 102 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/especialista-ses-assistente-social-questoes.jpg",
+      "capa": "assets/capas/especialista-ses-assistente-social-questoes-v2.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 156,
+      "paginas": 155,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação (obra e página, ou norma) em parte das questões"
@@ -1698,7 +1759,7 @@
       ],
       "sumarioTitulo": "Os 9 capítulos",
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
-      "previa": "previews/especialista-ses-assistente-social-questoes-previa-v5.pdf"
+      "previa": "previews/especialista-ses-assistente-social-questoes-previa-v6.pdf"
     },
     {
       "slug": "lingua-portuguesa-cebraspe-questoes",
@@ -1724,7 +1785,7 @@
         "Origem das questões: 127 autorais; 116 reais"
       ],
       "banca": "CEBRASPE",
-      "previa": "previews/lingua-portuguesa-cebraspe-questoes-previa-v7.pdf",
+      "previa": "previews/lingua-portuguesa-cebraspe-questoes-previa-v8.pdf",
       "capitulos": 8,
       "questoes": 243,
       "apresentacao": [
@@ -1781,7 +1842,7 @@
         }
       ],
       "descricaoCurta": "Raciocínio Lógico e Matemático para concursos públicos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/raciocinio-logico-matematico-questoes-v3.jpg",
+      "capa": "assets/capas/raciocinio-logico-matematico-questoes-v4.jpg",
       "area": "outras",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
@@ -1790,7 +1851,7 @@
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Origem das questões: 115 inéditas; 82 reais"
       ],
-      "previa": "previews/raciocinio-logico-matematico-questoes-previa-v7.pdf",
+      "previa": "previews/raciocinio-logico-matematico-questoes-previa-v8.pdf",
       "capitulos": 7,
       "questoes": 197,
       "apresentacao": [
@@ -1843,16 +1904,16 @@
         }
       ],
       "descricaoCurta": "LODF e LC 840/2011 para concursos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/lodf-lc-840-2011-questoes-v3.jpg",
+      "capa": "assets/capas/lodf-lc-840-2011-questoes-v4.jpg",
       "area": "direito",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 347,
+      "paginas": 350,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Origem das questões: 476 reais; 18 autorais"
       ],
-      "previa": "previews/lodf-lc-840-2011-questoes-previa-v7.pdf",
+      "previa": "previews/lodf-lc-840-2011-questoes-previa-v8.pdf",
       "capitulos": 9,
       "questoes": 494,
       "apresentacao": [
@@ -1913,18 +1974,18 @@
         }
       ],
       "descricaoCurta": "Sistema Único de Saúde para concursos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/sus-para-concursos-questoes-v3.jpg",
+      "capa": "assets/capas/sus-para-concursos-questoes-v4.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "paginas": 294,
+      "paginas": 267,
       "conteudo": [
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação (obra e página, ou norma) em parte das questões",
         "Remissão \"Para revisar\" à unidade de teoria",
         "Origem das questões: 151 inéditas; 385 reais"
       ],
-      "previa": "previews/sus-para-concursos-questoes-previa-v7.pdf",
+      "previa": "previews/sus-para-concursos-questoes-previa-v8.pdf",
       "capitulos": 9,
       "questoes": 536,
       "apresentacao": [
@@ -1979,9 +2040,9 @@
       "ativo": true,
       "precoCentavos": 29900,
       "arquivos": [],
-      "descricaoCurta": "Direitos Humanos: teoria completa em 13 capítulos e 4 partes, da teoria às questões comentadas, para carreiras policiais, tribunais e concursos públicos, no estilo Cebraspe.",
+      "descricaoCurta": "Direitos Humanos: teoria completa em 16 capítulos, da teoria às questões comentadas, para carreiras policiais, tribunais e concursos públicos, no estilo Cebraspe.",
       "conteudo": [
-        "13 capítulos em 4 partes, da teoria às questões comentadas",
+        "16 capítulos, da teoria às questões comentadas",
         "DUDH comentada artigo por artigo",
         "Sistemas global e interamericano",
         "Tratados, bloco de constitucionalidade e convencionalidade",
@@ -1989,12 +2050,16 @@
         "Atualizado com o Decreto 12.341/2024",
         "Para carreiras policiais, tribunais e concursos públicos, nível médio e superior, estilo Cebraspe"
       ],
-      "capa": "assets/capas/direitos-humanos-v2.jpg",
+      "capa": "assets/capas/direitos-humanos-v3.jpg",
       "destaque": false,
       "lancamento": false,
       "area": "direito",
       "tipo": "Teoria + Questões",
-      "capitulos": 13
+      "capitulos": 16,
+      "questoes": 389,
+      "paginas": 314,
+      "previa": "previews/direitos-humanos-previa.pdf",
+      "figuras": 20
     },
     {
       "slug": "direitos-humanos-questoes",
@@ -2004,21 +2069,23 @@
       "ativo": true,
       "precoCentavos": null,
       "arquivos": [],
-      "descricaoCurta": "Direitos Humanos - Questões Comentadas: 49 questões Certo ou Errado com gabarito e comentário logo após cada item, no estilo Cebraspe, para carreiras policiais e concursos públicos.",
+      "descricaoCurta": "Direitos Humanos - Questões Comentadas: 389 questões (378 Certo ou Errado e 11 de múltipla escolha) com gabarito e comentário logo após cada item, no estilo Cebraspe, para carreiras policiais e concursos públicos.",
       "conteudo": [
-        "49 questões no formato Certo ou Errado",
+        "389 questões: 378 Certo ou Errado e 11 de múltipla escolha",
         "Gabarito e comentário logo após cada item",
         "Capítulo 9: CNDH, código de conduta e uso da força",
         "Estilo Cebraspe",
         "Para carreiras policiais e concursos públicos"
       ],
-      "capa": "assets/capas/direitos-humanos-questoes.jpg",
+      "capa": "assets/capas/direitos-humanos-questoes-v2.jpg",
       "destaque": false,
       "lancamento": false,
       "area": "direito",
       "tipo": "Questões comentadas",
       "modalidade": "Certo ou Errado",
-      "questoes": 49
+      "questoes": 389,
+      "paginas": 176,
+      "previa": "previews/direitos-humanos-questoes-previa.pdf"
     }
   ]
 }
