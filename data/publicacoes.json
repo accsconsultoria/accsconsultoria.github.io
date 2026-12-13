@@ -2086,6 +2086,79 @@
       "questoes": 389,
       "paginas": 176,
       "previa": "previews/direitos-humanos-questoes-previa.pdf"
+    },
+    {
+      "slug": "conhecimentos-pedagogicos-sedf",
+      "nome": "Conhecimentos Pedagógicos para SEDF",
+      "ativo": true,
+      "precoCentavos": 29900,
+      "arquivos": [],
+      "descricaoCurta": "Conhecimentos Pedagógicos para a SEDF, todos os cargos da carreira Magistério: teoria, legislação e questões comentadas, estilo Cebraspe.",
+      "capa": "assets/capas/conhecimentos-pedagogicos-sedf.jpg",
+      "area": "outras",
+      "concurso": "SEDF — Secretaria de Estado de Educação do Distrito Federal",
+      "cargo": "Todos os cargos · Carreira Magistério",
+      "banca": "CEBRASPE",
+      "tipo": "Teoria + Questões",
+      "modalidade": "Certo ou Errado",
+      "capitulos": 14,
+      "questoes": 635,
+      "previa": "previews/conhecimentos-pedagogicos-sedf-previa.pdf",
+      "apresentacao": [
+        "Livro de Conhecimentos Pedagógicos para todos os cargos da carreira Magistério da SEDF. Reúne teoria, legislação e 635 questões Certo ou Errado comentadas, 522 delas de provas reais, organizadas em 14 capítulos."
+      ],
+      "sumarioTitulo": "Os 14 capítulos",
+      "sumario": [
+        {
+          "titulo": "Educação, sociedade e função da escola"
+        },
+        {
+          "titulo": "Tendências pedagógicas na prática escolar"
+        },
+        {
+          "titulo": "Teorias da aprendizagem e do desenvolvimento"
+        },
+        {
+          "titulo": "Didática e formação do professor"
+        },
+        {
+          "titulo": "O processo de ensino: relação professor–aluno, compromisso ético, componentes e planejamento"
+        },
+        {
+          "titulo": "Avaliação escolar e suas implicações pedagógicas"
+        },
+        {
+          "titulo": "Projeto político-pedagógico"
+        },
+        {
+          "titulo": "Políticas públicas para a educação básica e gestão democrática"
+        },
+        {
+          "titulo": "Currículo: teorias, BNCC e diretrizes curriculares"
+        },
+        {
+          "titulo": "Interdisciplinaridade, projetos e temas transversais"
+        },
+        {
+          "titulo": "Diversidade, direitos humanos e educação inclusiva"
+        },
+        {
+          "titulo": "Educação infantil e modalidades: integral, ambiental, EJA e campo"
+        },
+        {
+          "titulo": "Alfabetização e letramento"
+        },
+        {
+          "titulo": "Tecnologias da informação e comunicação na educação"
+        }
+      ],
+      "conteudo": [
+        "Teoria, conceitos-chave, quadro de visão de prova, pontos de atenção e síntese em cada capítulo",
+        "635 questões no formato Certo ou Errado com comentário",
+        "Origem das questões: 522 de provas reais",
+        "Gabarito e comentário logo após cada item"
+      ],
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
     }
   ]
 }
