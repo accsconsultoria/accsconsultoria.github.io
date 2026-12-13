@@ -72,7 +72,7 @@ def bloco_catalogo():
         '      <h1 id="estaticoTitulo">Catálogo de publicações para concursos públicos</h1>\n'
         f'      <p>{len(VITRINE)} publicações digitais em PDF, organizadas por concurso, cargo e banca.</p>\n'
         '      <ul>\n' + "\n".join(itens) + "\n      </ul>\n"
-        '      <p><a href="../">Página inicial</a> · <a href="../serie/ses-df/">Livros da SES-DF</a></p>\n'
+        '      <p><a href="../">Página inicial</a> · <a href="../serie/ses-df/">Livros da SES-DF</a> · <a href="../serie/sedf/">Livros da SEDF</a></p>\n'
         "    </section>"
     )
 
@@ -315,7 +315,7 @@ for autor, itens in series.items():
     print("gerada:", f"serie/{pasta_serie(autor)}/index.html")
 
 # Série por concurso (índice de todos os livros de um concurso): serie/<sigla>/, filtrada pela sigla do campo "concurso".
-SERIES_CONCURSO = ["SES-DF"]
+SERIES_CONCURSO = ["SES-DF", "SEDF"]
 for sigla in SERIES_CONCURSO:
     itens = [p for p in DADOS if p["slug"] in PRECOS and str(p.get("concurso") or "").split(" — ")[0].strip() == sigla]
     if not itens:
