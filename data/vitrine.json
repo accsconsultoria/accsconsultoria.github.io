@@ -954,7 +954,7 @@
       "area": "saude",
       "tipo": "Livro",
       "paginas": 349,
-      "previa": "previews/sus-para-concursos-previa-v5.pdf",
+      "previa": "previews/sus-para-concursos-previa-v6.pdf",
       "capitulos": 9,
       "questoes": 399,
       "figuras": 42,
@@ -1788,10 +1788,14 @@
       "preco": "R$ 299,00"
     },
     {
-      "slug": "nocoes-de-primeiros-socorros",
+      "slug": "primeiros-socorros",
+      "slugsAnteriores": [
+        "nocoes-de-primeiros-socorros"
+      ],
       "nome": "Noções de Primeiros Socorros",
       "descricaoCurta": "Noções de Primeiros Socorros: teoria e 112 questões comentadas no padrão CEBRASPE, atualizado com as leis atuais.",
       "capa": "assets/capas/nocoes-de-primeiros-socorros.jpg",
+      "previa": "previews/primeiros-socorros-previa.pdf",
       "area": "saude",
       "tipo": "Livro",
       "banca": "CEBRASPE",
@@ -1809,10 +1813,14 @@
       "preco": "R$ 199,00"
     },
     {
-      "slug": "lodf-politicas-para-as-mulheres",
+      "slug": "lodf-politicas-mulheres",
+      "slugsAnteriores": [
+        "lodf-politicas-para-as-mulheres"
+      ],
       "nome": "Legislação do DF - LODF e Políticas para as Mulheres",
       "descricaoCurta": "Lei Orgânica do DF e Políticas para as Mulheres: teoria comentada e 275 questões de concursos.",
       "capa": "assets/capas/lodf-politicas-para-as-mulheres.jpg",
+      "previa": "previews/lodf-politicas-mulheres-previa.pdf",
       "area": "direito",
       "tipo": "Livro",
       "banca": "CEBRASPE",
