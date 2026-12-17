@@ -231,5 +231,27 @@ export default [
         "name": "Livro de questões"
       }
     ]
+  },
+  {
+    "slug": "primeiros-socorros",
+    "title": "Noções de Primeiros Socorros",
+    "priceCents": 19900,
+    "files": [
+      {
+        "key": "primeiros-socorros.pdf",
+        "name": "Livro completo"
+      }
+    ]
+  },
+  {
+    "slug": "lodf-politicas-mulheres",
+    "title": "Legislação do DF - LODF e Políticas para as Mulheres",
+    "priceCents": 19900,
+    "files": [
+      {
+        "key": "lodf-politicas-mulheres.pdf",
+        "name": "Livro completo"
+      }
+    ]
   }
 ];

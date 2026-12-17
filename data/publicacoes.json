@@ -13,8 +13,8 @@
         {
           "chave": "especialista-ses-fonoaudiologia.pdf",
           "nome": "Coleção completa",
-          "bytes": 2758565,
-          "sha256": "8b3469c66d3c776f51c909ecab508c5ee5a6e13b62e7300089e3a331fa40c43c"
+          "bytes": 2672603,
+          "sha256": "56738fc9dc25434f3262320d3f71485d0e5aff355a1096031d2c3440e2ea775d"
         }
       ],
       "descricaoCurta": "Especialista SES - Fonoaudiologia: 7 capítulos com 391 questões Certo ou Errado comentadas.",
@@ -162,8 +162,8 @@
         {
           "chave": "especialista-ses-medico-veterinario.pdf",
           "nome": "Livro completo",
-          "bytes": 3428830,
-          "sha256": "3c7c7cbaab866fc235309ec7bcd3bfee833dd6a5691d2a1daa3746af69065d9a"
+          "bytes": 3063545,
+          "sha256": "4ce55e0057e550550855b1f6f5dbc62bc4f9bab9f7a0abd44c878867f5323d2c"
         }
       ],
       "descricaoCurta": "Medicina Veterinária em Saúde Pública: conteúdo teórico e questões comentadas para o cargo de Médico-Veterinário (SES-DF · CEBRASPE).",
@@ -1152,8 +1152,8 @@
         {
           "chave": "sus-para-concursos.pdf",
           "nome": "Livro completo",
-          "bytes": 2480499,
-          "sha256": "985aec724457f5988e5512ed4bfa9108ca627da9c31522b15edb7c9280363970"
+          "bytes": 2426555,
+          "sha256": "0e0430f69b57e9369283e0e009f8eb5512cb14b3076130d95852f6711dd89868"
         }
       ],
       "descricaoCurta": "Sistema Único de Saúde: livro didático para concursos públicos.",
@@ -1161,7 +1161,7 @@
       "area": "saude",
       "tipo": "Livro",
       "paginas": 349,
-      "previa": "previews/sus-para-concursos-previa-v5.pdf",
+      "previa": "previews/sus-para-concursos-previa-v6.pdf",
       "capitulos": 9,
       "questoes": 399,
       "figuras": 42,
@@ -2160,13 +2160,24 @@
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
     },
     {
-      "slug": "nocoes-de-primeiros-socorros",
+      "slug": "primeiros-socorros",
+      "slugsAnteriores": [
+        "nocoes-de-primeiros-socorros"
+      ],
       "nome": "Noções de Primeiros Socorros",
       "ativo": true,
       "precoCentavos": 19900,
-      "arquivos": [],
+      "arquivos": [
+        {
+          "chave": "primeiros-socorros.pdf",
+          "nome": "Livro completo",
+          "bytes": 932507,
+          "sha256": "ebd524daa51f3eaf96d3363b3516e5e2567b4182a75107dfa4d83c032799528c"
+        }
+      ],
       "descricaoCurta": "Noções de Primeiros Socorros: teoria e 112 questões comentadas no padrão CEBRASPE, atualizado com as leis atuais.",
       "capa": "assets/capas/nocoes-de-primeiros-socorros.jpg",
+      "previa": "previews/primeiros-socorros-previa.pdf",
       "area": "saude",
       "tipo": "Livro",
       "banca": "CEBRASPE",
@@ -2183,13 +2194,24 @@
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
     },
     {
-      "slug": "lodf-politicas-para-as-mulheres",
+      "slug": "lodf-politicas-mulheres",
+      "slugsAnteriores": [
+        "lodf-politicas-para-as-mulheres"
+      ],
       "nome": "Legislação do DF - LODF e Políticas para as Mulheres",
       "ativo": true,
       "precoCentavos": 19900,
-      "arquivos": [],
+      "arquivos": [
+        {
+          "chave": "lodf-politicas-mulheres.pdf",
+          "nome": "Livro completo",
+          "bytes": 1740811,
+          "sha256": "2badb3e17437dddefcc490084bd0053c9551809cc227040a741db31bb93f4786"
+        }
+      ],
       "descricaoCurta": "Lei Orgânica do DF e Políticas para as Mulheres: teoria comentada e 275 questões de concursos.",
       "capa": "assets/capas/lodf-politicas-para-as-mulheres.jpg",
+      "previa": "previews/lodf-politicas-mulheres-previa.pdf",
       "area": "direito",
       "tipo": "Livro",
       "banca": "CEBRASPE",
