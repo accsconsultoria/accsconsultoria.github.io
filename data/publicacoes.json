@@ -17,9 +17,9 @@
           "sha256": "56738fc9dc25434f3262320d3f71485d0e5aff355a1096031d2c3440e2ea775d"
         }
       ],
-      "descricaoCurta": "Especialista SES - Fonoaudiologia: 7 capítulos com 391 questões Certo ou Errado comentadas.",
+      "descricaoCurta": "Especialista SES - Fonoaudiologia: 6 capítulos com 391 questões Certo ou Errado comentadas.",
       "conteudo": [
-        "Teoria organizada em 40 unidades, com texto didático por unidade",
+        "Teoria organizada em 42 unidades, com texto didático por unidade",
         "40 figuras e esquemas",
         "Blocos de aprofundamento com citação autor-data",
         "Questões no formato Certo ou Errado com comentário e gabarito",
@@ -32,45 +32,41 @@
       "area": "saude",
       "tipo": "Coleção",
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Cargo 110 – Fonoaudiólogo",
+      "cargo": "Cargo 18 – Fonoaudiólogo",
       "banca": "CEBRASPE",
-      "capitulos": 7,
-      "areasConhecimento": 7,
+      "capitulos": 6,
+      "areasConhecimento": 6,
       "modalidade": "Certo ou Errado",
       "questoes": 391,
-      "paginas": 362,
+      "paginas": 345,
       "apresentacao": [
-        "Livro didático para Fonoaudiólogo (SES-DF, cargo 110), banca CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 7 capítulos e 40 unidades."
+        "Livro didático para Fonoaudiólogo (SES-DF, cargo 18), banca CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 6 capítulos e 42 unidades."
       ],
-      "sumarioTitulo": "Os 7 capítulos",
+      "sumarioTitulo": "Os 6 capítulos",
       "sumario": [
         {
-          "titulo": "Fonoaudiologia em Saúde Coletiva",
-          "itens": 67
+          "titulo": "Legislação profissional, ética e normas técnicas",
+          "itens": 24
         },
         {
-          "titulo": "Linguagem",
-          "itens": 68
+          "titulo": "SUS, saúde coletiva e gestão de serviços",
+          "itens": 40
         },
         {
-          "titulo": "Distúrbios Neurológicos e Fonoaudiologia",
-          "itens": 61
+          "titulo": "Linguagem, fala e audição",
+          "itens": 129
         },
         {
-          "titulo": "Audição",
-          "itens": 64
+          "titulo": "Motricidade orofacial, disfagia, voz e atuação hospitalar",
+          "itens": 176
         },
         {
-          "titulo": "Voz",
-          "itens": 52
+          "titulo": "Saúde auditiva, prevenção e educação em saúde",
+          "itens": 12
         },
         {
-          "titulo": "Motricidade Orofacial",
-          "itens": 44
-        },
-        {
-          "titulo": "Fonoaudiologia Geral",
-          "itens": 48
+          "titulo": "Temas transversais e populações específicas",
+          "itens": 10
         }
       ],
       "figuras": 40
@@ -111,7 +107,7 @@
       "area": "saude",
       "tipo": "Livro",
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Cargo 106 – Farmacêutico-Bioquímico",
+      "cargo": "Cargo 12 – Farmacêutico-Bioquímico – Farmácia",
       "banca": "CEBRASPE",
       "capitulos": 7,
       "questoes": 622,
@@ -119,7 +115,7 @@
       "figuras": 96,
       "modalidade": "Certo ou Errado",
       "apresentacao": [
-        "Livro didático para Farmacêutico-Bioquímico (SES-DF, cargo 106), banca CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 7 capítulos e 40 unidades."
+        "Livro didático para Farmacêutico-Bioquímico (SES-DF, cargo 12), banca CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 7 capítulos e 40 unidades."
       ],
       "sumarioTitulo": "Os 7 capítulos",
       "sumario": [
@@ -171,20 +167,20 @@
       "area": "saude",
       "banca": "CEBRASPE",
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Médico-Veterinário",
+      "cargo": "Cargo 19 – Médico Veterinário",
       "tipo": "Livro",
-      "paginas": 509,
+      "paginas": 453,
       "previa": "previews/especialista-ses-medico-veterinario-previa-v6.pdf",
-      "capitulos": 14,
-      "questoes": 821,
-      "figuras": 51,
+      "capitulos": 13,
+      "questoes": 734,
+      "figuras": 48,
       "apresentacao": [
-        "Livro didático para Médico-Veterinário (SES-DF), sem edital definido; banca de referência CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 14 capítulos e 125 unidades."
+        "Livro didático para Médico-Veterinário (SES-DF), sem edital definido; banca de referência CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 13 capítulos e 119 unidades."
       ],
       "sumario": [
         {
-          "titulo": "SUS",
-          "itens": 87
+          "titulo": "Legislação e responsabilidade profissional",
+          "itens": 37
         },
         {
           "titulo": "Epidemiologia",
@@ -192,59 +188,54 @@
         },
         {
           "titulo": "Vigilância em saúde",
-          "itens": 32
+          "itens": 39
         },
         {
           "titulo": "Zoonoses gerais",
-          "itens": 30
-        },
-        {
-          "titulo": "Raiva",
-          "itens": 30
-        },
-        {
-          "titulo": "Leishmanioses",
           "itens": 54
         },
         {
+          "titulo": "Raiva",
+          "itens": 61
+        },
+        {
+          "titulo": "Leishmanioses",
+          "itens": 74
+        },
+        {
           "titulo": "Febre amarela e epizootias",
-          "itens": 30
+          "itens": 52
         },
         {
           "titulo": "Roedores e hantavirose",
-          "itens": 42
+          "itens": 59
         },
         {
           "titulo": "Leptospirose",
-          "itens": 30
+          "itens": 60
         },
         {
           "titulo": "Microbiologia, imunologia e parasitologia",
-          "itens": 30
-        },
-        {
-          "titulo": "Diagnóstico laboratorial",
-          "itens": 30
-        },
-        {
-          "titulo": "Biossegurança",
-          "itens": 30
+          "itens": 47
         },
         {
           "titulo": "Saúde ambiental",
-          "itens": 30
+          "itens": 46
         },
         {
-          "titulo": "Legislação e responsabilidade profissional",
-          "itens": 30
+          "titulo": "Diagnóstico laboratorial",
+          "itens": 48
+        },
+        {
+          "titulo": "Biossegurança",
+          "itens": 57
         }
       ],
-      "sumarioTitulo": "Os 14 capítulos",
+      "sumarioTitulo": "Os 13 capítulos",
       "conteudo": [
-        "585 questões no total (580 distintas; 5 repetidas entre capítulos)",
-        "Teoria organizada em 125 unidades, com texto didático por unidade",
-        "51 figuras e esquemas",
-        "Questões no formato Certo ou Errado com comentário e gabarito"
+        "734 questões no formato Certo ou Errado com comentário e gabarito",
+        "Teoria organizada em 119 unidades, com texto didático por unidade",
+        "48 figuras e esquemas"
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
       "modalidade": "Certo ou Errado"
@@ -267,7 +258,7 @@
       "area": "saude",
       "banca": "CEBRASPE",
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Nutricionista",
+      "cargo": "Cargo 20 – Nutricionista",
       "tipo": "Livro",
       "paginas": 258,
       "previa": "previews/especialista-ses-nutricionista-previa-v6.pdf",
@@ -395,12 +386,12 @@
           "sha256": "6b003492ad9bea978db4e436147025d453663f8a4caae32665c6ec550fd876f2"
         }
       ],
-      "descricaoCurta": "Psicologia: clínica, hospital e saúde mental no SUS, para o Cargo 111 (SES-DF · CEBRASPE).",
+      "descricaoCurta": "Psicologia: clínica, hospital e saúde mental no SUS, para o Cargo 21 (SES-DF · CEBRASPE).",
       "capa": "assets/capas/especialista-ses-psicologia-v4.jpg",
       "area": "saude",
       "banca": "CEBRASPE",
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Cargo 111 – Psicologia",
+      "cargo": "Cargo 21 – Psicólogo",
       "tipo": "Livro",
       "paginas": 429,
       "previa": "previews/especialista-ses-psicologia-previa-v6.pdf",
@@ -408,7 +399,7 @@
       "questoes": 492,
       "figuras": 131,
       "apresentacao": [
-        "Livro didático para Psicólogo (SES-DF, cargo 111), concursos da saúde. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 17 capítulos e 57 unidades."
+        "Livro didático para Psicólogo (SES-DF, cargo 21), concursos da saúde. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 17 capítulos e 57 unidades."
       ],
       "sumario": [
         {
@@ -505,19 +496,19 @@
           "sha256": "47ed080cf433fb3dfbee5c5eb0c22963f17588fccc2061eb9066fe234030a613"
         }
       ],
-      "descricaoCurta": "Serviço Social: fundamentos, políticas sociais e prática, para o Cargo 102 (SES-DF · CEBRASPE).",
+      "descricaoCurta": "Serviço Social: fundamentos, políticas sociais e prática, para o Cargo 3 (SES-DF · CEBRASPE).",
       "capa": "assets/capas/especialista-ses-assistente-social-v5.jpg",
       "area": "saude",
       "tipo": "Livro",
       "paginas": 241,
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Cargo 102 – Assistente Social",
+      "cargo": "Cargo 3 – Assistente Social",
       "banca": "CEBRASPE",
       "capitulos": 9,
       "questoes": 348,
       "figuras": 17,
       "apresentacao": [
-        "Livro didático para Assistente Social (SES-DF, cargo 102), itens reais do CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 9 capítulos e 34 unidades."
+        "Livro didático para Assistente Social (SES-DF, cargo 3), itens reais do CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 9 capítulos e 34 unidades."
       ],
       "sumario": [
         {
@@ -592,7 +583,7 @@
       "tipo": "Livro",
       "paginas": 429,
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Fisioterapeuta",
+      "cargo": "Cargo 17 – Fisioterapeuta",
       "banca": "CEBRASPE",
       "capitulos": 17,
       "questoes": 703,
@@ -703,7 +694,7 @@
       "area": "administracao-publica",
       "banca": "CEBRASPE",
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Administrador",
+      "cargo": "Cargo 1 – Administrador",
       "tipo": "Livro",
       "paginas": 197,
       "capitulos": 15,
@@ -796,11 +787,11 @@
       "ativo": true,
       "precoCentavos": 29900,
       "arquivos": [],
-      "descricaoCurta": "Biomédico (código 104): bioquímica, hematologia, imunologia, microbiologia, urinálise e métodos laboratoriais (CEBRASPE).",
+      "descricaoCurta": "Biomédico (cargo 6): bioquímica, hematologia, imunologia, microbiologia, urinálise e métodos laboratoriais (CEBRASPE).",
       "capa": "assets/capas/biomedicina-para-concursos-publicos.jpg",
       "area": "saude",
       "banca": "CEBRASPE",
-      "cargo": "Biomédico (código 104)",
+      "cargo": "Cargo 6 – Biomédico",
       "tipo": "Livro",
       "paginas": 180,
       "previa": "previews/biomedicina-para-concursos-publicos-previa-v2.pdf",
@@ -808,7 +799,7 @@
       "questoes": 287,
       "figuras": 23,
       "apresentacao": [
-        "Livro didático para Especialista em Saúde · Biomédico (código 104). Reúne teoria e 287 questões Certo ou Errado comentadas, 244 delas de provas reais, organizadas em 10 capítulos."
+        "Livro didático para Especialista em Saúde · Biomédico (cargo 6). Reúne teoria e 287 questões Certo ou Errado comentadas, 244 delas de provas reais, organizadas em 10 capítulos."
       ],
       "sumario": [
         {
@@ -849,7 +840,8 @@
         "23 figuras originais"
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
-      "modalidade": "Certo ou Errado"
+      "modalidade": "Certo ou Errado",
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal"
     },
     {
       "slug": "lingua-portuguesa-cebraspe",
@@ -945,7 +937,8 @@
         "Origem das questões: 127 autorais; 116 reais"
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
-      "modalidade": "Certo ou Errado"
+      "modalidade": "Certo ou Errado",
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal"
     },
     {
       "slug": "raciocinio-logico-matematico",
@@ -1036,7 +1029,8 @@
         "Origem das questões: 115 inéditas; 82 reais"
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
-      "modalidade": "Certo ou Errado"
+      "modalidade": "Certo ou Errado",
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal"
     },
     {
       "slug": "lodf-lc-840-2011",
@@ -1152,21 +1146,21 @@
         {
           "chave": "sus-para-concursos.pdf",
           "nome": "Livro completo",
-          "bytes": 2426555,
-          "sha256": "0e0430f69b57e9369283e0e009f8eb5512cb14b3076130d95852f6711dd89868"
+          "bytes": 2775469,
+          "sha256": "d8a2fdad37b87580b82785fdbc35a837e3313f4b7cec6497ac158bfad1d11527"
         }
       ],
       "descricaoCurta": "Sistema Único de Saúde: livro didático para concursos públicos.",
-      "capa": "assets/capas/sus-para-concursos-v5.jpg",
+      "capa": "assets/capas/sus-para-concursos-v6.jpg",
       "area": "saude",
       "tipo": "Livro",
-      "paginas": 349,
-      "previa": "previews/sus-para-concursos-previa-v6.pdf",
-      "capitulos": 9,
-      "questoes": 399,
-      "figuras": 42,
+      "paginas": 396,
+      "previa": "previews/sus-para-concursos-previa-v7.pdf",
+      "capitulos": 12,
+      "questoes": 486,
+      "figuras": 39,
       "apresentacao": [
-        "Livro didático para concursos públicos, Sistema Único de Saúde. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 9 capítulos e 41 unidades."
+        "Livro didático para concursos públicos, Sistema Único de Saúde. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 12 capítulos e 58 unidades."
       ],
       "sumario": [
         {
@@ -1182,43 +1176,57 @@
           "itens": 107
         },
         {
-          "titulo": "Lei 8.142/1990 e Financiamento do SUS",
-          "itens": 59
-        },
-        {
-          "titulo": "Controle Social e Resolução CNS 453/2012",
-          "itens": 60
+          "titulo": "Lei 8.142/1990, Participação da Comunidade e Financiamento",
+          "itens": 110
         },
         {
           "titulo": "Decreto 7.508/2011",
           "itens": 32
         },
         {
-          "titulo": "Determinantes Sociais da Saúde e ParticipaSUS",
+          "titulo": "Redes de Atenção à Saúde e Redes Temáticas",
+          "itens": 20
+        },
+        {
+          "titulo": "Constituição Federal: Seguridade Social, Saúde e Administração Pública",
           "itens": 14
         },
         {
-          "titulo": "Sistemas de Informação em Saúde",
-          "itens": 16
+          "titulo": "Legislação Distrital de Saúde",
+          "itens": 14
         },
         {
-          "titulo": "Gestão e modelo de atenção: pacto pela saúde, redes de atenção e atenção básica",
-          "itens": 16
+          "titulo": "Política Nacional de Atenção Básica",
+          "itens": 18
+        },
+        {
+          "titulo": "Políticas Nacionais de Saúde",
+          "itens": 20
+        },
+        {
+          "titulo": "Vigilância em Saúde e Sistemas de Informação",
+          "itens": 30
+        },
+        {
+          "titulo": "Planejamento e Financiamento do SUS",
+          "itens": 14
         }
       ],
-      "sumarioTitulo": "Os 9 capítulos",
+      "sumarioTitulo": "Os 12 capítulos",
       "conteudo": [
-        "Teoria organizada em 41 unidades, com texto didático por unidade",
-        "Quadros-resumo (47)",
+        "Teoria organizada em 58 unidades, com texto didático por unidade",
+        "Quadros-resumo",
         "Conceitos-chave por unidade",
         "Pontos de atenção (armadilhas de prova)",
         "Síntese ao fim das unidades",
-        "42 figuras e esquemas",
+        "39 figuras e esquemas",
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação (obra e página, ou norma) em parte das questões"
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
-      "modalidade": "Certo ou Errado"
+      "modalidade": "Certo ou Errado",
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "banca": "CEBRASPE"
     },
     {
       "slug": "especialista-ses-fonoaudiologia-questoes",
@@ -1233,7 +1241,7 @@
           "sha256": "3671d2557db955bf1b0189cd07d5519450a899a5f5bfb177f00443da02e95fb0"
         }
       ],
-      "descricaoCurta": "Fonoaudiologia, Cargo 110 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "descricaoCurta": "Fonoaudiologia, Cargo 18 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
       "capa": "assets/capas/especialista-ses-fonoaudiologia-questoes-v4.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
@@ -1244,13 +1252,13 @@
         "Fundamentação indicada em cada comentário"
       ],
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Cargo 110 – Fonoaudiólogo",
+      "cargo": "Cargo 18 – Fonoaudiólogo",
       "banca": "CEBRASPE",
       "previa": "previews/especialista-ses-fonoaudiologia-questoes-previa-v8.pdf",
       "capitulos": 7,
       "questoes": 410,
       "apresentacao": [
-        "Caderno de treinamento por questões para Fonoaudiólogo (SES-DF, cargo 110), banca CEBRASPE. São 404 questões Certo ou Errado com gabarito e comentário explicativo, em 7 capítulos."
+        "Caderno de treinamento por questões para Fonoaudiólogo (SES-DF, cargo 18), banca CEBRASPE. São 404 questões Certo ou Errado com gabarito e comentário explicativo, em 7 capítulos."
       ],
       "sumario": [
         {
@@ -1298,7 +1306,7 @@
           "sha256": "a88728b9f75535c14ce306a2f3194a465062bb22b8a5611ffdcd74e86c6efc18"
         }
       ],
-      "descricaoCurta": "Farmacêutico-Bioquímico, Cargo 106 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "descricaoCurta": "Farmacêutico-Bioquímico, Cargo 12 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
       "capa": "assets/capas/especialista-ses-farmaceutico-bioquimico-questoes-v4.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
@@ -1309,13 +1317,13 @@
         "Fundamentação indicada em cada comentário"
       ],
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Cargo 106 – Farmacêutico-Bioquímico",
+      "cargo": "Cargo 12 – Farmacêutico-Bioquímico – Farmácia",
       "banca": "CEBRASPE",
       "previa": "previews/especialista-ses-farmaceutico-bioquimico-questoes-previa-v8.pdf",
       "capitulos": 7,
       "questoes": 589,
       "apresentacao": [
-        "Caderno de treinamento por questões para Farmacêutico-Bioquímico (SES-DF, cargo 106), banca CEBRASPE. São 589 questões Certo ou Errado com gabarito e comentário explicativo, em 7 capítulos."
+        "Caderno de treinamento por questões para Farmacêutico-Bioquímico (SES-DF, cargo 12), banca CEBRASPE. São 589 questões Certo ou Errado com gabarito e comentário explicativo, em 7 capítulos."
       ],
       "sumario": [
         {
@@ -1373,7 +1381,7 @@
         "Questões no formato Certo ou Errado com comentário e gabarito"
       ],
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Médico-Veterinário",
+      "cargo": "Cargo 19 – Médico Veterinário",
       "banca": "CEBRASPE",
       "previa": "previews/especialista-ses-medico-veterinario-questoes-previa-v8.pdf",
       "capitulos": 14,
@@ -1467,7 +1475,7 @@
         "Origem das questões: 203 inéditas"
       ],
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Nutricionista",
+      "cargo": "Cargo 20 – Nutricionista",
       "banca": "CEBRASPE",
       "previa": "previews/especialista-ses-nutricionista-questoes-previa-v8.pdf",
       "capitulos": 5,
@@ -1513,7 +1521,7 @@
           "sha256": "8b9caa22a0d9c3cddb1ed251f4aee0326442199cbae6166a8f654cb4bf4475ca"
         }
       ],
-      "descricaoCurta": "Psicologia, Cargo 111 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "descricaoCurta": "Psicologia, Cargo 21 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
       "capa": "assets/capas/especialista-ses-psicologia-questoes-v3.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
@@ -1524,13 +1532,13 @@
         "Origem das questões: 176 reais; 141 autorais"
       ],
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Cargo 111 – Psicologia",
+      "cargo": "Cargo 21 – Psicólogo",
       "banca": "CEBRASPE",
       "previa": "previews/especialista-ses-psicologia-questoes-previa-v8.pdf",
       "capitulos": 11,
       "questoes": 492,
       "apresentacao": [
-        "Caderno de treinamento por questões para Psicólogo (SES-DF, cargo 111), concursos da saúde. São 317 questões Certo ou Errado com gabarito e comentário explicativo, em 11 capítulos."
+        "Caderno de treinamento por questões para Psicólogo (SES-DF, cargo 21), concursos da saúde. São 317 questões Certo ou Errado com gabarito e comentário explicativo, em 11 capítulos."
       ],
       "sumario": [
         {
@@ -1606,7 +1614,7 @@
         "Remissão \"Para revisar\" à unidade de teoria"
       ],
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Fisioterapeuta",
+      "cargo": "Cargo 17 – Fisioterapeuta",
       "banca": "CEBRASPE",
       "capitulos": 17,
       "questoes": 703,
@@ -1700,7 +1708,7 @@
           "sha256": "dea87b5d57cc5d7172b1ac0789757a60b6be32ab03f854c97ae8c25f019b5982"
         }
       ],
-      "descricaoCurta": "Serviço Social, Cargo 102 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
+      "descricaoCurta": "Serviço Social, Cargo 3 (SES-DF · CEBRASPE) — questões comentadas. Só questões, com gabarito e comentário em cada item.",
       "capa": "assets/capas/especialista-ses-assistente-social-questoes-v2.jpg",
       "area": "saude",
       "tipo": "Questões comentadas",
@@ -1711,12 +1719,12 @@
         "Fundamentação (obra e página, ou norma) em parte das questões"
       ],
       "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
-      "cargo": "Cargo 102 – Assistente Social",
+      "cargo": "Cargo 3 – Assistente Social",
       "banca": "CEBRASPE",
       "capitulos": 9,
       "questoes": 348,
       "apresentacao": [
-        "Caderno de treinamento por questões para Assistente Social (SES-DF, cargo 102). São 348 questões Certo ou Errado com gabarito e comentário explicativo, em 9 capítulos."
+        "Caderno de treinamento por questões para Assistente Social (SES-DF, cargo 3). São 348 questões Certo ou Errado com gabarito e comentário explicativo, em 9 capítulos."
       ],
       "sumario": [
         {
@@ -1825,12 +1833,13 @@
         }
       ],
       "sumarioTitulo": "Os 8 capítulos",
-      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal"
     },
     {
       "slug": "raciocinio-logico-matematico-questoes",
       "nome": "Concursos - Questões de Raciocínio Lógico e Matemático",
-      "ativo": true,
+      "ativo": false,
       "precoCentavos": 9900,
       "arquivos": [
         {
@@ -1887,7 +1896,8 @@
         }
       ],
       "sumarioTitulo": "Os 7 capítulos",
-      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal"
     },
     {
       "slug": "lodf-lc-840-2011-questoes",
@@ -2029,14 +2039,15 @@
         }
       ],
       "sumarioTitulo": "Os 9 capítulos",
-      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal"
     },
     {
       "slug": "direitos-humanos",
       "nome": "Direitos Humanos",
       "categoria": "apostilas",
       "autor": "Ravan Leão",
-      "ativo": true,
+      "ativo": false,
       "precoCentavos": 29900,
       "arquivos": [],
       "descricaoCurta": "Direitos Humanos: teoria completa em 16 capítulos, da teoria às questões comentadas, para carreiras policiais, tribunais e concursos públicos, no estilo Cebraspe.",
@@ -2065,7 +2076,7 @@
       "nome": "Direitos Humanos - Questões Comentadas",
       "categoria": "apostilas",
       "autor": "Ravan Leão",
-      "ativo": true,
+      "ativo": false,
       "precoCentavos": null,
       "arquivos": [],
       "descricaoCurta": "Direitos Humanos - Questões Comentadas: 389 questões (378 Certo ou Errado e 11 de múltipla escolha) com gabarito e comentário logo após cada item, no estilo Cebraspe, para carreiras policiais e concursos públicos.",
@@ -2183,15 +2194,56 @@
       "banca": "CEBRASPE",
       "questoes": 112,
       "apresentacao": [
-        "Livro de conhecimentos complementares para concursos públicos, Noções de Primeiros Socorros. Reúne teoria e 112 questões comentadas no padrão CEBRASPE, com gabarito e comentário logo após cada item."
+        "Livro de conhecimentos complementares para concursos públicos, Noções de Primeiros Socorros. Reúne teoria e 112 questões Certo ou Errado comentadas no padrão CEBRASPE, organizadas em 8 capítulos e 19 unidades."
       ],
       "conteudo": [
-        "Teoria e questões no padrão CEBRASPE",
-        "112 questões comentadas",
+        "Teoria organizada em 19 unidades, com conceitos-chave, quadros, pontos de atenção e síntese",
+        "15 figuras e esquemas",
+        "112 questões no formato Certo ou Errado com comentário",
         "Gabarito e comentário logo após cada item",
         "Atualizado com as leis atuais"
       ],
-      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "modalidade": "Certo ou Errado",
+      "capitulos": 8,
+      "paginas": 96,
+      "figuras": 15,
+      "sumarioTitulo": "Os 8 capítulos",
+      "sumario": [
+        {
+          "titulo": "Cuidados iniciais com a vítima e acionamento do socorro especializado",
+          "itens": 20
+        },
+        {
+          "titulo": "Engasgo: obstrução das vias aéreas por corpo estranho",
+          "itens": 14
+        },
+        {
+          "titulo": "Sangramentos e choque",
+          "itens": 11
+        },
+        {
+          "titulo": "Fraturas e outras lesões de ossos e articulações",
+          "itens": 13
+        },
+        {
+          "titulo": "Queimaduras",
+          "itens": 13
+        },
+        {
+          "titulo": "Desmaio e convulsões",
+          "itens": 10
+        },
+        {
+          "titulo": "Intoxicações",
+          "itens": 8
+        },
+        {
+          "titulo": "Suporte básico de vida e parada cardiorrespiratória",
+          "itens": 23
+        }
+      ]
     },
     {
       "slug": "lodf-politicas-mulheres",
@@ -2217,15 +2269,68 @@
       "banca": "CEBRASPE",
       "questoes": 275,
       "apresentacao": [
-        "Livro de Legislação do DF para concursos públicos, LODF e Políticas para as Mulheres. Reúne teoria comentada e 275 questões de concursos no estilo CEBRASPE, com gabarito e comentário logo após cada item."
+        "Livro de Legislação do DF para concursos públicos, LODF e Políticas para as Mulheres. Reúne teoria comentada e 275 questões Certo ou Errado no estilo CEBRASPE, organizadas em 11 capítulos e 46 unidades."
       ],
       "conteudo": [
-        "Teoria comentada",
-        "275 questões comentadas",
+        "Teoria comentada organizada em 46 unidades",
+        "18 figuras e esquemas",
+        "275 questões no formato Certo ou Errado com comentário",
         "Gabarito e comentário logo após cada item",
         "Atualizado com as leis atuais"
       ],
-      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "modalidade": "Certo ou Errado",
+      "capitulos": 11,
+      "paginas": 246,
+      "figuras": 18,
+      "sumarioTitulo": "Os 11 capítulos",
+      "sumario": [
+        {
+          "titulo": "Fundamentos e organização do Distrito Federal",
+          "itens": 45
+        },
+        {
+          "titulo": "Competências e vedações do Distrito Federal",
+          "itens": 24
+        },
+        {
+          "titulo": "Administração pública na LODF",
+          "itens": 34
+        },
+        {
+          "titulo": "Servidores públicos e bens do Distrito Federal",
+          "itens": 22
+        },
+        {
+          "titulo": "Poder Legislativo e fiscalização",
+          "itens": 43
+        },
+        {
+          "titulo": "Poder Executivo, funções essenciais à Justiça e segurança pública",
+          "itens": 6
+        },
+        {
+          "titulo": "Tributação e orçamento do Distrito Federal (arts. 125 a 157)",
+          "itens": 27
+        },
+        {
+          "titulo": "Ordem econômica do Distrito Federal (arts. 158 a 199)",
+          "itens": 20
+        },
+        {
+          "titulo": "Realidade do Distrito Federal e da RIDE",
+          "itens": 14
+        },
+        {
+          "titulo": "Políticas distritais para as mulheres",
+          "itens": 16
+        },
+        {
+          "titulo": "Lei Maria da Penha (Lei nº 11.340/2006)",
+          "itens": 24
+        }
+      ]
     }
   ]
 }

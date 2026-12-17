@@ -211,17 +211,6 @@ export default [
     ]
   },
   {
-    "slug": "raciocinio-logico-matematico-questoes",
-    "title": "Concursos - Questões de Raciocínio Lógico e Matemático",
-    "priceCents": 9900,
-    "files": [
-      {
-        "key": "raciocinio-logico-matematico-questoes.pdf",
-        "name": "Livro de questões"
-      }
-    ]
-  },
-  {
     "slug": "sus-para-concursos-questoes",
     "title": "Saúde Pública - Questões do Sistema Único de Saúde",
     "priceCents": 19900,
