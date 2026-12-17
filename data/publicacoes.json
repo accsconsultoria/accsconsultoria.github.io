@@ -17,7 +17,7 @@
           "sha256": "8b3469c66d3c776f51c909ecab508c5ee5a6e13b62e7300089e3a331fa40c43c"
         }
       ],
-      "descricaoCurta": "Especialista SES - Fonoaudiologia: 7 capítulos com 421 questões Certo ou Errado comentadas.",
+      "descricaoCurta": "Especialista SES - Fonoaudiologia: 7 capítulos com 391 questões Certo ou Errado comentadas.",
       "conteudo": [
         "Teoria organizada em 40 unidades, com texto didático por unidade",
         "40 figuras e esquemas",
@@ -25,7 +25,7 @@
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação indicada em cada comentário"
       ],
-      "capa": "assets/capas/especialista-ses-fonoaudiologia-v5.jpg",
+      "capa": "assets/capas/especialista-ses-fonoaudiologia-v6.jpg",
       "previa": "previews/especialista-ses-fonoaudiologia-previa-v6.pdf",
       "destaque": false,
       "lancamento": false,
@@ -37,7 +37,7 @@
       "capitulos": 7,
       "areasConhecimento": 7,
       "modalidade": "Certo ou Errado",
-      "questoes": 421,
+      "questoes": 391,
       "paginas": 362,
       "apresentacao": [
         "Livro didático para Fonoaudiólogo (SES-DF, cargo 110), banca CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 7 capítulos e 40 unidades."
@@ -1041,7 +1041,7 @@
     {
       "slug": "lodf-lc-840-2011",
       "nome": "Legislação do DF - LODF e LC 840/2011",
-      "ativo": true,
+      "ativo": false,
       "precoCentavos": 9900,
       "arquivos": [
         {
@@ -1157,13 +1157,13 @@
         }
       ],
       "descricaoCurta": "Sistema Único de Saúde: livro didático para concursos públicos.",
-      "capa": "assets/capas/sus-para-concursos-v4.jpg",
+      "capa": "assets/capas/sus-para-concursos-v5.jpg",
       "area": "saude",
       "tipo": "Livro",
       "paginas": 349,
       "previa": "previews/sus-para-concursos-previa-v5.pdf",
       "capitulos": 9,
-      "questoes": 411,
+      "questoes": 399,
       "figuras": 42,
       "apresentacao": [
         "Livro didático para concursos públicos, Sistema Único de Saúde. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 9 capítulos e 41 unidades."
@@ -1215,8 +1215,7 @@
         "Síntese ao fim das unidades",
         "42 figuras e esquemas",
         "Questões no formato Certo ou Errado com comentário e gabarito",
-        "Fundamentação (obra e página, ou norma) em parte das questões",
-        "Origem das questões: 175 inéditas; 236 reais"
+        "Fundamentação (obra e página, ou norma) em parte das questões"
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
       "modalidade": "Certo ou Errado"
@@ -1893,7 +1892,7 @@
     {
       "slug": "lodf-lc-840-2011-questoes",
       "nome": "Legislação do DF - Questões de LODF e LC 840/2011",
-      "ativo": true,
+      "ativo": false,
       "precoCentavos": 19900,
       "arquivos": [
         {
@@ -2157,6 +2156,52 @@
         "635 questões no formato Certo ou Errado com comentário",
         "Origem das questões: 522 de provas reais",
         "Gabarito e comentário logo após cada item"
+      ],
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
+    },
+    {
+      "slug": "nocoes-de-primeiros-socorros",
+      "nome": "Noções de Primeiros Socorros",
+      "ativo": true,
+      "precoCentavos": 19900,
+      "arquivos": [],
+      "descricaoCurta": "Noções de Primeiros Socorros: teoria e 112 questões comentadas no padrão CEBRASPE, atualizado com as leis atuais.",
+      "capa": "assets/capas/nocoes-de-primeiros-socorros.jpg",
+      "area": "saude",
+      "tipo": "Livro",
+      "banca": "CEBRASPE",
+      "questoes": 112,
+      "apresentacao": [
+        "Livro de conhecimentos complementares para concursos públicos, Noções de Primeiros Socorros. Reúne teoria e 112 questões comentadas no padrão CEBRASPE, com gabarito e comentário logo após cada item."
+      ],
+      "conteudo": [
+        "Teoria e questões no padrão CEBRASPE",
+        "112 questões comentadas",
+        "Gabarito e comentário logo após cada item",
+        "Atualizado com as leis atuais"
+      ],
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
+    },
+    {
+      "slug": "lodf-politicas-para-as-mulheres",
+      "nome": "Legislação do DF - LODF e Políticas para as Mulheres",
+      "ativo": true,
+      "precoCentavos": 19900,
+      "arquivos": [],
+      "descricaoCurta": "Lei Orgânica do DF e Políticas para as Mulheres: teoria comentada e 275 questões de concursos.",
+      "capa": "assets/capas/lodf-politicas-para-as-mulheres.jpg",
+      "area": "direito",
+      "tipo": "Livro",
+      "banca": "CEBRASPE",
+      "questoes": 275,
+      "apresentacao": [
+        "Livro de Legislação do DF para concursos públicos, LODF e Políticas para as Mulheres. Reúne teoria comentada e 275 questões de concursos no estilo CEBRASPE, com gabarito e comentário logo após cada item."
+      ],
+      "conteudo": [
+        "Teoria comentada",
+        "275 questões comentadas",
+        "Gabarito e comentário logo após cada item",
+        "Atualizado com as leis atuais"
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
     }

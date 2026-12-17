@@ -7,7 +7,7 @@
       "categoria": "apostilas",
       "autor": "",
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
-      "descricaoCurta": "Especialista SES - Fonoaudiologia: 7 capítulos com 421 questões Certo ou Errado comentadas.",
+      "descricaoCurta": "Especialista SES - Fonoaudiologia: 7 capítulos com 391 questões Certo ou Errado comentadas.",
       "conteudo": [
         "Teoria organizada em 40 unidades, com texto didático por unidade",
         "40 figuras e esquemas",
@@ -15,7 +15,7 @@
         "Questões no formato Certo ou Errado com comentário e gabarito",
         "Fundamentação indicada em cada comentário"
       ],
-      "capa": "assets/capas/especialista-ses-fonoaudiologia-v5.jpg",
+      "capa": "assets/capas/especialista-ses-fonoaudiologia-v6.jpg",
       "previa": "previews/especialista-ses-fonoaudiologia-previa-v6.pdf",
       "destaque": false,
       "lancamento": false,
@@ -27,7 +27,7 @@
       "capitulos": 7,
       "areasConhecimento": 7,
       "modalidade": "Certo ou Errado",
-      "questoes": 421,
+      "questoes": 391,
       "paginas": 362,
       "apresentacao": [
         "Livro didático para Fonoaudiólogo (SES-DF, cargo 110), banca CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 7 capítulos e 40 unidades."
@@ -947,112 +947,16 @@
       "preco": "R$ 99,00"
     },
     {
-      "slug": "lodf-lc-840-2011",
-      "nome": "Legislação do DF - LODF e LC 840/2011",
-      "descricaoCurta": "Lei Orgânica do DF e LC 840/2011: teoria comentada e questões reais de concursos.",
-      "capa": "assets/capas/lodf-lc-840-2011-v4.jpg",
-      "area": "direito",
-      "tipo": "Livro",
-      "paginas": 517,
-      "previa": "previews/lodf-lc-840-2011-previa-v5.pdf",
-      "capitulos": 16,
-      "questoes": 494,
-      "figuras": 11,
-      "apresentacao": [
-        "Livro didático para servidores e concursos do Distrito Federal, LODF e LC 840/2011. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 16 capítulos e 77 unidades."
-      ],
-      "sumario": [
-        {
-          "titulo": "Fundamentos e organização do Distrito Federal",
-          "itens": 45
-        },
-        {
-          "titulo": "Competências e vedações do Distrito Federal",
-          "itens": 24
-        },
-        {
-          "titulo": "Administração pública na LODF",
-          "itens": 34
-        },
-        {
-          "titulo": "Servidores públicos e bens do Distrito Federal",
-          "itens": 22
-        },
-        {
-          "titulo": "Poder Legislativo e fiscalização",
-          "itens": 43
-        },
-        {
-          "titulo": "Poder Executivo, funções essenciais à Justiça e segurança pública",
-          "itens": 6
-        },
-        {
-          "titulo": "Saúde na Lei Orgânica do Distrito Federal",
-          "itens": 18
-        },
-        {
-          "titulo": "LC 840/2011: cargos, provimento, estágio probatório e estabilidade",
-          "itens": 92
-        },
-        {
-          "titulo": "LC 840/2011: remanejamentos, substituição, acumulação e vacância",
-          "itens": 12
-        },
-        {
-          "titulo": "LC 840/2011: carreiras, regime e jornada de trabalho",
-          "itens": 19
-        },
-        {
-          "titulo": "LC 840/2011: sistema remuneratório",
-          "itens": 33
-        },
-        {
-          "titulo": "LC 840/2011: férias, licenças, afastamentos, tempo de serviço e petição",
-          "itens": 26
-        },
-        {
-          "titulo": "LC 840/2011: deveres, responsabilidades e infrações disciplinares",
-          "itens": 55
-        },
-        {
-          "titulo": "LC 840/2011: sanções disciplinares, prescrição e excludentes",
-          "itens": 31
-        },
-        {
-          "titulo": "LC 840/2011: processos de apuração de infração disciplinar",
-          "itens": 28
-        },
-        {
-          "titulo": "LC 840/2011: seguridade social do servidor e disposições finais",
-          "itens": 6
-        }
-      ],
-      "sumarioTitulo": "Os 16 capítulos",
-      "conteudo": [
-        "Teoria organizada em 77 unidades, com texto didático por unidade",
-        "Quadros-resumo (3)",
-        "Conceitos-chave por unidade",
-        "Pontos de atenção (armadilhas de prova)",
-        "Síntese ao fim das unidades",
-        "11 figuras e esquemas",
-        "Questões no formato Certo ou Errado com comentário e gabarito",
-        "Origem das questões: 476 reais; 18 autorais"
-      ],
-      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
-      "modalidade": "Certo ou Errado",
-      "preco": "R$ 99,00"
-    },
-    {
       "slug": "sus-para-concursos",
       "nome": "Saúde Pública - Sistema Único de Saúde",
       "descricaoCurta": "Sistema Único de Saúde: livro didático para concursos públicos.",
-      "capa": "assets/capas/sus-para-concursos-v4.jpg",
+      "capa": "assets/capas/sus-para-concursos-v5.jpg",
       "area": "saude",
       "tipo": "Livro",
       "paginas": 349,
       "previa": "previews/sus-para-concursos-previa-v5.pdf",
       "capitulos": 9,
-      "questoes": 411,
+      "questoes": 399,
       "figuras": 42,
       "apresentacao": [
         "Livro didático para concursos públicos, Sistema Único de Saúde. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 9 capítulos e 41 unidades."
@@ -1104,8 +1008,7 @@
         "Síntese ao fim das unidades",
         "42 figuras e esquemas",
         "Questões no formato Certo ou Errado com comentário e gabarito",
-        "Fundamentação (obra e página, ou norma) em parte das questões",
-        "Origem das questões: 175 inéditas; 236 reais"
+        "Fundamentação (obra e página, ou norma) em parte das questões"
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
       "modalidade": "Certo ou Errado",
@@ -1700,67 +1603,6 @@
       "preco": "R$ 99,00"
     },
     {
-      "slug": "lodf-lc-840-2011-questoes",
-      "nome": "Legislação do DF - Questões de LODF e LC 840/2011",
-      "descricaoCurta": "LODF e LC 840/2011 para concursos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
-      "capa": "assets/capas/lodf-lc-840-2011-questoes-v4.jpg",
-      "area": "direito",
-      "tipo": "Questões comentadas",
-      "modalidade": "Certo ou Errado",
-      "paginas": 350,
-      "conteudo": [
-        "Questões no formato Certo ou Errado com comentário e gabarito",
-        "Origem das questões: 476 reais; 18 autorais"
-      ],
-      "previa": "previews/lodf-lc-840-2011-questoes-previa-v8.pdf",
-      "capitulos": 9,
-      "questoes": 494,
-      "apresentacao": [
-        "Caderno de treinamento por questões para servidores e concursos do Distrito Federal, LODF e LC 840/2011. São 494 questões Certo ou Errado com gabarito e comentário explicativo, em 9 capítulos."
-      ],
-      "sumario": [
-        {
-          "titulo": "LODF: fundamentos e competências do Distrito Federal",
-          "itens": 69
-        },
-        {
-          "titulo": "LODF: administração pública, servidores e bens",
-          "itens": 56
-        },
-        {
-          "titulo": "LODF: Poderes Legislativo e Executivo",
-          "itens": 49
-        },
-        {
-          "titulo": "LODF: saúde",
-          "itens": 18
-        },
-        {
-          "titulo": "LC 840/2011: cargos, provimento e movimentação",
-          "itens": 104
-        },
-        {
-          "titulo": "LC 840/2011: carreiras, jornada e remuneração",
-          "itens": 52
-        },
-        {
-          "titulo": "LC 840/2011: férias, licenças, afastamentos e seguridade",
-          "itens": 32
-        },
-        {
-          "titulo": "LC 840/2011: deveres, responsabilidades e infrações",
-          "itens": 55
-        },
-        {
-          "titulo": "LC 840/2011: sanções e processo disciplinar",
-          "itens": 59
-        }
-      ],
-      "sumarioTitulo": "Os 9 capítulos",
-      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
-      "preco": "R$ 199,00"
-    },
-    {
       "slug": "sus-para-concursos-questoes",
       "nome": "Saúde Pública - Questões do Sistema Único de Saúde",
       "descricaoCurta": "Sistema Único de Saúde para concursos — questões comentadas. Só questões, com gabarito e comentário em cada item.",
@@ -1944,6 +1786,48 @@
       ],
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
       "preco": "R$ 299,00"
+    },
+    {
+      "slug": "nocoes-de-primeiros-socorros",
+      "nome": "Noções de Primeiros Socorros",
+      "descricaoCurta": "Noções de Primeiros Socorros: teoria e 112 questões comentadas no padrão CEBRASPE, atualizado com as leis atuais.",
+      "capa": "assets/capas/nocoes-de-primeiros-socorros.jpg",
+      "area": "saude",
+      "tipo": "Livro",
+      "banca": "CEBRASPE",
+      "questoes": 112,
+      "apresentacao": [
+        "Livro de conhecimentos complementares para concursos públicos, Noções de Primeiros Socorros. Reúne teoria e 112 questões comentadas no padrão CEBRASPE, com gabarito e comentário logo após cada item."
+      ],
+      "conteudo": [
+        "Teoria e questões no padrão CEBRASPE",
+        "112 questões comentadas",
+        "Gabarito e comentário logo após cada item",
+        "Atualizado com as leis atuais"
+      ],
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
+      "preco": "R$ 199,00"
+    },
+    {
+      "slug": "lodf-politicas-para-as-mulheres",
+      "nome": "Legislação do DF - LODF e Políticas para as Mulheres",
+      "descricaoCurta": "Lei Orgânica do DF e Políticas para as Mulheres: teoria comentada e 275 questões de concursos.",
+      "capa": "assets/capas/lodf-politicas-para-as-mulheres.jpg",
+      "area": "direito",
+      "tipo": "Livro",
+      "banca": "CEBRASPE",
+      "questoes": 275,
+      "apresentacao": [
+        "Livro de Legislação do DF para concursos públicos, LODF e Políticas para as Mulheres. Reúne teoria comentada e 275 questões de concursos no estilo CEBRASPE, com gabarito e comentário logo após cada item."
+      ],
+      "conteudo": [
+        "Teoria comentada",
+        "275 questões comentadas",
+        "Gabarito e comentário logo após cada item",
+        "Atualizado com as leis atuais"
+      ],
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
+      "preco": "R$ 199,00"
     }
   ]
 }

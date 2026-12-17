@@ -112,17 +112,6 @@ export default [
     ]
   },
   {
-    "slug": "lodf-lc-840-2011",
-    "title": "Legislação do DF - LODF e LC 840/2011",
-    "priceCents": 9900,
-    "files": [
-      {
-        "key": "lodf-lc-840-2011.pdf",
-        "name": "Livro completo"
-      }
-    ]
-  },
-  {
     "slug": "sus-para-concursos",
     "title": "Saúde Pública - Sistema Único de Saúde",
     "priceCents": 9900,
@@ -228,17 +217,6 @@ export default [
     "files": [
       {
         "key": "raciocinio-logico-matematico-questoes.pdf",
-        "name": "Livro de questões"
-      }
-    ]
-  },
-  {
-    "slug": "lodf-lc-840-2011-questoes",
-    "title": "Legislação do DF - Questões de LODF e LC 840/2011",
-    "priceCents": 19900,
-    "files": [
-      {
-        "key": "lodf-lc-840-2011-questoes.pdf",
         "name": "Livro de questões"
       }
     ]

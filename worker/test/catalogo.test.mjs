@@ -66,7 +66,9 @@ describe("Catálogo único — fonte e derivados", () => {
       "direitos-humanos-questoes": null, // série Ravan Leão: preço ainda não informado
       "direitos-humanos": 29900, // Série Ravan Leão: R$ 299,00 informado pelo proprietário; só vende online quando o PDF estiver no R2
       "biomedicina-para-concursos-publicos": 29900, // R$ 299,00 informado pelo proprietário; só vende online quando o PDF estiver no R2
-      "conhecimentos-pedagogicos-sedf": 29900 // R$ 299,00 informado pelo proprietário; só vende online quando o PDF estiver no R2
+      "conhecimentos-pedagogicos-sedf": 29900, // R$ 299,00 informado pelo proprietário; só vende online quando o PDF estiver no R2
+      "nocoes-de-primeiros-socorros": 19900, // R$ 199,00 informado pelo proprietário; só vende online quando o PDF estiver no R2
+      "lodf-politicas-para-as-mulheres": 19900 // R$ 199,00 informado pelo proprietário; substitui LODF e LC 840/2011 (desativado)
     };
     assert.deepEqual(Object.fromEntries(fonte.map((p) => [p.slug, p.precoCentavos])), PRECOS);
     const fono = fonte.find((p) => p.slug === "especialista-ses-fonoaudiologia");
@@ -79,7 +81,7 @@ describe("Catálogo único — fonte e derivados", () => {
     assert.equal(fonte.find((p) => p.slug === "especialista-ses-administrador").arquivos.length, 1, "PDF do Administrador enviado ao R2 em 03/12");
     const farm = fonte.find((p) => p.slug === "especialista-ses-farmaceutico-bioquimico");
     assert.deepEqual(farm.slugsAnteriores, ["farmaceutico-bioquimico"], "links antigos do Farmacêutico continuam valendo");
-    assert.deepEqual(catalogoGerado.map((p) => p.slug), Object.keys(PRECOS).filter((s) => PRECOS[s] && fonte.find((p) => p.slug === s).arquivos.length), "o Worker vende só o que tem preço e PDF");
+    assert.deepEqual(catalogoGerado.map((p) => p.slug), Object.keys(PRECOS).filter((s) => { const p = fonte.find((x) => x.slug === s); return p.ativo && PRECOS[s] && p.arquivos.length; }), "o Worker vende só o que está ativo e tem preço e PDF");
   });
 
   test("vitrine: só ativos, na ordem da fonte, sem campos privados e com preço formatado dos centavos", () => {
