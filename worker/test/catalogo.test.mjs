@@ -50,7 +50,7 @@ describe("Catálogo único — fonte e derivados", () => {
     const fonte = lerFonte().publicacoes;
     // Informado pelo proprietário: teoria de profissão R$ 299,00; LODF, SUS, Língua Portuguesa e Raciocínio Lógico R$ 99,00.
     const PRECOS = {
-      "especialista-ses-fonoaudiologia": 29900, "especialista-ses-farmaceutico-bioquimico": 29900,
+      "especialista-ses-fonoaudiologia": 29900, "especialista-ses-farmaceutico-bioquimico-farmacia": 29900, "especialista-ses-farmaceutico-bioquimico-laboratorio": 29900,
       "especialista-ses-medico-veterinario": 29900, "especialista-ses-nutricionista": 29900,
       "especialista-ses-psicologia": 29900, "especialista-ses-assistente-social": 29900,
       "especialista-ses-fisioterapeuta": 29900, "especialista-ses-administrador": 29900,
@@ -79,8 +79,8 @@ describe("Catálogo único — fonte e derivados", () => {
     // Os PDFs estão soltos na raiz do bucket com o nome do slug (lista de objetos do R2 informada pelo proprietário).
     for (const p of fonte.filter((x) => x.arquivos.length)) assert.deepEqual(p.arquivos.map((a) => a.chave), [`${p.slug}.pdf`], p.slug);
     assert.equal(fonte.find((p) => p.slug === "especialista-ses-administrador").arquivos.length, 1, "PDF do Administrador enviado ao R2 em 03/12");
-    const farm = fonte.find((p) => p.slug === "especialista-ses-farmaceutico-bioquimico");
-    assert.deepEqual(farm.slugsAnteriores, ["farmaceutico-bioquimico"], "links antigos do Farmacêutico continuam valendo");
+    const farm = fonte.find((p) => p.slug === "especialista-ses-farmaceutico-bioquimico-farmacia");
+    assert.deepEqual(farm.slugsAnteriores, ["farmaceutico-bioquimico", "especialista-ses-farmaceutico-bioquimico"], "links antigos do Farmacêutico continuam valendo");
     assert.deepEqual(catalogoGerado.map((p) => p.slug), Object.keys(PRECOS).filter((s) => { const p = fonte.find((x) => x.slug === s); return p.ativo && PRECOS[s] && p.arquivos.length; }), "o Worker vende só o que está ativo e tem preço e PDF");
   });
 

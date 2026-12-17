@@ -13,12 +13,23 @@ export default [
     ]
   },
   {
-    "slug": "especialista-ses-farmaceutico-bioquimico",
-    "title": "Especialista SES - Farmacêutico-Bioquímico",
+    "slug": "especialista-ses-farmaceutico-bioquimico-farmacia",
+    "title": "Especialista SES - Farmacêutico-Bioquímico – Farmácia",
     "priceCents": 29900,
     "files": [
       {
-        "key": "especialista-ses-farmaceutico-bioquimico.pdf",
+        "key": "especialista-ses-farmaceutico-bioquimico-farmacia.pdf",
+        "name": "Livro completo"
+      }
+    ]
+  },
+  {
+    "slug": "especialista-ses-farmaceutico-bioquimico-laboratorio",
+    "title": "Especialista SES - Farmacêutico-Bioquímico – Laboratório",
+    "priceCents": 29900,
+    "files": [
+      {
+        "key": "especialista-ses-farmaceutico-bioquimico-laboratorio.pdf",
         "name": "Livro completo"
       }
     ]
@@ -129,17 +140,6 @@ export default [
     "files": [
       {
         "key": "especialista-ses-fonoaudiologia-questoes.pdf",
-        "name": "Livro de questões"
-      }
-    ]
-  },
-  {
-    "slug": "especialista-ses-farmaceutico-bioquimico-questoes",
-    "title": "Especialista SES - Questões de Farmacêutico-Bioquímico",
-    "priceCents": 19900,
-    "files": [
-      {
-        "key": "especialista-ses-farmaceutico-bioquimico-questoes.pdf",
         "name": "Livro de questões"
       }
     ]

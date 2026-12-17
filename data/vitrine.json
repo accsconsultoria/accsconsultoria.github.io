@@ -63,25 +63,24 @@
       "preco": "R$ 299,00"
     },
     {
-      "slug": "especialista-ses-farmaceutico-bioquimico",
+      "slug": "especialista-ses-farmaceutico-bioquimico-farmacia",
       "slugsAnteriores": [
-        "farmaceutico-bioquimico"
+        "farmaceutico-bioquimico",
+        "especialista-ses-farmaceutico-bioquimico"
       ],
-      "nome": "Especialista SES - Farmacêutico-Bioquímico",
+      "nome": "Especialista SES - Farmacêutico-Bioquímico – Farmácia",
       "categoria": "livros-digitais",
       "autor": "",
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
-      "descricaoCurta": "Especialista SES - Farmacêutico-Bioquímico: preparação com 622 itens Certo ou Errado comentados.",
+      "descricaoCurta": "Farmacêutico-Bioquímico – Farmácia (cargo 12): assistência farmacêutica, farmacologia e legislação, com 581 questões Certo ou Errado comentadas.",
       "conteudo": [
-        "622 questões no total (589 distintas; 33 repetidas entre capítulos)",
-        "Teoria organizada em 40 unidades, com texto didático por unidade",
-        "Síntese ao fim das unidades",
-        "96 figuras e esquemas",
-        "Simulado",
-        "Questões no formato Certo ou Errado com comentário e gabarito",
-        "Fundamentação indicada em cada comentário"
+        "Assistência farmacêutica, farmacologia e legislação, conforme o conteúdo programático do cargo",
+        "Teoria organizada em 38 unidades, com texto didático por unidade",
+        "90 figuras e esquemas",
+        "581 questões no formato Certo ou Errado com comentário",
+        "Gabarito e comentário logo após cada item"
       ],
-      "capa": "assets/capas/especialista-ses-farmaceutico-bioquimico-v5.jpg",
+      "capa": "assets/capas/especialista-ses-farmaceutico-bioquimico-v6.jpg",
       "previa": "previews/especialista-ses-farmaceutico-bioquimico-previa-v6.pdf",
       "destaque": false,
       "lancamento": false,
@@ -91,42 +90,100 @@
       "cargo": "Cargo 12 – Farmacêutico-Bioquímico – Farmácia",
       "banca": "CEBRASPE",
       "capitulos": 7,
-      "questoes": 622,
-      "paginas": 435,
-      "figuras": 96,
+      "questoes": 581,
+      "paginas": 413,
+      "figuras": 90,
       "modalidade": "Certo ou Errado",
       "apresentacao": [
-        "Livro didático para Farmacêutico-Bioquímico (SES-DF, cargo 12), banca CEBRASPE. Reúne teoria objetiva, quadros e questões Certo ou Errado comentadas, organizadas em 7 capítulos e 40 unidades."
+        "Livro didático para Farmacêutico-Bioquímico – Farmácia (SES-DF, cargo 12), banca CEBRASPE. Reúne teoria e 581 questões Certo ou Errado comentadas, organizadas em 7 capítulos e 38 unidades."
       ],
       "sumarioTitulo": "Os 7 capítulos",
       "sumario": [
         {
-          "titulo": "Fundamentos da Profissão",
-          "itens": 99
+          "titulo": "Legislação profissional e ética farmacêutica",
+          "itens": 78
         },
         {
-          "titulo": "Assistência Farmacêutica",
-          "itens": 101
+          "titulo": "SUS e políticas farmacêuticas",
+          "itens": 30
         },
         {
-          "titulo": "Farmacologia",
-          "itens": 145
-        },
-        {
-          "titulo": "Farmacotécnica",
+          "titulo": "Farmacotécnica e manipulação",
           "itens": 67
         },
         {
-          "titulo": "Farmácia Hospitalar",
-          "itens": 72
+          "titulo": "Farmacologia",
+          "itens": 159
         },
         {
-          "titulo": "Vigilância Sanitária e Qualidade",
-          "itens": 77
+          "titulo": "Assistência farmacêutica, dispensação e cuidado",
+          "itens": 142
         },
         {
-          "titulo": "Revisão e Consolidação",
-          "itens": 61
+          "titulo": "Qualidade, segurança e vigilância",
+          "itens": 46
+        },
+        {
+          "titulo": "Revisão e consolidação",
+          "itens": 59
+        }
+      ],
+      "preco": "R$ 299,00"
+    },
+    {
+      "slug": "especialista-ses-farmaceutico-bioquimico-laboratorio",
+      "nome": "Especialista SES - Farmacêutico-Bioquímico – Laboratório",
+      "descricaoCurta": "Farmacêutico-Bioquímico – Laboratório (cargo 13): análises clínicas, hemoterapia, biossegurança e legislação (CEBRASPE).",
+      "capa": "assets/capas/especialista-ses-farmaceutico-bioquimico-laboratorio.jpg",
+      "previa": "previews/especialista-ses-farmaceutico-bioquimico-laboratorio-previa.pdf",
+      "area": "saude",
+      "concurso": "SES-DF — Secretaria de Estado de Saúde do Distrito Federal",
+      "cargo": "Cargo 13 – Farmacêutico-Bioquímico – Laboratório",
+      "banca": "CEBRASPE",
+      "tipo": "Livro",
+      "modalidade": "Certo ou Errado",
+      "questoes": 207,
+      "apresentacao": [
+        "Livro didático para Especialista em Saúde · Farmacêutico-Bioquímico – Laboratório (SES-DF, cargo 13), conforme o conteúdo programático do cargo. Reúne teoria e 207 questões Certo ou Errado comentadas, organizadas em 7 capítulos e 26 unidades."
+      ],
+      "conteudo": [
+        "Análises clínicas, hemoterapia, biossegurança e legislação",
+        "Teoria organizada em 26 unidades, com texto didático por unidade",
+        "207 questões no formato Certo ou Errado com comentário",
+        "Gabarito e comentário logo após cada item"
+      ],
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido.",
+      "capitulos": 7,
+      "paginas": 165,
+      "sumarioTitulo": "Os 7 capítulos",
+      "sumario": [
+        {
+          "titulo": "Legislação Profissional e Ética",
+          "itens": 19
+        },
+        {
+          "titulo": "SUS, Assistência Farmacêutica e Vigilância em Saúde",
+          "itens": 15
+        },
+        {
+          "titulo": "Laboratório de Análises Clínicas e Biossegurança",
+          "itens": 44
+        },
+        {
+          "titulo": "Análises Clínicas: Áreas Diagnósticas",
+          "itens": 91
+        },
+        {
+          "titulo": "Hemoterapia",
+          "itens": 13
+        },
+        {
+          "titulo": "Bromatologia e Análises Ambientais",
+          "itens": 15
+        },
+        {
+          "titulo": "LGPD e Documentação Técnica",
+          "itens": 10
         }
       ],
       "preco": "R$ 299,00"
