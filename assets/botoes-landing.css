@@ -61,7 +61,7 @@
 .mp-nome{font-weight:700}
 .btn-claro.com-parcelas:not(.btn-lilas) .mp-logo{filter:invert(1)}
 
-/* Selos de confiança (fatos do checkout: Mercado Pago, Pix/cartão 12x, PDF por e-mail, WhatsApp) */
+/* Selos de confiança (fatos do checkout: Mercado Pago, Pix/cartão 12x, PDF por e-mail, atendimento por e-mail) */
 .selos{list-style:none;margin:0;padding:0}
 .selo-icone{flex:none;color:#00c878}
 .selos-linha{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font:500 .84rem/1.2 'Inter',system-ui,sans-serif;color:#C4C4CC}

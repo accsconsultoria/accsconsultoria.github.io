@@ -533,7 +533,7 @@
         </div>
         <div class="hero-acoes revela">
           <a class="btn btn-claro" href="catalogo/#/catalogo">Explorar o catálogo <span class="seta" aria-hidden="true">→</span></a>
-          <a class="btn" data-whatsapp href="https://wa.me/5561981594773" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="btn" data-contato href="mailto:consultoria.accs@gmail.com">Fale conosco por e-mail</a>
         </div>
       </div>
     </section>
@@ -602,7 +602,6 @@
       </div>
       <nav aria-label="Rodapé">
         <a href="catalogo/#/catalogo">Catálogo completo</a>
-        <a data-whatsapp href="https://wa.me/5561981594773" target="_blank" rel="noopener">WhatsApp</a>
         <a id="rodapeEmail" href="mailto:consultoria.accs@gmail.com">E-mail</a>
       </nav>
     </div>
@@ -622,7 +621,7 @@
     const TESTE = new URLSearchParams(location.search).has("teste");
 
     /* ---------- Cabeçalho, contatos e entrada ---------- */
-    document.querySelectorAll("[data-whatsapp]").forEach((a) => { a.href = E.linkWhatsapp(); });
+    document.querySelectorAll("[data-contato]").forEach((a) => { a.href = E.linkContato(); });
     $("rodapeLocal").textContent = E.CONFIG.local;
     $("rodapeEmail").href = `mailto:${E.CONFIG.email}`;
     const topo = $("topo");
@@ -781,7 +780,7 @@
     const palco = $("palcoConcursos");
     const desenharConcursos = () => {
       if (!PUBS.length) {
-        palco.innerHTML = `<p class="aviso-concurso">${erroCatalogo ? "Não foi possível carregar o catálogo agora." : "Novos livros em breve."} <a href="${E.esc(E.linkWhatsapp())}" target="_blank" rel="noopener">Fale pelo WhatsApp</a>.</p>`;
+        palco.innerHTML = `<p class="aviso-concurso">${erroCatalogo ? "Não foi possível carregar o catálogo agora." : "Novos livros em breve."} <a href="${E.esc(E.linkContato())}">Fale conosco por e-mail</a>.</p>`;
         return;
       }
       const cartao = (g, i) => `
@@ -1046,7 +1045,7 @@
       observarRevelacao($("difs"));
     };
 
-    /* ---------- 05: conversão (checkout existente; sem compra online, WhatsApp) ---------- */
+    /* ---------- 05: conversão (checkout existente; sem compra online, contato por e-mail) ---------- */
     let produto = PUBS[0] || null;
     const vendaveis = E.catalogoCompra();
     const desenharEscolha = () => {
@@ -1063,7 +1062,7 @@
 
     const desenharResumo = async () => {
       const p = produto;
-      if (!p) { $("painel").innerHTML = `<p>Novos livros em breve.</p><a class="btn btn-claro" style="margin-top:20px" href="${E.esc(E.linkWhatsapp())}" target="_blank" rel="noopener">Falar no WhatsApp</a>`; return; }
+      if (!p) { $("painel").innerHTML = `<p>Novos livros em breve.</p><a class="btn btn-claro" style="margin-top:20px" href="${E.esc(E.linkContato())}">Fale conosco por e-mail</a>`; return; }
       const { sigla } = partesConcurso(p);
       $("resumo").innerHTML = `
         <div class="resumo">
@@ -1079,8 +1078,8 @@
       // Formulário de e-mail em todo livro com preço, desde que a compra online esteja configurada (ver catalogo/index.html).
       if (!E.CONFIG.checkoutApi || !p.preco) {
         alvo.innerHTML = `
-          <p class="condicoes">Aquisição pelo atendimento no WhatsApp.${p.formato ? ` ${E.esc(p.formato)}` : ""}</p>
-          <a class="btn btn-claro" style="margin-top:18px" href="${E.esc(E.linkWhatsapp(E.mensagemPublicacao(p)))}" target="_blank" rel="noopener">Comprar pelo WhatsApp <span class="seta" aria-hidden="true">→</span></a>`;
+          <p class="condicoes">Aquisição pelo atendimento por e-mail.${p.formato ? ` ${E.esc(p.formato)}` : ""}</p>
+          <a class="btn btn-claro" style="margin-top:18px" href="${E.esc(E.linkContato(E.mensagemPublicacao(p), p.nome))}">Solicitar por e-mail <span class="seta" aria-hidden="true">→</span></a>`;
         return;
       }
       alvo.innerHTML = `
@@ -1093,7 +1092,7 @@
         </form>
         <p class="nota">Ao concluir o pagamento, você volta para a página do pedido, onde o download é liberado.</p>
         ${E.selosConfianca("", "painel")}
-        <p class="nota">Prefere atendimento? <a href="${E.esc(E.linkWhatsapp(E.mensagemPublicacao(p)))}" target="_blank" rel="noopener">Fale pelo WhatsApp</a>.</p>`;
+        <p class="nota">Dúvidas? <a href="${E.esc(E.linkContato(E.mensagemPublicacao(p), p.nome))}">Fale conosco por e-mail</a>.</p>`;
       const form = $("formCompra"), erro = $("erroCompra");
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -1107,11 +1106,11 @@
         try { location.assign(await E.iniciarCompra(p.slug, email)); }
         catch (falha) {
           const mensagens = {
-            produto_indisponivel: "Esta publicação ainda não está disponível para pagamento online. Consulte pelo WhatsApp.",
+            produto_indisponivel: "Esta publicação ainda não está disponível para pagamento online. Fale conosco por e-mail.",
             muitas_tentativas: "Muitas tentativas. Aguarde alguns minutos.",
             limite: "Muitas tentativas. Aguarde alguns minutos."
           };
-          erro.textContent = mensagens[falha.codigo] || "Não foi possível abrir o pagamento agora. Tente novamente ou fale pelo WhatsApp.";
+          erro.textContent = mensagens[falha.codigo] || "Não foi possível abrir o pagamento agora. Tente novamente ou fale conosco por e-mail.";
           erro.hidden = false; botao.disabled = false; botao.innerHTML = rotuloBotao;
         }
       });

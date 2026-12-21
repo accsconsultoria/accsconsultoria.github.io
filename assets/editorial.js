@@ -2,21 +2,19 @@
    IDENTIDADE EDITORIAL — funções compartilhadas
    Página inicial e catálogo usam estas funções para ler o
    cadastro (data/vitrine.json, gerada do catálogo único), montar os cartões e os
-   links de WhatsApp. Para cadastrar uma nova publicação basta
+   links de contato por e-mail. Para cadastrar uma nova publicação basta
    editar o JSON; nada aqui precisa mudar.
    ========================================================= */
 (function (global) {
   "use strict";
 
   const CONFIG = {
-    whatsapp: "https://wa.me/5561981594773",
     /* Endereço do backend de checkout (Cloudflare Worker), sem barra no final.
        Enquanto estiver vazio, o botão de compra online não aparece e o site funciona
-       somente com a consulta pelo WhatsApp. Veja CHECKOUT.md. */
+       somente com o contato por e-mail. Veja CHECKOUT.md. */
     // Backend de checkout (Worker de produção). window.CHECKOUT_API, quando definido, substitui (testes/homologação;
     // "" desliga a compra online). A compra só aparece para produto ativo com preço e PDF no catálogo do Worker.
     checkoutApi: typeof window.CHECKOUT_API === "string" ? window.CHECKOUT_API : "https://checkout.alan-silva58.workers.dev",
-    whatsappExibicao: "(61) 98159-4773",
     email: "consultoria.accs@gmail.com",
     local: "Brasília — Distrito Federal, Brasil",
     areas: [
@@ -126,8 +124,9 @@
       formatoCurto(p)
     ].filter(Boolean);
 
-  const linkWhatsapp = (mensagem = MENSAGEM_GERAL) =>
-    `${CONFIG.whatsapp}?text=${encodeURIComponent(mensagem)}`;
+  /* Contato por e-mail (o site não usa mais WhatsApp): abre o programa de e-mail com assunto e mensagem prontos. */
+  const linkContato = (mensagem = MENSAGEM_GERAL, assunto = "Publicações para concursos públicos") =>
+    `mailto:${CONFIG.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(mensagem)}`;
 
   const mensagemPublicacao = (p) =>
     `Olá! Tenho interesse no produto ${p.nome}. Gostaria de conhecer os valores e as condições de aquisição.`;
@@ -147,7 +146,7 @@
   };
 
   /* Endereço que abre a página da publicação já no painel de compra (Mercado Pago ou, sem compra
-     online, WhatsApp). linkBase: prefixo da página individual ("catalogo/#/produto/" ou "#/produto/"). */
+     online, contato por e-mail). linkBase: prefixo da página individual ("catalogo/#/produto/" ou "#/produto/"). */
   const linkCompra = (p, linkBase) => `${linkBase}${encodeURIComponent(p.slug)}?comprar=1`;
   const rotuloCompra = (p) => (p.preco ? "Comprar" : "Consultar");
   /* Selo de parcelamento no botão de compra: só para livro com preço (vendido online pelo Mercado Pago).
@@ -158,7 +157,7 @@
       : "";
 
   /* Selos de confiança perto da compra. Só fatos do checkout atual: pagamento no Mercado Pago (Checkout Pro),
-     Pix ou cartão de crédito em até 12x sem juros, link do PDF por e-mail (vale 7 dias, até 5 downloads) e WhatsApp. */
+     Pix ou cartão de crédito em até 12x sem juros, link do PDF por e-mail (vale 7 dias, até 5 downloads) e atendimento por e-mail. */
   const ICONES = {
     cadeado: '<path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M12 15v2"/>',
     cartao: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/>',
@@ -171,7 +170,7 @@
       ["cadeado", "Pagamento seguro", "Processado pelo Mercado Pago. Os dados do cartão não passam pelo site."],
       ["cartao", "Pix ou cartão", "Cartão de crédito em até 12x sem juros."],
       ["email", "PDF no seu e-mail", "Link enviado após a confirmação. Vale 7 dias, até 5 downloads."],
-      ["conversa", "Atendimento", "Dúvidas antes ou depois da compra pelo WhatsApp."]
+      ["conversa", "Atendimento", "Dúvidas antes ou depois da compra por e-mail."]
     ];
     if (variante === "linha") {
       return `<ul class="selos selos-linha" aria-label="Garantias da compra">${itens.slice(0, 3).map(([i, t]) => `<li>${icone(i)}<span>${t}</span></li>`).join("")}</ul>`;
@@ -219,9 +218,6 @@
     }
     const ano = document.getElementById("anoAtual");
     if (ano) ano.textContent = String(new Date().getFullYear());
-    document.querySelectorAll("[data-whatsapp-geral]").forEach((a) => {
-      a.href = linkWhatsapp();
-    });
   };
 
   /* ---------- Compra online (Mercado Pago, via backend de checkout) ---------- */
@@ -275,7 +271,7 @@
     maisRecentes,
     metadados,
     formatoCurto,
-    linkWhatsapp,
+    linkContato,
     mensagemPublicacao,
     capaHTML,
     cartao,
