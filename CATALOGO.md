@@ -25,7 +25,7 @@ Como os dois saem da mesma fonte, o preço exibido é sempre o preço cobrado. O
 | PDF e identificador no R2 | `arquivos` | Lista de `{ "chave": "<slug>.pdf", "nome": "Coleção completa", "bytes": 123, "sha256": "…" }`. O PDF fica **solto na raiz do bucket**, sem pasta: `<slug>.pdf` ou, em volumes, `<slug>-vol-NN.pdf` (ex.: `<slug>-vol-01.pdf`). |
 | Situação | `ativo` | `true` = aparece na vitrine; `false` = oculto da vitrine e da venda, **com todos os dados preservados**. |
 
-**Venda online** só acontece para produto **ativo + com preço + com ao menos um PDF**. Produto ativo sem preço ou sem PDF aparece na vitrine e é vendido pelo WhatsApp, como antes.
+**Venda online** só acontece para produto **ativo + com preço + com ao menos um PDF**. Produto ativo sem preço ou sem PDF aparece na vitrine e é solicitado por e-mail (o site não usa WhatsApp).
 
 ## Administração por conversa
 

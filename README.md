@@ -26,7 +26,7 @@ O procedimento completo (inclusive preço, situação e PDFs, e a administraçã
 
 ## Contato exibido no site
 
-O e-mail e o número de WhatsApp ficam em `assets/editorial.js` (`CONFIG`) e nos rodapés de `index.html` e `catalogo/index.html`.
+O e-mail de contato fica em `assets/editorial.js` (`CONFIG`) e nos rodapés de `index.html` e `catalogo/index.html`.
 
 ## Visualizador de prévia
 
@@ -35,4 +35,4 @@ Usa PDF.js 3.11.174, carregado do cdnjs somente quando uma prévia é aberta. Se
 ## Checkout online
 
 Compra por cartão de crédito e Pix com entrega automática por e-mail (Mercado Pago Checkout Pro + Cloudflare Workers).
-Veja `CHECKOUT.md` e a pasta `worker/`. Sem configuração, o site segue apenas com a consulta pelo WhatsApp.
+Veja `CHECKOUT.md` e a pasta `worker/`. Sem configuração, o site segue apenas com a contato por e-mail.

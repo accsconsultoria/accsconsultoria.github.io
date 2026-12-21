@@ -144,7 +144,7 @@ describe("Administração por conversa — cadastro, preço e situação", () =>
   test("cadastro de produto: aparece na vitrine e só passa a vender online com preço e PDF", () => {
     const semNada = fonteCom(novoLivro({ precoCentavos: null, arquivos: [] }));
     assert.deepEqual(erros(semNada), []);
-    assert.ok(gerarVitrine(semNada).publicacoes.some((p) => p.slug === "biologo-teste"), "na vitrine (venda pelo WhatsApp)");
+    assert.ok(gerarVitrine(semNada).publicacoes.some((p) => p.slug === "biologo-teste"), "na vitrine (solicitação por e-mail)");
     assert.deepEqual(gerarWorker(semNada).map((p) => p.slug), slugsReais, "sem preço e PDF o novo produto não é vendável (só os reais já vendáveis)");
 
     const completo = fonteCom(novoLivro());

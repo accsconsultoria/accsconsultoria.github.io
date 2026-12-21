@@ -143,7 +143,6 @@
           <h2>Contato</h2>
           <ul>
             <li>E-mail: <a href="mailto:consultoria.accs@gmail.com">consultoria.accs@gmail.com</a></li>
-            <li>WhatsApp: <a data-whatsapp-geral href="https://wa.me/5561981594773" target="_blank" rel="noopener">(61) 98159-4773</a></li>
             <li>Brasília — Distrito Federal, Brasil</li>
           </ul>
         </div>
@@ -255,7 +254,6 @@
             <a href="#/catalogo">Catálogo</a>
             <a href="../serie/ses-df/">SES-DF</a>
             <a href="../serie/sedf/">SEDF</a>
-            <a href="${E.esc(E.linkWhatsapp())}" target="_blank" rel="noopener">WhatsApp</a>
             <a href="mailto:${E.esc(E.CONFIG.email)}">E-mail</a>
           </nav>
         </div>
@@ -370,7 +368,7 @@
         : (p.descricaoCompleta ? p.descricaoCompleta.split(/\n\s*\n/) : [p.descricaoCurta]).filter(Boolean);
 
       const outras = E.maisRecentes(PUBLICACOES.filter((x) => x.slug !== p.slug)).slice(0, 3);
-      const whatsapp = E.linkWhatsapp(E.mensagemPublicacao(p));
+      const contato = E.linkContato(E.mensagemPublicacao(p), p.nome);
       const temPreco = Boolean(p.preco);
 
       // O que o preço inclui (dados do cadastro), para o valor nunca aparecer isolado.
@@ -469,8 +467,8 @@
                     <p class="painel-preco" id="precoPainel">${preco}</p>
                     <p class="painel-condicao" id="condicaoPainel">${temPreco && frase ? `${E.esc(p.nome)}: ${E.esc(frase)}, em PDF.` : "Fale conosco para saber o valor e as condições."}</p>
                     <div id="compraOnline" class="compra" hidden></div>
-                    <a class="botao-comprar" id="botaoWhatsapp" href="${E.esc(whatsapp)}" target="_blank" rel="noopener">Adquirir pelo WhatsApp</a>
-                    <p class="painel-nota" id="notaPainel">A mensagem já identifica esta publicação.</p>
+                    <a class="botao-comprar" id="botaoContato" href="${E.esc(contato)}">Solicitar por e-mail</a>
+                    <p class="painel-nota" id="notaPainel">O e-mail já identifica esta publicação.</p>
                     ${p.previa ? `<a class="painel-previa" href="${urlPrevia(p.slug)}">Ver prévia do conteúdo</a>` : ""}
                   </section>
                 </div>
@@ -623,7 +621,7 @@
           <p class="compra-erro" id="erroCompra" role="alert" hidden></p>
         </form>
         ${E.selosConfianca("../", "painel")}`;
-      // Venda online disponível: o preço exibido passa a ser o do servidor e o WhatsApp vira opção secundária.
+      // Venda online disponível: o preço exibido passa a ser o do servidor e o contato por e-mail vira opção secundária.
       const precoOficial = item ? item.price : p.preco;
       for (const id of ["precoPainel", "precoDestaque"]) {
         const preco = document.getElementById(id);
@@ -631,8 +629,8 @@
       }
       const condicao = document.getElementById("condicaoPainel");
       if (condicao) condicao.textContent = "Pague com Pix ou cartão pelo Mercado Pago. O download é liberado assim que o pagamento é confirmado.";
-      const whatsapp = document.getElementById("botaoWhatsapp");
-      if (whatsapp) { whatsapp.className = "painel-duvida"; whatsapp.textContent = "Tirar dúvidas pelo WhatsApp"; }
+      const contato = document.getElementById("botaoContato");
+      if (contato) { contato.className = "painel-duvida"; contato.textContent = "Tirar dúvidas por e-mail"; }
       const nota = document.getElementById("notaPainel");
       if (nota) nota.hidden = true;
       const barra = document.querySelector("#barraCompra .barra-preco");
@@ -666,11 +664,11 @@
           const mensagens = {
             email_invalido: "Informe um e-mail válido para receber os arquivos.",
             muitas_tentativas: "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.",
-            checkout_indisponivel: "O pagamento online está indisponível no momento. Consulte pelo WhatsApp.",
-            produto_indisponivel: "Esta publicação ainda não está disponível para pagamento online. Consulte pelo WhatsApp."
+            checkout_indisponivel: "O pagamento online está indisponível no momento. Fale conosco por e-mail.",
+            produto_indisponivel: "Esta publicação ainda não está disponível para pagamento online. Fale conosco por e-mail."
           };
           erro.textContent = mensagens[falha.codigo]
-            || "Não foi possível iniciar o pagamento agora. Tente novamente ou consulte pelo WhatsApp.";
+            || "Não foi possível iniciar o pagamento agora. Tente novamente ou fale conosco por e-mail.";
           erro.hidden = false;
           botao.disabled = false;
           botao.innerHTML = rotuloBotao;
@@ -685,7 +683,7 @@
       const { sigla } = partesConcurso(produto);
       const compra = urlCompra(produto);
       const preco = produto.preco ? E.esc(produto.preco) : "Consulte o valor";
-      const whatsapp = E.esc(E.linkWhatsapp(E.mensagemPublicacao(produto)));
+      const contato = E.esc(E.linkContato(E.mensagemPublicacao(produto), produto.nome));
       const nCap = produto.capitulos || produto.volumes;
       const inclui = [produto.paginas ? `${produto.paginas} páginas` : "", nCap ? `${nCap} capítulos` : "", produto.questoes ? `${produto.questoes} questões` : "", produto.figuras ? `${produto.figuras} figuras` : ""].filter(Boolean);
       const trilha = `
@@ -730,7 +728,7 @@
                   ${inclui.length ? `<p>${E.esc(inclui.join(" · "))}</p>` : ""}
                   <div class="acoes">
                     <a class="btn-lilas${produto.preco ? " com-parcelas" : ""}" href="${E.esc(compra)}"><span class="btn-linha">${produto.preco ? "Comprar" : "Adquirir"}</span>${E.parcelamento(produto, "../")}</a>
-                    <a class="pl-botao" href="${whatsapp}" target="_blank" rel="noopener">WhatsApp</a>
+                    <a class="pl-botao" href="${contato}">E-mail</a>
                   </div>
                   ${produto.preco ? E.selosConfianca("../", "linha") : ""}
                 </aside>

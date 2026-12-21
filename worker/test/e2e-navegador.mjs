@@ -92,7 +92,7 @@ try {
     await p.goto(`${SITE}/catalogo/#/produto/${SLUG}`, { waitUntil: "load" }); await p.waitForTimeout(800);
     ok("A. sem backend: nenhum bloco de compra aparece", (await p.locator("#formCompra").count()) === 0);
     ok("A. sem backend: nenhuma chamada ao Worker", pedidos.length === 0);
-    ok("A. sem backend: botão do WhatsApp continua", (await p.locator(".consulta a[href*='wa.me']").count()) === 1);
+    ok("A. sem backend: botão de contato por e-mail continua", (await p.locator(".consulta a[href^='mailto:']").count()) === 1);
     await ctx.close();
   }
 
@@ -106,7 +106,7 @@ try {
   await p.goto(`${SITE}/catalogo/#/produto/${SLUG}`, { waitUntil: "load" }); await p.waitForSelector("#formCompra", { timeout: 8000 });
   ok("B. com backend: o campo de e-mail aparece no botão de compra do livro com preço", (await p.locator("#formCompra").count()) === 1);
   ok("B. preço exibido vem do servidor (R$ 49,90)", /49,90/.test(await p.textContent(".compra-valor")), await p.textContent(".compra-valor"));
-  ok("B. WhatsApp e demais ações continuam disponíveis", (await p.locator(".consulta a[href*='wa.me']").count()) === 1);
+  ok("B. contato por e-mail e demais ações continuam disponíveis", (await p.locator(".consulta a[href^='mailto:']").count()) === 1);
   await p.screenshot({ path: path.join(CAPTURAS, "checkout-produto-desktop.png"), fullPage: true });
 
   await p.goto(`${SITE}/catalogo/#/produto/farmaceutico-bioquimico`, { waitUntil: "load" }); await p.waitForTimeout(1000);

@@ -39,13 +39,13 @@
       var mensagens = {
         success: ["Pagamento recebido", "Estamos aguardando a confirmação do Mercado Pago. Isso costuma levar poucos segundos."],
         pending: ["Pagamento em análise", "O pagamento ainda está sendo processado (como no Pix ou em análises do cartão). Esta página mostra o download assim que ele for confirmado."],
-        failure: ["Pagamento não concluído", "O pagamento não foi aprovado e nenhuma cobrança foi confirmada. Você pode voltar à publicação e tentar novamente, ou consultar o atendimento pelo WhatsApp."]
+        failure: ["Pagamento não concluído", "O pagamento não foi aprovado e nenhuma cobrança foi confirmada. Você pode voltar à publicação e tentar novamente, ou falar com o atendimento pelo e-mail consultoria.accs@gmail.com."]
       };
       var inicial = mensagens[status] || ["Situação do pagamento", "Consultando o pedido…"];
       mostrar(inicial[0], inicial[1]);
 
       if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(pedido) || !api) {
-        if (!mensagens[status]) mostrar("Situação do pagamento", "Não encontramos o código do pedido. Se você já pagou, fale com o atendimento pelo WhatsApp.");
+        if (!mensagens[status]) mostrar("Situação do pagamento", "Não encontramos o código do pedido. Se você já pagou, fale com o atendimento pelo e-mail consultoria.accs@gmail.com.");
         return;
       }
 
@@ -60,10 +60,10 @@
           .then(function (r) { return r.json(); })
           .then(function (d) {
             if (d.pronto) return liberar(d);
-            if (d.situacao === "nao_encontrado") return mostrar("Pedido não encontrado", "Confira o endereço ou fale com o atendimento pelo WhatsApp.");
+            if (d.situacao === "nao_encontrado") return mostrar("Pedido não encontrado", "Confira o endereço ou fale com o atendimento pelo e-mail consultoria.accs@gmail.com.");
             if (d.situacao === "rejected" || d.situacao === "cancelled") return mostrar("Pagamento não concluído", mensagens.failure[1]);
             if (d.situacao === "refunded") return mostrar("Pedido reembolsado", "Este pedido foi reembolsado e o acesso aos arquivos foi encerrado.");
-            if (d.indisponivel) return mostrar("Acesso indisponível", "O prazo ou o limite de downloads deste pedido terminou. Fale com o atendimento pelo WhatsApp.");
+            if (d.indisponivel) return mostrar("Acesso indisponível", "O prazo ou o limite de downloads deste pedido terminou. Fale com o atendimento pelo e-mail consultoria.accs@gmail.com.");
             if (d.situacao === "paid") mostrar("Pagamento confirmado", "Preparando os arquivos…");
             else mostrar("Aguardando confirmação do pagamento", "Assim que o Mercado Pago confirmar, o download aparece aqui. Pode manter esta página aberta.");
             agendar();
@@ -74,7 +74,7 @@
       var agendar = function () {
         if (tentativas < 36) return setTimeout(consultar, 5000);
         if (tentativas < 90) return setTimeout(consultar, 30000);
-        mostrar("Ainda aguardando confirmação", "Guarde o endereço desta página e volte mais tarde, ou fale com o atendimento pelo WhatsApp.");
+        mostrar("Ainda aguardando confirmação", "Guarde o endereço desta página e volte mais tarde, ou fale com o atendimento pelo e-mail consultoria.accs@gmail.com.");
       };
       var liberar = function (d) {
         mostrar("Pagamento confirmado", "Seus arquivos de " + d.produto + " estão prontos. Os links são pessoais: não os compartilhe.");
