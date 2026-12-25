@@ -2230,6 +2230,144 @@
       "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
     },
     {
+      "slug": "magisterio-publico-df",
+      "nome": "Magistério Público do DF",
+      "ativo": true,
+      "precoCentavos": 29900,
+      "arquivos": [],
+      "descricaoCurta": "Magistério Público do DF (SEEDF 2026), todos os cargos: normas, inclusão, diversidade, legislação educacional e práticas pedagógicas, com 776 questões Certo ou Errado comentadas.",
+      "capa": "assets/capas/magisterio-publico-df.jpg",
+      "area": "outras",
+      "concurso": "SEDF — Secretaria de Estado de Educação do Distrito Federal",
+      "cargo": "Todos os cargos · Carreira Magistério",
+      "banca": "CEBRASPE",
+      "tipo": "Teoria + Questões",
+      "modalidade": "Certo ou Errado",
+      "capitulos": 26,
+      "questoes": 776,
+      "figuras": 74,
+      "previa": "previews/magisterio-publico-df-previa.pdf",
+      "apresentacao": [
+        "Livro para todos os cargos da carreira Magistério Público do DF (SEEDF 2026), conforme o Edital nº 50/2026, subitens 22.2.2.3, 22.2.3.1 e 22.2.4.1. Reúne teoria e 776 questões Certo ou Errado comentadas, 305 delas reais do Cebraspe, em 26 capítulos e 75 unidades: normas, inclusão, diversidade, legislação educacional e práticas pedagógicas."
+      ],
+      "sumario": [
+        {
+          "titulo": "Fundamentos da educação inclusiva",
+          "itens": 23
+        },
+        {
+          "titulo": "Público da educação especial e necessidades de apoio",
+          "itens": 32
+        },
+        {
+          "titulo": "Acessibilidade e eliminação de barreiras",
+          "itens": 15
+        },
+        {
+          "titulo": "Atendimento educacional especializado e planejamento individualizado",
+          "itens": 26
+        },
+        {
+          "titulo": "Responsabilidades, trabalho colaborativo e proteção do estudante",
+          "itens": 29
+        },
+        {
+          "titulo": "Inclusão nas etapas e modalidades e a organização no DF",
+          "itens": 25
+        },
+        {
+          "titulo": "Educação em direitos humanos e relações étnico-raciais",
+          "itens": 35
+        },
+        {
+          "titulo": "Acolhimento e inclusão intercultural",
+          "itens": 15
+        },
+        {
+          "titulo": "Equidade de gênero e prevenção de violências",
+          "itens": 17
+        },
+        {
+          "titulo": "Carreira Magistério Público do DF",
+          "itens": 15
+        },
+        {
+          "titulo": "Resolução CEDF nº 2/2023",
+          "itens": 30
+        },
+        {
+          "titulo": "Diretrizes gerais, educação infantil e ensino fundamental",
+          "itens": 31
+        },
+        {
+          "titulo": "Diretrizes do ensino médio e da EJA",
+          "itens": 16
+        },
+        {
+          "titulo": "A educação na Constituição Federal",
+          "itens": 24
+        },
+        {
+          "titulo": "Lei de Diretrizes e Bases",
+          "itens": 45
+        },
+        {
+          "titulo": "ECA e Lei Henry Borel",
+          "itens": 45
+        },
+        {
+          "titulo": "Gestão democrática, sistema de ensino do DF e direito à educação da pessoa com deficiência",
+          "itens": 30
+        },
+        {
+          "titulo": "Plano Nacional de Educação e Pacto pela Recomposição das Aprendizagens",
+          "itens": 29
+        },
+        {
+          "titulo": "Educação, sociedade e tendências pedagógicas",
+          "itens": 48
+        },
+        {
+          "titulo": "Planejamento, projeto político-pedagógico e gestão democrática",
+          "itens": 50
+        },
+        {
+          "titulo": "Currículo, BNCC e Currículo em Movimento",
+          "itens": 40
+        },
+        {
+          "titulo": "Didática, mediação e relação professor-estudante",
+          "itens": 38
+        },
+        {
+          "titulo": "Avaliação, recuperação e recomposição das aprendizagens",
+          "itens": 36
+        },
+        {
+          "titulo": "Trabalho pedagógico coletivo e compromisso profissional",
+          "itens": 23
+        },
+        {
+          "titulo": "Educação integral, do campo, de jovens e adultos e ambiental",
+          "itens": 28
+        },
+        {
+          "titulo": "Tecnologias digitais na educação",
+          "itens": 31
+        }
+      ],
+      "sumarioTitulo": "Os 26 capítulos",
+      "conteudo": [
+        "Teoria, quadros, conceitos-chave, pontos de atenção e síntese em cada unidade",
+        "776 questões no formato Certo ou Errado com comentário",
+        "Origem das questões: 305 reais do Cebraspe",
+        "Gabarito e comentário logo após cada item",
+        "74 figuras",
+        "Não cobre Língua Portuguesa, o subitem 22.2.2.2 nem os conhecimentos específicos de cada cargo"
+      ],
+      "formato": "Material digital em PDF, para estudo em tela ou impressão. Após a confirmação do pagamento, o link de download chega no seu e-mail (vale 7 dias, até 5 downloads) e também fica disponível na página do pedido."
+    },
+    {
       "slug": "primeiros-socorros",
       "slugsAnteriores": [
         "nocoes-de-primeiros-socorros"

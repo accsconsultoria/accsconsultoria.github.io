@@ -67,6 +67,7 @@ describe("Catálogo único — fonte e derivados", () => {
       "direitos-humanos": 29900, // Série Ravan Leão: R$ 299,00 informado pelo proprietário; só vende online quando o PDF estiver no R2
       "biomedicina-para-concursos-publicos": 29900, // R$ 299,00 informado pelo proprietário; só vende online quando o PDF estiver no R2
       "conhecimentos-pedagogicos-sedf": 29900, // R$ 299,00 informado pelo proprietário; só vende online quando o PDF estiver no R2
+      "magisterio-publico-df": 29900, // R$ 299,00 informado pelo proprietário; só vende online quando o PDF estiver no R2
       "primeiros-socorros": 19900, // R$ 199,00 informado pelo proprietário; PDF enviado ao R2 em 17/12
       "lodf-politicas-mulheres": 19900 // R$ 199,00 informado pelo proprietário; PDF enviado ao R2 em 17/12; substitui LODF e LC 840/2011 (desativado)
     };
